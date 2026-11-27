@@ -1,0 +1,84 @@
+{
+  "ok": true,
+  "headless": true,
+  "editorRevision": "2a2791fb675ceae88dcfb485909814f3aa20ad83",
+  "artifact": {
+    "filename": "events-4.0.sb3",
+    "bytes": 5243840,
+    "sha256": "2cf6cc1e0435f2a66c6cc62f762a694d4c3dd96a5107ee66f95b9ab671fd4c0d"
+  },
+  "checks": [
+    {
+      "practice": [
+        "The unguarded worker continues after B; the edited SB3 condition 試合＝プレイ中 prevents increments after B and reaches eight if allowed to continue"
+      ]
+    },
+    {
+      "unit": "entry",
+      "route": "next unit and green-flag reset"
+    },
+    {
+      "unit": "entry",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "next unit"
+      ]
+    },
+    {
+      "unit": "message",
+      "guide": "click"
+    },
+    {
+      "unit": "message",
+      "guide": "X skip"
+    },
+    {
+      "unit": "message",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "parallel",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "race",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "guard",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    },
+    {
+      "unit": "ownership",
+      "paths": [
+        "selected",
+        "retry",
+        "correct",
+        "menu"
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プラとモコのメッセージと並行処理講座</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body><main>
+  <header>
+    <p class="series">TurboWarp Plus Guides</p>
+    <h1>プラとモコのメッセージと並行処理講座</h1>
+    <p>開始と終了のメッセージを使い、同時に動くスクリプトがどこで続くかを調べます。</p>
+  </header>
+  <nav aria-label="単元">
+    <h2>単元</h2>
+    <ol>
+      <li><a href="#entry">処理の入口を見つける</a></li>
+      <li><a href="#message">依頼をメッセージで渡す</a></li>
+      <li><a href="#parallel">一緒に動く処理を比べる</a></li>
+      <li><a href="#race">終了後も動く理由</a></li>
+      <li><a href="#guard">進む前に状態を確かめる</a></li>
+      <li><a href="#ownership">開始と終了の担当</a></li>
+    </ol>
+  </nav>
+  <section class="unit" id="entry">
+    <h2>1. 処理の入口を見つける</h2>
+    <p>Scratchには開始の入口がいくつもある。Aキーで開始する入口と、開始メッセージを受ける入口をたどろう。</p>
+    <p>同じ対象でも複数のスクリプトが実行される。見た目の並び順だけで実行の順を決めない。</p>
+    <p><strong>練習</strong> Aのハットから開始を送るブロック、星出し係の受信ハットへ進む。</p>
+    <details><summary>確認する</summary><p>何が入口を動かすかをそろえると、スクリプトどうしをたどれる。</p></details>
+  </section>
+  <section class="unit" id="message">
+    <h2>2. 依頼をメッセージで渡す</h2>
+    <p>メッセージパネルで「送信」と「受信」を確認できる。受信先が必要な処理を持つか、名前が合うかを調べよう。</p>
+    <p>連絡は「試合を開始」のように起きたことが分かる名前が便利。受信側に処理を置くと、送り手から細部を隠せる。</p>
+    <p><strong>練習</strong> 作品全体検索で「試合を開始」を探し、ステージと星出し係を開く。メッセージの関係図でも送受信を比べる。</p>
+    <details><summary>確認する</summary><p>どの役が受け取り何をするかを確かめると、思いがけない実行も見つけやすい。</p></details>
+  </section>
+  <section class="unit" id="parallel">
+    <h2>3. 一緒に動く処理を比べる</h2>
+    <p>「送る」は受け取るスクリプトを始める。「送って待つ」なら、送った側は受け取ったスクリプトの終了を待つ。</p>
+    <p>Aで星出しが始まっても、Bの終了キーの処理は別に動ける。待つ送信でも、作品全体の他の処理まで止まるわけではない。</p>
+    <p><strong>練習</strong> Aを押してすぐBを押し、星出し係が動いている間に「試合」が終了になるか読む。</p>
+    <details><summary>確認する</summary><p>誰が待つのかを意識すると、同時に動く部分を切り分けられる。</p></details>
+  </section>
+  <section class="unit" id="race">
+    <h2>4. 終了後も動く理由</h2>
+    <p>終了キーは試合を終了に変えた。でも、開始で始まった「繰り返す」はもう走っていて、状態を見ていない。</p>
+    <p>A→すぐBと操作し、終了時の出現数と少し待った後の出現数を比べる。増えていれば、終了後にも加算が走ったことが分かる。</p>
+    <p><strong>練習</strong> Aを押し1秒以内にBを押す。終了直後と数秒後の出現数を比べる。</p>
+    <details><summary>確認する</summary><p>終了の合図と、実際に処理をやめる条件を区別しよう。</p></details>
+  </section>
+  <section class="unit" id="guard">
+    <h2>5. 進む前に状態を確かめる</h2>
+    <p>待っている間にBが押されるかもしれない。星を出す直前に「試合＝プレイ中」を確かめよう。</p>
+    <p>今回の練習には条件ブロックがすでにあり、初期値は「もし1＝1」。これを試合の状態を調べる条件に置き換える。</p>
+    <p><strong>練習</strong> 星出し係の「もし1＝1」を「もし試合＝プレイ中」に変えてA→Bを再試行する。</p>
+    <details><summary>確認する</summary><p>待つ前に正しかった条件は途中で変わる。動作の直前にも確かめよう。</p></details>
+  </section>
+  <section class="unit" id="ownership">
+    <h2>6. 開始と終了の担当</h2>
+    <p>連打で何が起きるかも確認しよう。一回だけ開始したいなら、プレイ中の開始を無視する、または古い処理を終了させると決める。</p>
+    <p>開始は試合を始める係、終了は状態を変える係、星出しは状態を見て働く係。誰が何を受け持つかを書けば、次の修正がしやすい。</p>
+    <p><strong>練習</strong> 開始一回、A連打、途中でBの三通りで、試合と出現数を観察する。</p>
+    <details><summary>確認する</summary><p>タイミングの期待を、担当・状態・開始条件で説明できると直しやすい。</p></details>
+  </section>
+  <section>
+    <h2>プラとモコと練習する</h2>
+    <p><a class="download" download href="work/events-4.0.sb3">紙芝居をダウンロード</a></p>
+    <ol>
+      <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja">TurboWarp Plus Editor</a> で SB3 を開き、拡張が表示されたら内容を確認して有効にします。</li>
+      <li>ステージが閉じている場合は、実行画面の表示メニューから「引出しで表示」を選びます。 緑の旗を押し、ステージに並ぶ6単元から一つを選びます。Space でセリフを送り、クイズに答えます。Guide は、ステージの余白をクリックして X を押すと省略できます。</li>
+      <li>ステージをクリックしてから A で試合開始、B で終了します。「試合」「出現数」の変化を見てください。</li>
+    </ol>
+    <figure><img src="images/menu.png" width="640" height="480" alt="プラとモコのメッセージと並行処理講座の6単元のメニュー"><figcaption>紙芝居の単元メニュー</figcaption></figure>
+    <details>
+      <summary>紙芝居の場面を見る</summary>
+      <figure><img src="images/entry.png" width="640" height="480" alt="処理の入口を見つけるの場面"><figcaption>処理の入口を見つける</figcaption></figure>
+      <figure><img src="images/race.png" width="640" height="480" alt="終了後も動く理由の場面"><figcaption>終了後も動く理由</figcaption></figure>
+    </details>
+  </section>
+</main></body>
+</html>

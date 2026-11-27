@@ -1,0 +1,55 @@
+{
+  "formatVersion": 1,
+  "title": "プラとモコのメッセージと並行処理講座",
+  "relatedEditorIssue": "kubohiroya/turbowarp-plus-editor#724",
+  "app": {
+    "formatVersion": 1,
+    "repository": "kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.22",
+    "tag": "v4.0.22",
+    "commit": "1d0690436f436e46534397e172d3c3d34bc02d28",
+    "publishedAt": "2026-11-27T19:35:32Z",
+    "sourceIdentity": "sha256:02c0761fe6dda73d17436bfaa6dd1aa57101fe74b15f7e716401e8ac271851e9",
+    "artifact": {
+      "filename": "kamishibai-4.0.22.sb3",
+      "sha256": "47c7c6b3962511db8002690e46774d484a02c6d103871fe2b9a3d640dcafb67a",
+      "size": 1593892,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.22/kamishibai-4.0.22.sb3"
+    }
+  },
+  "builder": {
+    "name": "@kubohiroya/turbowarp-kamishibai-app",
+    "version": "4.0.22"
+  },
+  "artifact": {
+    "filename": "events-4.0.sb3",
+    "bytes": 5243840,
+    "sha256": "2cf6cc1e0435f2a66c6cc62f762a694d4c3dd96a5107ee66f95b9ab671fd4c0d"
+  },
+  "units": [
+    {
+      "unit": "entry",
+      "dialogueSeconds": 30
+    },
+    {
+      "unit": "message",
+      "dialogueSeconds": 32
+    },
+    {
+      "unit": "parallel",
+      "dialogueSeconds": 31
+    },
+    {
+      "unit": "race",
+      "dialogueSeconds": 30
+    },
+    {
+      "unit": "guard",
+      "dialogueSeconds": 31
+    },
+    {
+      "unit": "ownership",
+      "dialogueSeconds": 35
+    }
+  ]
+}
