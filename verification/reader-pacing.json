@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "headless": true,
+  "editorRevision": "b8fd5dbe6a0c4147f0fdb83f510c2c1bc0496f65",
+  "launchOptions": {
+    "twPlusStandardLayout": "1"
+  },
+  "artifact": {
+    "filename": "events-4.0.sb3",
+    "bytes": 5251194,
+    "sha256": "f543d3edcf6d8a55c00fef0812620e8bc6e0499adac7f4230f17042f673672ba"
+  },
+  "checks": [
+    "backdrop-only reading holds with both actors hidden and the cue blinking",
+    "speech holds past the old timeout; clicking the cue and Space each replace one bubble",
+    "quiz and recap are readable without avatars; wrong answer retries and menu navigation still works"
+  ]
+}
