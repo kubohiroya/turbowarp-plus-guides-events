@@ -23,8 +23,8 @@
   },
   "artifact": {
     "filename": "events-4.0.sb3",
-    "bytes": 5217407,
-    "sha256": "16a53b9b1da66e35cc96c0edb97e1a8e30bdefbf3df0c7776d183d79ef272657"
+    "bytes": 2480606,
+    "sha256": "548793e9a13f368c9b051909d565718953cfe990afc0fa5336e0f47b433ade3c"
   },
   "units": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "unit": "guard",
-      "dialogueSeconds": 31
+      "dialogueSeconds": 39
     },
     {
       "unit": "ownership",

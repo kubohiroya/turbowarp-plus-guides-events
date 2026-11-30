@@ -25,6 +25,7 @@
   </nav>
   <section class="unit" id="entry">
     <h2>1. 処理の入口を見つける</h2>
+<figure><img src="images/lesson/entry.svg" width="480" height="360" loading="lazy" alt="緑の旗のハット・作品を始めるとき。A キーのハット・ステージが試合を始める。受信のハット・指定の通知が届いたとき。"><figcaption>入口と実行条件</figcaption></figure>
     <p>Scratchには開始の入口がいくつもある。Aキーで開始する入口と、開始メッセージを受ける入口をたどろう。</p>
     <p>同じ対象でも複数のスクリプトが実行される。見た目の並び順だけで実行の順を決めない。</p>
     <p><strong>練習</strong> Aのハットから開始を送るブロック、星出し係の受信ハットへ進む。</p>
@@ -32,6 +33,7 @@
   </section>
   <section class="unit" id="message">
     <h2>2. 依頼をメッセージで渡す</h2>
+<figure><img src="images/lesson/message.svg" width="480" height="360" loading="lazy" alt="送信役・「試合を開始」を送る。同じメッセージ名・試合を開始。受信役・「試合を開始」を受け取ったとき。"><figcaption>送信から受信へ</figcaption></figure>
     <p>メッセージパネルで「送信」と「受信」を確認できる。受信先が必要な処理を持つか、名前が合うかを調べよう。</p>
     <p>連絡は「試合を開始」のように起きたことが分かる名前が便利。受信側に処理を置くと、送り手から細部を隠せる。</p>
     <p><strong>練習</strong> 作品全体検索で「試合を開始」を探し、ステージと星出し係を開く。メッセージの関係図でも送受信を比べる。</p>
@@ -39,6 +41,7 @@
   </section>
   <section class="unit" id="parallel">
     <h2>3. 一緒に動く処理を比べる</h2>
+<figure><img src="images/lesson/parallel.svg" width="480" height="360" loading="lazy" alt="送る・受信側を始める。送って待つ・受信側が終わるまで待機。送信元の次のブロック・進む時刻が変わる。"><figcaption>送信元が進むタイミング</figcaption></figure>
     <p>「送る」は受け取るスクリプトを始める。「送って待つ」なら、送った側は受け取ったスクリプトの終了を待つ。</p>
     <p>Aで星出しが始まっても、Bの終了キーの処理は別に動ける。待つ送信でも、作品全体の他の処理まで止まるわけではない。</p>
     <p><strong>練習</strong> Aを押してすぐBを押し、星出し係が動いている間に「試合」が終了になるか読む。</p>
@@ -46,6 +49,7 @@
   </section>
   <section class="unit" id="race">
     <h2>4. 終了後も動く理由</h2>
+<figure><img src="images/lesson/race.svg" width="480" height="360" loading="lazy" alt="A で開始・星出し係は途中で待機。1 秒以内に B・「試合」を「終了」にする。待機が終わる・終了後も出現数が増える。"><figcaption>時間がずれる例</figcaption></figure>
     <p>終了キーは試合を終了に変えた。でも、開始で始まった「繰り返す」はもう走っていて、状態を見ていない。</p>
     <p>A→すぐBと操作し、終了時の出現数と少し待った後の出現数を比べる。増えていれば、終了後にも加算が走ったことが分かる。</p>
     <p><strong>練習</strong> Aを押し1秒以内にBを押す。終了直後と数秒後の出現数を比べる。</p>
@@ -53,6 +57,7 @@
   </section>
   <section class="unit" id="guard">
     <h2>5. 進む前に状態を確かめる</h2>
+<figure><img src="images/lesson/guard.svg" width="480" height="360" loading="lazy" alt="少し待つ・待機中に状態が変わる。試合 ＝ プレイ中？・「もし 1 ＝ 1」をここで置換。はい → 実行・いいえ → 加点しない。"><figcaption>待機の後が確認箇所</figcaption></figure>
     <p>待っている間にBが押されるかもしれない。星を出す直前に「試合＝プレイ中」を確かめよう。</p>
     <p>今回の練習には条件ブロックがすでにあり、初期値は「もし1＝1」。これを試合の状態を調べる条件に置き換える。</p>
     <p><strong>練習</strong> 星出し係の「もし1＝1」を「もし試合＝プレイ中」に変えてA→Bを再試行する。</p>
@@ -60,6 +65,7 @@
   </section>
   <section class="unit" id="ownership">
     <h2>6. 開始と終了の担当</h2>
+<figure><img src="images/lesson/ownership.svg" width="480" height="360" loading="lazy" alt="開始担当・初期化して開始通知。各スプライト・自分の表示と動き。終了担当・終了状態と通知を決める。"><figcaption>状態の担当を決める</figcaption></figure>
     <p>連打で何が起きるかも確認しよう。一回だけ開始したいなら、プレイ中の開始を無視する、または古い処理を終了させると決める。</p>
     <p>開始は試合を始める係、終了は状態を変える係、星出しは状態を見て働く係。誰が何を受け持つかを書けば、次の修正がしやすい。</p>
     <p><strong>練習</strong> 開始一回、A連打、途中でBの三通りで、試合と出現数を観察する。</p>
