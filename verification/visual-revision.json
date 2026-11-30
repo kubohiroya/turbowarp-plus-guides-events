@@ -1,0 +1,19 @@
+{
+  "headless": true,
+  "editorRevision": "dc09164e1633a7fe6bd8badafd9bfc91a707ce57",
+  "artifact": {
+    "filename": "events-4.0.sb3",
+    "bytes": 2480606,
+    "sha256": "548793e9a13f368c9b051909d565718953cfe990afc0fa5336e0f47b433ade3c"
+  },
+  "stageVisuals": 6,
+  "observedDialogueCostumes": [
+    "MokoSurprise",
+    "PuraSurprise",
+    "PuraExplain"
+  ],
+  "checks": [
+    "diagram, read pacing, expression switches",
+    "wrong-answer retry, both celebrations, return to menu"
+  ]
+}
