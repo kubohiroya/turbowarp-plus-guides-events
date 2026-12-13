@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "id": "events-message",
+  "sprite": "assets/message.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.png",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "clarify": {},
+    "answer": {},
+    "capability": {},
+    "feature-0": {},
+    "feature-1": {},
+    "feature-2": {},
+    "how": {},
+    "prepare": {
+      "placement": {
+        "pura": {
+          "target": "sprite.list",
+          "side": "bottom"
+        },
+        "moko": {
+          "target": "sprite.list",
+          "side": "bottom"
+        }
+      },
+      "links": [
+        {
+          "label": "この単元の詳しい操作と確認事項",
+          "url": "../index.html#talk-message"
+        },
+        {
+          "label": "機能ガイド：メッセージ",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/sprites/#messages"
+        },
+        {
+          "label": "機能ガイド：検索",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+        }
+      ]
+    },
+    "practice-0": {},
+    "practice-1": {},
+    "practice-2": {},
+    "practice-3": {},
+    "question": {},
+    "explanation": {},
+    "caution-0": {},
+    "caution-1": {},
+    "takeaway": {
+      "stamp": {
+        "src": "assets/moko-celebrate.png",
+        "alt": "確認するポイントを整理したモコ"
+      },
+      "links": [
+        {
+          "label": "この単元の詳しい操作と確認事項",
+          "url": "../index.html#talk-message"
+        },
+        {
+          "label": "機能ガイド：メッセージ",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/sprites/#messages"
+        },
+        {
+          "label": "機能ガイド：検索",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/search/#project-search"
+        }
+      ]
+    }
+  },
+  "operationWaits": {
+    "講座の操作を確かめる": {
+      "target": "project.search",
+      "action": "click",
+      "message": "検索欄をクリックして「試合を開始」を探そう。送信側と受信側を見分けられます。"
+    }
+  }
+}

@@ -1,49 +1,73 @@
 {
   "version": 1,
   "course": "events",
-  "title": "イベント・メッセージ",
+  "title": "プラとモコのイベント・メッセージ講座",
   "lessons": [
     {
       "id": "events-entry",
       "unit": "entry",
+      "file": "entry.json",
+      "source": "lessons/events-entry.k4.yml",
+      "presentation": "lessons/events-entry.presentation.json",
       "title": "イベント・メッセージ：処理の入口を見つける",
       "summary": "キーの入口とメッセージの入口を区別し、処理がどこから始まるか追えます。",
-      "file": "entry.json"
+      "project": "../work/events-entry-4.0.sb3",
+      "script": "../work/events-entry.k4.yml"
     },
     {
       "id": "events-message",
       "unit": "message",
+      "file": "message.json",
+      "source": "lessons/events-message.k4.yml",
+      "presentation": "lessons/events-message.presentation.json",
       "title": "イベント・メッセージ：依頼をメッセージで渡す",
       "summary": "送信する名前と受信する名前を照合し、依頼の内容と担当を説明できます。",
-      "file": "message.json"
+      "project": "../work/events-message-4.0.sb3",
+      "script": "../work/events-message.k4.yml"
     },
     {
       "id": "events-parallel",
       "unit": "parallel",
+      "file": "parallel.json",
+      "source": "lessons/events-parallel.k4.yml",
+      "presentation": "lessons/events-parallel.presentation.json",
       "title": "イベント・メッセージ：一緒に動く処理を比べる",
       "summary": "送って続ける場合と送って待つ場合の、送信側が読む値の違いを確かめられます。",
-      "file": "parallel.json"
+      "project": "../work/events-parallel-4.0.sb3",
+      "script": "../work/events-parallel.k4.yml"
     },
     {
       "id": "events-race",
       "unit": "race",
+      "file": "race.json",
+      "source": "lessons/events-race.k4.yml",
+      "presentation": "lessons/events-race.presentation.json",
       "title": "イベント・メッセージ：終了後も動く理由",
       "summary": "終了の合図を出した後も、すでに動き始めた処理が続くことを確認できます。",
-      "file": "race.json"
+      "project": "../work/events-race-4.0.sb3",
+      "script": "../work/events-race.k4.yml"
     },
     {
       "id": "events-guard",
       "unit": "guard",
+      "file": "guard.json",
+      "source": "lessons/events-guard.k4.yml",
+      "presentation": "lessons/events-guard.presentation.json",
       "title": "イベント・メッセージ：進む前に状態を確かめる",
       "summary": "処理を進める直前に現在の状態を確認し、終了後の加点を抑えられます。",
-      "file": "guard.json"
+      "project": "../work/events-guard-4.0.sb3",
+      "script": "../work/events-guard.k4.yml"
     },
     {
       "id": "events-ownership",
       "unit": "ownership",
+      "file": "ownership.json",
+      "source": "lessons/events-ownership.k4.yml",
+      "presentation": "lessons/events-ownership.presentation.json",
       "title": "イベント・メッセージ：開始と終了の担当",
       "summary": "開始を受け付ける条件と終了の担当を分け、重複する開始を制御できます。",
-      "file": "ownership.json"
+      "project": "../work/events-ownership-4.0.sb3",
+      "script": "../work/events-ownership.k4.yml"
     }
   ]
 }

@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-13",
+  "course": "events",
+  "baseCommit": "600ad02c3e046d3033e3cddfa1596d640cc87ab2",
+  "branch": "codex/guide/all-tutorial-dsl",
+  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "lessons": 6,
+  "sections": 24,
+  "speeches": 109,
+  "references": 36,
+  "wordingChanges": 14,
+  "contentParity": "All original speech IDs, actors, order, stamps, links and placement retained; only documented wording adapted to native playback.",
+  "practiceSprites": "Original practice target JSON and every asset matched the pre-migration git contents.",
+  "staticChecks": {
+    "talk": "passed",
+    "dslTests": 6,
+    "gitDiffCheck": "passed"
+  },
+  "headless": {
+    "editorCommit": "88477f07cbf7d0799e987595a18998cbaf904126",
+    "guiCommit": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+    "artifacts": [
+      {
+        "course": "events",
+        "artifact": "events-message-4.0.sb3",
+        "source": "story/lessons/events-message.k4.yml",
+        "sha256": "0302d1deeaf2f09572f185537e71a10e2a35d3b132398af7a3759eb04f06231a",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "events",
+        "artifact": "events-race-4.0.sb3",
+        "source": "story/lessons/events-race.k4.yml",
+        "sha256": "312345439f9c3c616712b504b0b29c232210f86aa13f8cf9629adc338a684435",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "events",
+        "artifact": "events-ownership-4.0.sb3",
+        "source": "story/lessons/events-ownership.k4.yml",
+        "sha256": "e10c91810cc18a7e9dd3996f509960b04885b82248c20c05f94854457b071853",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "events",
+        "artifact": "events-entry-4.0.sb3",
+        "source": "story/lessons/events-entry.k4.yml",
+        "sha256": "c099d190082a5cfb41a5bfa521006e4513da1614c53a3872acadf627ff2b22c3",
+        "fullFlow": true,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "events",
+        "artifact": "events-parallel-4.0.sb3",
+        "source": "story/lessons/events-parallel.k4.yml",
+        "sha256": "f32a2501769f2ec92b4c8ad52d9bf6a30ec5b49b41d332faaf13cbe3ed65eba0",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "events",
+        "artifact": "events-guard-4.0.sb3",
+        "source": "story/lessons/events-guard.k4.yml",
+        "sha256": "43347eb97830450589c3930ccee1113d539015eb48f1eb07f46ce15e1cc19462",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "events",
+        "artifact": "events-4.0.sb3",
+        "source": "story/events.k4.yml",
+        "sha256": "667898c6f29417b62debf73e1dc80d7624895760fbb17da57e9d58293a03500c",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      }
+    ],
+    "errors": [],
+    "scope": "Every unit and combined course: editable source, direct start, default triangle, stable pair. Full dialogue playback for the first unit of each course and keyword search.",
+    "documentEditor": {
+      "version": "0.4.1",
+      "shasum": "3e7a81de8421cdfb6018bd808b71dbe0dbf9602a",
+      "integrity": "sha512-jmBlO5OY6YfiqOySCmQk97k8nBN2qgHYGLfyfteSu+eW4tgiCTzCDeI6+73RKW3ZDTggWL2RP6AwxsvijfTngw==",
+      "runtimeFilesMatchLocalPreview": true,
+      "provenance": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@kubohiroya%2fturbowarp-document-editor@0.4.1",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      }
+    },
+    "previewSnapshot": "1797150744198-c0657051"
+  },
+  "runtime": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "publication": "Built from the published App package and official SB3; every archive matches the headless-tested bytes. PR and Pages publication are tracked in GitHub.",
+  "publishedArtifactParity": {
+    "appRelease": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.91",
+    "appCommit": "4be764e233247b71897928ad0dd59a82592902b2",
+    "allCourseArchivesMatchBrowserTestedBytes": true,
+    "sha256": {
+      "events-entry-4.0.sb3": "c099d190082a5cfb41a5bfa521006e4513da1614c53a3872acadf627ff2b22c3",
+      "events-message-4.0.sb3": "0302d1deeaf2f09572f185537e71a10e2a35d3b132398af7a3759eb04f06231a",
+      "events-parallel-4.0.sb3": "f32a2501769f2ec92b4c8ad52d9bf6a30ec5b49b41d332faaf13cbe3ed65eba0",
+      "events-race-4.0.sb3": "312345439f9c3c616712b504b0b29c232210f86aa13f8cf9629adc338a684435",
+      "events-guard-4.0.sb3": "43347eb97830450589c3930ccee1113d539015eb48f1eb07f46ce15e1cc19462",
+      "events-ownership-4.0.sb3": "e10c91810cc18a7e9dd3996f509960b04885b82248c20c05f94854457b071853",
+      "events-4.0.sb3": "667898c6f29417b62debf73e1dc80d7624895760fbb17da57e9d58293a03500c"
+    }
+  }
+}
