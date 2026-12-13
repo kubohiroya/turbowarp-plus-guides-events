@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "course": "events",
+  "lessons": 6,
+  "sources": {
+    "story/lesson.ts": "6b070544b372487e0111842a275ef075bc5a6d1650880fae45629a3896267155",
+    "story/talk-lessons.json": "00a965f000321510f4700c13a8f9badf6010bca084c38b4e8a34f64d3b46c7ba",
+    "scripts/build-talk-lessons.ts": "679eb9c68a646e3940d1991c8a0ea94c9987c71aea83a7de16fb25527d7d8a38",
+    "scripts/talk-sprite-builder.ts": "679dff554ac95afc2483bbdf19c807000b6181b89df1af304deb30d58c0c897f",
+    "scripts/talk-star-practice.ts": "608d9fce03c4d17639683fdb26c31fc4ebfb8bed504ba8af075470f14f112302",
+    "exercises/talk/practice.ts": "37f68bb57d6d962abd72f7f9b613a5605ad376ab7aadddc339f5b46fd6010862",
+    "story/assets/pura-explain.png": "dba18c3e6a36ad4878ea00ef523facffec7242d4a045935d491852ccd17068c4",
+    "story/assets/moko-think.png": "e63c011190b84cdc3acd0edc1737cde517c068e94cebe772e905f81203306831",
+    "story/assets/moko-celebrate.png": "1a17f3aece81f6ced883104ca13f8543d446d57bbe1775e8aa3784ad9c71d7a8"
+  },
+  "files": {
+    "index.json": "d6302101955d166d4c09b3810556fccd91e986d87414a08d0768cb40a1fc0baa",
+    "index.html": "045683bbdec6875fdcf45686f04f6a6cc1135dc24b8e58da91ef0b019cbd26cc",
+    "../index.html": "2254b6ae4db4d3e48d9ec3def52cfe2059c04455c6a47735a8623045156c3528",
+    "practice-checks.json": "7aea1c92869b70fd304fabd4d1e0d60fdfaf8d1073702f748ee8241c762b8df8",
+    "entry.json": "6bc8977ac98ba1a3def203ac719f31a726ff7d72b3899dc7af07eba62d0d744a",
+    "message.json": "24426830675d6b3cdd4d5e13a9929a8961ca84e1f72309edc60afd417371163a",
+    "parallel.json": "05b6516ae8dd876097c729eeff71c3bd51ef709a0f63273b2aed0233a0beb009",
+    "race.json": "39aad2bd6d3ce5f91c0abff49fc66b8daa56bc6610b2f3d4ce1e7393ee20c002",
+    "guard.json": "3e4d734ad2303c0f1348b45c4a2cb7198c87aa5706421743c1531fc582d0d09b",
+    "ownership.json": "c2ecd2301001a284d725ab47ad0e393738d9faa66b02e102891b3329d78c6d9b",
+    "assets/entry.sprite3": "a2b6578463e3a76090abd4c77404d0491c4bbf3962cdbb6fc6ce21a5b2d04c18",
+    "assets/guard.sprite3": "f2c57a44db87395efaaed7bee94093cc1c159b20d94e440e99b44f454ea6c0b9",
+    "assets/message.sprite3": "db0a01173eeb5d337f3b27d4738fc109022c8c2c163df30141866974b146acf0",
+    "assets/moko-celebrate.png": "1a17f3aece81f6ced883104ca13f8543d446d57bbe1775e8aa3784ad9c71d7a8",
+    "assets/moko-think.png": "e63c011190b84cdc3acd0edc1737cde517c068e94cebe772e905f81203306831",
+    "assets/moko.sprite3": "c1bf5dfb13276a15af9c8655c75455ec89899523b016ba10bb37105ed20f0a98",
+    "assets/ownership.sprite3": "72462ca9982113ebe2ba4ae411454995ed40002cfa0c7fe231bc287ca52378cd",
+    "assets/parallel.sprite3": "6109e5cfc2a08778e9a3ed5f83fcdba123b2899ba7966edce22e93bad6fe4f78",
+    "assets/pura-explain.png": "dba18c3e6a36ad4878ea00ef523facffec7242d4a045935d491852ccd17068c4",
+    "assets/pura.sprite3": "a98b24381698fe46103da8b949f2f391fdbef431e9f2d8ae5f1e454fc2496e13",
+    "assets/race.sprite3": "c8aac0c29b27a5c581d397092a571331eaf0dc5a4867ae75e0f7b70d541d1f0e"
+  }
+}

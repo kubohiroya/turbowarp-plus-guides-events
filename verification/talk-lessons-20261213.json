@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-13",
+  "issue": "https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5#issuecomment-7661821655",
+  "course": "events",
+  "base": "f3e5b43142a378aa0d1817cc8ad24d416413ce17",
+  "branch": "feat/guide/structured-lessons",
+  "guideBase": "a8f7142424fd8d1ed70645f6a53278f482a22551",
+  "guideHostSHA256": "713bfb8ab245c76c92db31f6bdf3c58c196e60adea2053462b20d0449e8947c1",
+  "editorBase": "32cd7e555616198e3995e9c2055a1e13848a876d",
+  "scratchGui": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+  "scratchVm": "bf7040f667a15bd93b0149085311bd1655a9af1a",
+  "static": {
+    "course": "events",
+    "lessons": 6,
+    "sections": 24,
+    "steps": 109,
+    "references": 36,
+    "blocks": 323,
+    "status": "passed"
+  },
+  "nativeUnits": [
+    {
+      "id": "events-entry",
+      "status": "passed",
+      "observed": {
+        "試合中": 1,
+        "星の数": 1,
+        "受信完了": 1,
+        "送信後の値": 1,
+        "クローンか": 0,
+        "開始（講座 6a08dd34）": "開始（講座 6a08dd34）",
+        "終了（講座 6a08dd34）": "終了（講座 6a08dd34）"
+      }
+    },
+    {
+      "id": "events-message",
+      "status": "passed",
+      "observed": {
+        "試合中": 1,
+        "星の数": 1,
+        "受信完了": 1,
+        "送信後の値": 1,
+        "クローンか": 0,
+        "開始（講座 ccc04707）": "開始（講座 ccc04707）",
+        "終了（講座 ccc04707）": "終了（講座 ccc04707）"
+      }
+    },
+    {
+      "id": "events-parallel",
+      "status": "passed",
+      "observed": {
+        "試合中": 1,
+        "星の数": 1,
+        "受信完了": 1,
+        "送信後の値": 1,
+        "クローンか": 0,
+        "開始（講座 c035dba0）": "開始（講座 c035dba0）",
+        "終了（講座 c035dba0）": "終了（講座 c035dba0）"
+      },
+      "nonblockingSend": 0
+    },
+    {
+      "id": "events-race",
+      "status": "passed",
+      "observed": {
+        "試合中": 1,
+        "星の数": 1,
+        "受信完了": 1,
+        "送信後の値": 1,
+        "クローンか": 0,
+        "開始（講座 6a1f8005）": "開始（講座 6a1f8005）",
+        "終了（講座 6a1f8005）": "終了（講座 6a1f8005）"
+      },
+      "afterEnd": 1
+    },
+    {
+      "id": "events-guard",
+      "status": "passed",
+      "observed": {
+        "試合中": 1,
+        "星の数": 1,
+        "受信完了": 1,
+        "送信後の値": 1,
+        "クローンか": 0,
+        "開始（講座 48f7c65a）": "開始（講座 48f7c65a）",
+        "終了（講座 48f7c65a）": "終了（講座 48f7c65a）"
+      }
+    },
+    {
+      "id": "events-ownership",
+      "status": "passed",
+      "observed": {
+        "試合中": 1,
+        "星の数": 1,
+        "受信完了": 1,
+        "送信後の値": 1,
+        "クローンか": 0,
+        "開始（講座 cc86935d）": "開始（講座 cc86935d）",
+        "終了（講座 cc86935d）": "終了（講座 cc86935d）"
+      },
+      "afterEnd": 0
+    }
+  ],
+  "generatedManifestSHA256": "d75790939e84eb4f83c195b9b707309822e9c011e33bdb9cce39e06a81b24fd3",
+  "scope": "共通画面、実VMへの追加・選択、実ピクセル、使い方セクションの案内先、練習コードの値、停止と再オン、既存作品の保持をヘッドレスで確認。GitHub認証・push・別の人によるプレイテストなど外部操作の完了は主張しない。",
+  "publication": "未実施"
+}
