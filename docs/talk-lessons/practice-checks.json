@@ -1,0 +1,62 @@
+[
+  {
+    "id": "events-entry",
+    "fixture": "assets/entry.sprite3",
+    "key": "b",
+    "variables": {
+      "星の数": 1,
+      "受信完了": 1,
+      "送信後の値": 1
+    }
+  },
+  {
+    "id": "events-message",
+    "fixture": "assets/message.sprite3",
+    "key": "b",
+    "variables": {
+      "星の数": 1,
+      "受信完了": 1,
+      "送信後の値": 1
+    }
+  },
+  {
+    "id": "events-parallel",
+    "fixture": "assets/parallel.sprite3",
+    "key": "b",
+    "variables": {
+      "星の数": 1,
+      "受信完了": 1,
+      "送信後の値": 1
+    }
+  },
+  {
+    "id": "events-race",
+    "fixture": "assets/race.sprite3",
+    "key": "b",
+    "variables": {
+      "星の数": 1,
+      "受信完了": 1,
+      "送信後の値": 1
+    }
+  },
+  {
+    "id": "events-guard",
+    "fixture": "assets/guard.sprite3",
+    "key": "b",
+    "variables": {
+      "星の数": 1,
+      "受信完了": 1,
+      "送信後の値": 1
+    }
+  },
+  {
+    "id": "events-ownership",
+    "fixture": "assets/ownership.sprite3",
+    "key": "b",
+    "variables": {
+      "星の数": 1,
+      "受信完了": 1,
+      "送信後の値": 1
+    }
+  }
+]

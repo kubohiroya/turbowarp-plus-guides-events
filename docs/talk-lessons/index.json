@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "course": "events",
+  "title": "イベント・メッセージ",
+  "lessons": [
+    {
+      "id": "events-entry",
+      "unit": "entry",
+      "title": "イベント・メッセージ：処理の入口を見つける",
+      "summary": "キーの入口とメッセージの入口を区別し、処理がどこから始まるか追えます。",
+      "file": "entry.json"
+    },
+    {
+      "id": "events-message",
+      "unit": "message",
+      "title": "イベント・メッセージ：依頼をメッセージで渡す",
+      "summary": "送信する名前と受信する名前を照合し、依頼の内容と担当を説明できます。",
+      "file": "message.json"
+    },
+    {
+      "id": "events-parallel",
+      "unit": "parallel",
+      "title": "イベント・メッセージ：一緒に動く処理を比べる",
+      "summary": "送って続ける場合と送って待つ場合の、送信側が読む値の違いを確かめられます。",
+      "file": "parallel.json"
+    },
+    {
+      "id": "events-race",
+      "unit": "race",
+      "title": "イベント・メッセージ：終了後も動く理由",
+      "summary": "終了の合図を出した後も、すでに動き始めた処理が続くことを確認できます。",
+      "file": "race.json"
+    },
+    {
+      "id": "events-guard",
+      "unit": "guard",
+      "title": "イベント・メッセージ：進む前に状態を確かめる",
+      "summary": "処理を進める直前に現在の状態を確認し、終了後の加点を抑えられます。",
+      "file": "guard.json"
+    },
+    {
+      "id": "events-ownership",
+      "unit": "ownership",
+      "title": "イベント・メッセージ：開始と終了の担当",
+      "summary": "開始を受け付ける条件と終了の担当を分け、重複する開始を制御できます。",
+      "file": "ownership.json"
+    }
+  ]
+}
