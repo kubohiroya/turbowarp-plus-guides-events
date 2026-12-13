@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "events",
+  "title": "プラとモコのイベント・メッセージ講座",
+  "summary": "送信と受信、待機、終了後の処理を、実際のブロックと変数で追いかけます。",
+  "legacyName": "events",
+  "extraSources": [],
+  "lessons": [
+    {
+      "id": "events-entry",
+      "unit": "entry",
+      "file": "entry.json",
+      "source": "lessons/events-entry.k4.yml",
+      "presentation": "lessons/events-entry.presentation.json"
+    },
+    {
+      "id": "events-message",
+      "unit": "message",
+      "file": "message.json",
+      "source": "lessons/events-message.k4.yml",
+      "presentation": "lessons/events-message.presentation.json"
+    },
+    {
+      "id": "events-parallel",
+      "unit": "parallel",
+      "file": "parallel.json",
+      "source": "lessons/events-parallel.k4.yml",
+      "presentation": "lessons/events-parallel.presentation.json"
+    },
+    {
+      "id": "events-race",
+      "unit": "race",
+      "file": "race.json",
+      "source": "lessons/events-race.k4.yml",
+      "presentation": "lessons/events-race.presentation.json"
+    },
+    {
+      "id": "events-guard",
+      "unit": "guard",
+      "file": "guard.json",
+      "source": "lessons/events-guard.k4.yml",
+      "presentation": "lessons/events-guard.presentation.json"
+    },
+    {
+      "id": "events-ownership",
+      "unit": "ownership",
+      "file": "ownership.json",
+      "source": "lessons/events-ownership.k4.yml",
+      "presentation": "lessons/events-ownership.presentation.json"
+    }
+  ]
+}
