@@ -5,7 +5,7 @@ variables:
   summary: 送信と受信、待機、終了後の処理を、実際のブロックと変数で追いかけます。
 scenes:
   events-entry__motivation:
-    - stage: events-entry__motivationBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -16,21 +16,37 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：処理の入口を見つける
+          1 動機
     - Moko.say:
+        styles:
+          - moko
         stableId: events-entry__want
         text: Aを押すと星が出るけれど、Aの下には星を出すブロックが見当たらない。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__clarify
         text: キーの処理から、別の受信処理へ進む流れを見つけたいのかな？
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-entry__answer
         text: そう。星を作る実際の場所までたどりたい。
         waitFor: advance
     - goto: events-entry__feature
   events-entry__feature:
-    - stage: events-entry__featureBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -41,29 +57,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：処理の入口を見つける
+          2 機能
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__capability
         text: キーの入口とメッセージの入口を区別し、処理がどこから始まるか追えます。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-entry__feature-0
         text: コードを上から読み切ったのに、星が出る始まりが分からない。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__feature-1
         text: Scratchには開始の入口がいくつもある。Aキーで開始する入口と、開始メッセージを受ける入口をたどろう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__feature-2
         text: 同じ対象でも複数のスクリプトが実行される。見た目の並び順だけで実行の順を決めない。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-entry__how
         text: 「処理の入口を見つける」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: events-entry__practice
   events-entry__practice:
-    - stage: events-entry__practiceBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -74,29 +110,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：処理の入口を見つける
+          3 使い方
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__prepare
         text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__practice-0
         text: Aの帽子の下にある初期化、試合中を1にする処理、開始メッセージの送信を順に読もう。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-entry__practice-1
         text: 右上の「開始（講座…）を受け取ったとき」を探すね。同じ名前のメッセージを受けて、待機の後に星の数を増やしクローンを作る。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__practice-2
         text: Aのかたまりをクリックし、約0.25秒後に星の数が1になることを確認しよう。実行画面では星が短い間現れる。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-entry__practice-3
         text: クローンの開始帽子も別の入口だね。表示して約1秒後に消える処理を読み、最初のキーから三つの入口のつながりを説明する。
         waitFor: advance
     - goto: events-entry__more
   events-entry__more:
-    - stage: events-entry__moreBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -107,7 +163,19 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：処理の入口を見つける
+          4 補足
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__question
         text: |-
           この場面で試すなら、どちら？
@@ -116,19 +184,27 @@ scenes:
           自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__explanation
         text: A。何が入口を動かすかをそろえると、スクリプトどうしをたどれる。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-entry__caution-0
         text: スクリプトの画面上の並び順は、そのまま実行順を意味しない。帽子と送信先をたどる。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-entry__caution-1
         text: 会話を先へ進めてもAを実行したことにはならない。自分で対象のかたまりを実行し、変数の値を確認する。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles:
+          - moko
         stableId: events-entry__takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
@@ -136,7 +212,7 @@ scenes:
         waitFor: advance
     - goto: events-message__motivation
   events-message__motivation:
-    - stage: events-message__motivationBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -147,21 +223,37 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：依頼をメッセージで渡す
+          1 動機
     - Moko.say:
+        styles:
+          - moko
         stableId: events-message__want
         text: 開始の合図を送ったのに、別の名前で待っていた処理が動かなかった。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__clarify
         text: 送り手と受け手の名前が一致しているかを確認したいのかな？
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-message__answer
         text: うん。名前を変えるときに両方を追えるようにしたい。
         waitFor: advance
     - goto: events-message__feature
   events-message__feature:
-    - stage: events-message__featureBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -172,29 +264,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：依頼をメッセージで渡す
+          2 機能
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__capability
         text: 送信する名前と受信する名前を照合し、依頼の内容と担当を説明できます。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-message__feature-0
         text: 「開始」を送るたび、誰かが聞いていると信じてる。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__feature-1
         text: メッセージパネルで「送信」と「受信」を確認できる。受信先が必要な処理を持つか、名前が合うかを調べよう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__feature-2
         text: 連絡は「試合を開始」のように起きたことが分かる名前が便利。受信側に処理を置くと、送り手から細部を隠せる。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-message__how
         text: 「依頼をメッセージで渡す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: events-message__practice
   events-message__practice:
-    - stage: events-message__practiceBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -205,30 +317,50 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：依頼をメッセージで渡す
+          3 使い方
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__prepare
         text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__practice-0
         text: Aの送信メニューと右上の受信帽子で、同じ開始メッセージが選ばれているか確認しよう。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-message__practice-1
         text: Bにも同じ名前の送信があるね。作品全体からのキーワード検索で「開始」を探し、送る側と受ける側を分けて読む。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__practice-2
         text: Bのかたまりをクリックし、星の数1・受信完了1になることを確かめよう。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-message__practice-3
         text: メッセージ名を変える場合は、送信と受信の両方を確認するね。講座用の識別子を外して、既存作品の同名メッセージへ意図せず接続しないようにする。
         waitFor: advance
     - broadcastMessageAndWait: events-message__講座の操作を確かめる
     - goto: events-message__more
   events-message__more:
-    - stage: events-message__moreBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -239,7 +371,19 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：依頼をメッセージで渡す
+          4 補足
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__question
         text: |-
           この場面で試すなら、どちら？
@@ -248,19 +392,27 @@ scenes:
           自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__explanation
         text: B。どの役が受け取り何をするかを確かめると、思いがけない実行も見つけやすい。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-message__caution-0
         text: メッセージはスプライト間で共有できる。送信しただけで、受け手が存在することや期待する処理が完了したことは保証されない。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-message__caution-1
         text: 一つのメッセージに受信処理が複数あれば複数が動く。対象の数と役割を確認する。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles:
+          - moko
         stableId: events-message__takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
@@ -268,7 +420,7 @@ scenes:
         waitFor: advance
     - goto: events-parallel__motivation
   events-parallel__motivation:
-    - stage: events-parallel__motivationBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -279,21 +431,37 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：一緒に動く処理を比べる
+          1 動機
     - Moko.say:
+        styles:
+          - moko
         stableId: events-parallel__want
         text: メッセージを送った直後に結果を読んだら、まだゼロだった。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__clarify
         text: 受信側が待っている間に、送信側だけ先へ進んだのかな？
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-parallel__answer
         text: それをAとBの同じ条件で比べたい。
         waitFor: advance
     - goto: events-parallel__feature
   events-parallel__feature:
-    - stage: events-parallel__featureBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -304,29 +472,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：一緒に動く処理を比べる
+          2 機能
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__capability
         text: 送って続ける場合と送って待つ場合の、送信側が読む値の違いを確かめられます。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-parallel__feature-0
         text: 送ったから相手の処理がもう終わったよね。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__feature-1
         text: 「送る」は受け取るスクリプトを始める。「送って待つ」なら、送った側は受け取ったスクリプトの終了を待つ。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__feature-2
         text: Aは受信側が待つ間に次の値を読む。Bは受信側の終了を待ってから読む。ただし他のキーや別のスクリプトまで停止するわけではないよ。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-parallel__how
         text: 「一緒に動く処理を比べる」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: events-parallel__practice
   events-parallel__practice:
-    - stage: events-parallel__practiceBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -337,29 +525,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：一緒に動く処理を比べる
+          3 使い方
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__prepare
         text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__practice-0
         text: Aのかたまりをクリックし、約0.3秒待って変数を見ると、受信完了は1でも送信後の値は0だと確認できるよ。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-parallel__practice-1
         text: Aでは受信側が0.25秒待つ間に、送信側が受信完了の0を読み取って保存したんだね。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__practice-2
         text: Bのかたまりをクリックしよう。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になる。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-parallel__practice-3
         text: 二つの送信ブロックと、値を読む場所を並べて説明するね。待機が必要なのはどちらの結果を使うためかを言葉にする。
         waitFor: advance
     - goto: events-parallel__more
   events-parallel__more:
-    - stage: events-parallel__moreBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -370,7 +578,19 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：一緒に動く処理を比べる
+          4 補足
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__question
         text: |-
           この場面で試すなら、どちら？
@@ -379,19 +599,27 @@ scenes:
           自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__explanation
         text: A。誰が待つのかを意識すると、同時に動く部分を切り分けられる。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-parallel__caution-0
         text: 送って待つ間も、作品全体の他のスクリプトがすべて止まるわけではない。別の入力が状態を変える場合がある。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-parallel__caution-1
         text: 受信側に終わらない処理があると、送信側も待ち続ける。完了の条件を確認する。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles:
+          - moko
         stableId: events-parallel__takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
@@ -399,7 +627,7 @@ scenes:
         waitFor: advance
     - goto: events-race__motivation
   events-race__motivation:
-    - stage: events-race__motivationBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -410,21 +638,37 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：終了後も動く理由
+          1 動機
     - Moko.say:
+        styles:
+          - moko
         stableId: events-race__want
         text: 試合中を0にしたのに、少し後で星が増えた。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__clarify
         text: 開始して待っていた処理が、終了後も条件を確かめず進んだのかな？
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-race__answer
         text: うん。Cを一回実行して、その順番を確認したい。
         waitFor: advance
     - goto: events-race__feature
   events-race__feature:
-    - stage: events-race__featureBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -435,29 +679,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：終了後も動く理由
+          2 機能
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__capability
         text: 終了の合図を出した後も、すでに動き始めた処理が続くことを確認できます。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-race__feature-0
         text: ゲーム終了したのに、星出し係は残業してる！
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__feature-1
         text: 終了で試合中は0になる。でも、開始で始まり0.25秒待っていた処理は、試合中を見ずに進んでいるよ。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__feature-2
         text: この教材ではCを一回実行しよう。開始の0.05秒後に終了を送り、受信側が進んだ後の星の数を確認できる。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-race__how
         text: 「終了後も動く理由」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: events-race__practice
   events-race__practice:
-    - stage: events-race__practiceBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -468,29 +732,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：終了後も動く理由
+          3 使い方
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__prepare
         text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__practice-0
         text: Cは開始を送り、0.05秒待って終了を送る。受信側は0.25秒待つので、その途中で終了する順番になるよ。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-race__practice-1
         text: Cのかたまりをクリックし、約0.3秒後に試合中0・星の数1になっているか確認するね。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__practice-2
         text: 開始の受信処理の「もし1=1」を探そう。試合の状態とは無関係に真になるため、終了後でも加点と星作りへ進む。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-race__practice-3
         text: 期待は試合中0の後に星を増やさないことだね。終了の合図を送る側だけでなく、待機から戻った側の条件を直す必要があると記録する。
         waitFor: advance
     - goto: events-race__more
   events-race__more:
-    - stage: events-race__moreBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -501,7 +785,19 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：終了後も動く理由
+          4 補足
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__question
         text: |-
           この場面で試すなら、どちら？
@@ -510,19 +806,27 @@ scenes:
           自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__explanation
         text: B。終了の合図と、実際に処理をやめる条件を区別しよう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-race__caution-0
         text: この例は一回の待機の後に一個だけ作る。長い繰り返しでも、続ける前に状態を確認する考え方は同じ。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-race__caution-1
         text: 終了メッセージは全スクリプトを自動停止する命令ではない。受け手が何をするかによって動きが決まる。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles:
+          - moko
         stableId: events-race__takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
@@ -530,7 +834,7 @@ scenes:
         waitFor: advance
     - goto: events-guard__motivation
   events-guard__motivation:
-    - stage: events-guard__motivationBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -541,21 +845,37 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：進む前に状態を確かめる
+          1 動機
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__want
         text: 待つ前に試合中を確認しただけでは、途中で終了する場合に間に合わなかった。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__clarify
         text: 待った後、実際に星を増やす直前にも状態を読みたいのかな？
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__answer
         text: そう。条件を変えた前後をCで比べたい。
         waitFor: advance
     - goto: events-guard__feature
   events-guard__feature:
-    - stage: events-guard__featureBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -566,33 +886,55 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：進む前に状態を確かめる
+          2 機能
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__capability
         text: 処理を進める直前に現在の状態を確認し、終了後の加点を抑えられます。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__feature-0
         text: 待つ前にゲーム中なら、起きてからもゲーム中だよね。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__feature-1
         text: 待っている間にBが押されるかもしれない。星を出す直前に「試合＝プレイ中」を確かめよう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__feature-2
         text: 今回の練習には条件ブロックがすでにあり、初期値は「もし1＝1」。これを試合の状態を調べる条件に置き換える。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__feature-3
         text: 止まっている間にゲームが終わることもある。図の真ん中、待機が終わった直後に状態を見るんだね。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__how
         text: 「進む前に状態を確かめる」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: events-guard__practice
   events-guard__practice:
-    - stage: events-guard__practiceBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -603,29 +945,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：進む前に状態を確かめる
+          3 使い方
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__prepare
         text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__practice-0
         text: 故障入りのCを一度実行し、試合中0でも星の数が1になることを確認しよう。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__practice-1
         text: 開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」に置き換えるね。左の1を変数「試合中」にする。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__practice-2
         text: もう一度Cを実行し、試合中0・星の数0になることを確かめよう。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__practice-3
         text: Bも実行するね。終了していない場合は星の数1になることを確認し、必要な処理まで止めていないか比べる。
         waitFor: advance
     - goto: events-guard__more
   events-guard__more:
-    - stage: events-guard__moreBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -636,7 +998,19 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：進む前に状態を確かめる
+          4 補足
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__question
         text: |-
           この場面で試すなら、どちら？
@@ -645,19 +1019,27 @@ scenes:
           自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__explanation
         text: A。待つ前に正しかった条件は途中で変わる。動作の直前にも確かめよう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-guard__caution-0
         text: 状態を読む場所が重要。待機の前だけで判断すると、待っている間の変更を見落とす。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__caution-1
         text: この確認は一回の終了を扱う。複数の開始を同時に受ける設計では、開始の重複や世代番号なども別に検討する。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles:
+          - moko
         stableId: events-guard__takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
@@ -665,7 +1047,7 @@ scenes:
         waitFor: advance
     - goto: events-ownership__motivation
   events-ownership__motivation:
-    - stage: events-ownership__motivationBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -676,21 +1058,37 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：開始と終了の担当
+          1 動機
     - Moko.say:
+        styles:
+          - moko
         stableId: events-ownership__want
         text: 開始を何度も押したら、同じ試合の星出しが重なった。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__clarify
         text: プレイ中の開始は無視し、終了してから次の開始を受けたいのかな？
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-ownership__answer
         text: そう。その約束を、入口と受信側の両方で確かめたい。
         waitFor: advance
     - goto: events-ownership__feature
   events-ownership__feature:
-    - stage: events-ownership__featureBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -701,29 +1099,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：開始と終了の担当
+          2 機能
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__capability
         text: 開始を受け付ける条件と終了の担当を分け、重複する開始を制御できます。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-ownership__feature-0
         text: Aを連打すれば星がもっとたくさん出る！ これは仕様です！
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__feature-1
         text: 連打で何が起きるかも確認しよう。一回だけ開始したいなら、プレイ中の開始を無視する、または古い処理を終了させると決める。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__feature-2
         text: 開始は試合を始める係、終了は状態を変える係、星出しは状態を見て働く係。誰が何を受け持つかを書けば、次の修正がしやすい。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-ownership__how
         text: 「開始と終了の担当」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: events-ownership__practice
   events-ownership__practice:
-    - stage: events-ownership__practiceBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -734,29 +1152,49 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：開始と終了の担当
+          3 使い方
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__prepare
         text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__practice-0
         text: この単元のAには「試合中=0なら開始」があり、開始の受信側にも「試合中=1なら星を作る」が入っているよ。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-ownership__practice-1
         text: Rで初期化してからAを二回、間を空けて実行するね。一回目で試合中が1になるので、二回目は新しい開始を送らず、星の数は1のままになる。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__practice-2
         text: Cで開始直後に終了する場合も試そう。受信側の条件が終了後の星作りを抑えるので、星の数0になる。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-ownership__practice-3
         text: 開始を受け付ける係、試合中を書き換える係、星を作る係をコードから説明するね。再開前は古い処理が終わったことも確認する。
         waitFor: advance
     - goto: events-ownership__more
   events-ownership__more:
-    - stage: events-ownership__moreBoard
+    - stage: board
     - Pura.show:
         skin: PuraExplain
         x: -85
@@ -767,7 +1205,19 @@ scenes:
         x: 85
         y: -95
         scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          イベント・メッセージ：開始と終了の担当
+          4 補足
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__question
         text: |-
           この場面で試すなら、どちら？
@@ -776,24 +1226,43 @@ scenes:
           自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__explanation
         text: B。タイミングの期待を、担当・状態・開始条件で説明できると直しやすい。
         waitFor: advance
     - Pura.say:
+        styles:
+          - pura
         stableId: events-ownership__caution-0
         text: この短い例では古い処理が0.25秒で終わる。途中でRやBを連打するなど、別の再開条件まで保証するものではない。
         waitFor: advance
     - Moko.say:
+        styles:
+          - moko
         stableId: events-ownership__caution-1
         text: 実際の作品で長い処理を再開するなら、前の試合の処理が新しい状態へ書き込まない仕組みも必要になる。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
+        styles:
+          - moko
         stableId: events-ownership__takeaway
         text: |-
           操作した場所と結果を自分で確かめるね。
           タイミングの期待を、担当・状態・開始条件で説明できると直しやすい。
         waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
 assets:
   PuraExplain:
     kind: costume
@@ -807,83 +1276,19 @@ assets:
     kind: costume
     target: Moko
     name: MokoCelebrate
-  events-entry__motivationBoard:
+  board:
     kind: backdrop
-    name: events-entry__motivation
-  events-entry__featureBoard:
-    kind: backdrop
-    name: events-entry__feature
-  events-entry__practiceBoard:
-    kind: backdrop
-    name: events-entry__practice
-  events-entry__moreBoard:
-    kind: backdrop
-    name: events-entry__more
-  events-message__motivationBoard:
-    kind: backdrop
-    name: events-message__motivation
-  events-message__featureBoard:
-    kind: backdrop
-    name: events-message__feature
-  events-message__practiceBoard:
-    kind: backdrop
-    name: events-message__practice
-  events-message__moreBoard:
-    kind: backdrop
-    name: events-message__more
-  events-parallel__motivationBoard:
-    kind: backdrop
-    name: events-parallel__motivation
-  events-parallel__featureBoard:
-    kind: backdrop
-    name: events-parallel__feature
-  events-parallel__practiceBoard:
-    kind: backdrop
-    name: events-parallel__practice
-  events-parallel__moreBoard:
-    kind: backdrop
-    name: events-parallel__more
-  events-race__motivationBoard:
-    kind: backdrop
-    name: events-race__motivation
-  events-race__featureBoard:
-    kind: backdrop
-    name: events-race__feature
-  events-race__practiceBoard:
-    kind: backdrop
-    name: events-race__practice
-  events-race__moreBoard:
-    kind: backdrop
-    name: events-race__more
-  events-guard__motivationBoard:
-    kind: backdrop
-    name: events-guard__motivation
-  events-guard__featureBoard:
-    kind: backdrop
-    name: events-guard__feature
-  events-guard__practiceBoard:
-    kind: backdrop
-    name: events-guard__practice
-  events-guard__moreBoard:
-    kind: backdrop
-    name: events-guard__more
-  events-ownership__motivationBoard:
-    kind: backdrop
-    name: events-ownership__motivation
-  events-ownership__featureBoard:
-    kind: backdrop
-    name: events-ownership__feature
-  events-ownership__practiceBoard:
-    kind: backdrop
-    name: events-ownership__practice
-  events-ownership__moreBoard:
-    kind: backdrop
-    name: events-ownership__more
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
 actors:
   Pura: PuraExplain
   Moko: MokoThink
+  Heading: Heading
 cover:
-  backdrop: events-entry__motivationBoard
+  backdrop: board
 controls:
   keymaps:
     production:
