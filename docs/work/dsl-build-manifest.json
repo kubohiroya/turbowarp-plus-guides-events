@@ -2,114 +2,120 @@
   "version": 1,
   "course": "events",
   "app": {
-    "version": "4.0.91",
-    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
-    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "version": "4.0.102",
+    "baseSha256": "5f4b558b2e2ee140d07f9e5ff9972cb105b5a1ad728896a5434a851875e0729f",
+    "runtimeSha256": "79b0cb408c2f8ef72bf7bfa97e3501657059a1183ff68889ab13dd4d7283c718",
     "requiredCapability": "direct-story-start-v1"
   },
   "artifacts": [
     {
       "filename": "events-entry-4.0.sb3",
-      "bytes": 1845458,
-      "sha256": "c099d190082a5cfb41a5bfa521006e4513da1614c53a3872acadf627ff2b22c3",
+      "bytes": 1853522,
+      "sha256": "6a9b0977ae3fbe9a8f295e58763310f465d21839ce44e8888af8094cf826d5ca",
       "source": "story/lessons/events-entry.k4.yml",
-      "sourceSha256": "318cc272fd18815d3c87f0e0d36b31e22bd73041b225e04b59fe01c5139354c4",
+      "sourceSha256": "3856a3b5450e39cd00bab0270e2c5b803b7ac1a91042210d40a38c3b66f08527",
       "sections": 4,
       "speeches": 18,
       "targets": [
         "Stage",
         "講座：処理の入口を見つける",
         "Pura",
-        "Moko"
+        "Moko",
+        "Heading"
       ],
       "operationWaits": 0
     },
     {
       "filename": "events-message-4.0.sb3",
-      "bytes": 1846171,
-      "sha256": "0302d1deeaf2f09572f185537e71a10e2a35d3b132398af7a3759eb04f06231a",
+      "bytes": 1853980,
+      "sha256": "02ca10c66f1da558d85fdf88ec9336a7d8eb204d4f8aaa6ed15fbb7b6e46f0fd",
       "source": "story/lessons/events-message.k4.yml",
-      "sourceSha256": "de6aaca091600a70a19a895d1f807290dc1206c6cad26fe01ee58fc315ab6943",
+      "sourceSha256": "71da3d3abf31e0fdea04eab3e2c8ae43d2097a9db1df96bb0a29ea1f522e2cc4",
       "sections": 4,
       "speeches": 18,
       "targets": [
         "Stage",
         "講座：依頼をメッセージで渡す",
         "Pura",
-        "Moko"
+        "Moko",
+        "Heading"
       ],
       "operationWaits": 1
     },
     {
       "filename": "events-parallel-4.0.sb3",
-      "bytes": 1845384,
-      "sha256": "f32a2501769f2ec92b4c8ad52d9bf6a30ec5b49b41d332faaf13cbe3ed65eba0",
+      "bytes": 1853408,
+      "sha256": "2dc0d7edadd26cdc37157cf88a30599278b6f6fa7222044490c933614e46cb97",
       "source": "story/lessons/events-parallel.k4.yml",
-      "sourceSha256": "8318e51599e9a075669d335ba50159263112e57bda5e3ec4b615c31893d7a0d1",
+      "sourceSha256": "f99bee08964674bdba7e1a82ca26e060b3df37606c620dd6bd82c92280bb9b1a",
       "sections": 4,
       "speeches": 18,
       "targets": [
         "Stage",
         "講座：一緒に動く処理を比べる",
         "Pura",
-        "Moko"
+        "Moko",
+        "Heading"
       ],
       "operationWaits": 0
     },
     {
       "filename": "events-race-4.0.sb3",
-      "bytes": 1845378,
-      "sha256": "312345439f9c3c616712b504b0b29c232210f86aa13f8cf9629adc338a684435",
+      "bytes": 1853481,
+      "sha256": "7296176832cd9d35453c781dd87bc26e4ed16e6e6139dcfca5faf61056af3b66",
       "source": "story/lessons/events-race.k4.yml",
-      "sourceSha256": "7a3bf95102d76a2c3b93ed27fb5c4e93928312e66700b24d785888170ec0bca5",
+      "sourceSha256": "033155ce34ce38da50a5802672cc026861b14f95cad0b8d1ae79d9bd32950321",
       "sections": 4,
       "speeches": 18,
       "targets": [
         "Stage",
         "講座：終了後も動く理由",
         "Pura",
-        "Moko"
+        "Moko",
+        "Heading"
       ],
       "operationWaits": 0
     },
     {
       "filename": "events-guard-4.0.sb3",
-      "bytes": 1845638,
-      "sha256": "43347eb97830450589c3930ccee1113d539015eb48f1eb07f46ce15e1cc19462",
+      "bytes": 1853760,
+      "sha256": "cc3c06f7d38edd69587e287b2269f4224bfc6f0338d5f126872ab2430bd3fd26",
       "source": "story/lessons/events-guard.k4.yml",
-      "sourceSha256": "47f32d29f3934e4f8a7ef399d34c156776fdd988e3934f2baa00c437b05e4e29",
+      "sourceSha256": "9f7da5de6d4e456756c734387b1791180801555c0deb667a6a12bc7551cfc0f7",
       "sections": 4,
       "speeches": 19,
       "targets": [
         "Stage",
         "講座：進む前に状態を確かめる",
         "Pura",
-        "Moko"
+        "Moko",
+        "Heading"
       ],
       "operationWaits": 0
     },
     {
       "filename": "events-ownership-4.0.sb3",
-      "bytes": 1845669,
-      "sha256": "e10c91810cc18a7e9dd3996f509960b04885b82248c20c05f94854457b071853",
+      "bytes": 1853744,
+      "sha256": "a71a5513c1d2f3fbeb5a03d09e8ce420f6dc6448eff76abfdc9f9dd2ccc45cd5",
       "source": "story/lessons/events-ownership.k4.yml",
-      "sourceSha256": "944b6a207af75f39ea21f17311b5afc003bc55f57346edfd8b8f3ba2f204293c",
+      "sourceSha256": "b2441c71fa99732c487081aa89fb90bc29fdfc4b5dab3c17808f19c9aec0b91f",
       "sections": 4,
       "speeches": 18,
       "targets": [
         "Stage",
         "講座：開始と終了の担当",
         "Pura",
-        "Moko"
+        "Moko",
+        "Heading"
       ],
       "operationWaits": 0
     },
     {
       "filename": "events-4.0.sb3",
-      "bytes": 1885187,
-      "sha256": "667898c6f29417b62debf73e1dc80d7624895760fbb17da57e9d58293a03500c",
+      "bytes": 1888332,
+      "sha256": "bcba08d974fcdc00121fdb69533755ac5656290d41705cd18147db35da61ce35",
       "source": "story/events.k4.yml",
-      "sourceSha256": "eba2abda62d640bdff2bd60cd3e118e66b334f1e613547899f9f5fc0f77e6cbf",
+      "sourceSha256": "71f6ce4bc57257f318697f02aeb0b8a3b5cfe49c6cc017c496f7a3714e77cf50",
       "sections": 24,
       "speeches": 109,
       "targets": [
@@ -121,7 +127,8 @@
         "講座：進む前に状態を確かめる",
         "講座：開始と終了の担当",
         "Pura",
-        "Moko"
+        "Moko",
+        "Heading"
       ],
       "operationWaits": 1
     }
