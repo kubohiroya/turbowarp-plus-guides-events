@@ -181,7 +181,7 @@ scenes:
           この場面で試すなら、どちら？
           A：送る側と受ける側のハットを探す
           B：コード画面の上から順に実行と考える
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -389,7 +389,7 @@ scenes:
           この場面で試すなら、どちら？
           A：名前だけで実行を保証したと思う
           B：送受信の関係を両側から見る
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -596,7 +596,7 @@ scenes:
           この場面で試すなら、どちら？
           A：送信側だけが受信側の終了を待つ
           B：全作品の処理を止めて待つ
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -803,7 +803,7 @@ scenes:
           この場面で試すなら、どちら？
           A：Bを押せば全スクリプトが止まるはず
           B：すでに始まった繰り返しを調べる
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1016,7 +1016,7 @@ scenes:
           この場面で試すなら、どちら？
           A：出現する直前に状態を読む
           B：最初に一回だけ状態を読む
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1223,7 +1223,7 @@ scenes:
           この場面で試すなら、どちら？
           A：衝突するたびに長い待ち時間を足す
           B：開始と終了の担当と条件を決める
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1292,7 +1292,6 @@ cover:
 controls:
   keymaps:
     tutorial:
-      Space: null
       ArrowLeft: history.previousAction
       ArrowRight: navigation.nextAction
       ArrowUp: history.previousScene
