@@ -1,0 +1,438 @@
+{
+  "inputs": "ce500928a09ae2c606e2e1ac079fe79ac653132dc826209ae08a516c6628676d",
+  "renderer": "9194208b0a08ac000fc4f628148e183c083d3be79df6ba71df5d811628a675bc",
+  "files": {
+    "assets/diagram-events-entry-0.gif": {
+      "input": "b8b3943524e8548d5c6ab6812844b060c1554db654944798fb4b5faa7485c00b",
+      "sha256": "28143cfaa8696aaab2419cbd73696bcb4612e52e7ae97093f7cfa01ee4552e04",
+      "frames": [
+        [
+          800,
+          18430
+        ],
+        [
+          55827,
+          72911
+        ],
+        [
+          112847,
+          131308
+        ]
+      ]
+    },
+    "assets/diagram-events-entry-1.gif": {
+      "input": "7c926716aa1f0193969ade5e35b7c4e4d23594d4d34277feb8c6e91a25120ae8",
+      "sha256": "30c4370714993898e369873e8a7a2f730a53b0724c5bd9fe252c0644b4b1dcd9",
+      "frames": [
+        [
+          800,
+          12298
+        ],
+        [
+          27331,
+          40555
+        ],
+        [
+          58887,
+          75537
+        ]
+      ]
+    },
+    "assets/diagram-events-entry-2.gif": {
+      "input": "78aa444b81b9a19f2b5a8b5f0ce1d9f10c6443f305c6bc61206e631579ca83d7",
+      "sha256": "fa06cd411f8d7d70014e79e4353db0f1c0a90999e776d214ac98e5d9f03178a3",
+      "frames": [
+        [
+          800,
+          15696
+        ],
+        [
+          43756,
+          59671
+        ],
+        [
+          89584,
+          107397
+        ]
+      ]
+    },
+    "assets/diagram-events-entry-3.gif": {
+      "input": "d15406288f2712f0d9ef2a46376c6546bc99eee27fbb0169c1730d783b4a5c89",
+      "sha256": "4f18115b3669f3f72973afba65e7e30575f9cd240f694339147fc836f192da8f",
+      "frames": [
+        [
+          800,
+          18323
+        ],
+        [
+          47670,
+          66005
+        ],
+        [
+          100584,
+          119673
+        ]
+      ]
+    },
+    "assets/diagram-events-message-0.gif": {
+      "input": "33c85d1256f146e003d4d0f313c6737dc01f5080fb70fadbc88bb8db10a52d2b",
+      "sha256": "47fdef35ad80cf070deec31510ba50c4003078ed36368ec778cc0cf48cb9d26f",
+      "frames": [
+        [
+          800,
+          18695
+        ],
+        [
+          56894,
+          75190
+        ],
+        [
+          116660,
+          134604
+        ]
+      ]
+    },
+    "assets/diagram-events-message-1.gif": {
+      "input": "c37e97f9fd35ef646a2e9c4dc789e611aa611590a344b8099391ea31d2787c17",
+      "sha256": "231011864d926bb946cedcba88a7980944b9da08733dfd2a4ef701a0e5d611cb",
+      "frames": [
+        [
+          800,
+          13627
+        ],
+        [
+          29702,
+          45174
+        ],
+        [
+          66321,
+          85208
+        ]
+      ]
+    },
+    "assets/diagram-events-message-2.gif": {
+      "input": "1faed1b0382787b14eae5813b881eaf97c22edf7042df04fa59d942f1d685351",
+      "sha256": "9b6d903a7fad4dcf93138a6706771503cdd37101fb0dc153d8ecf5a8e96ad7b0",
+      "frames": [
+        [
+          800,
+          16344
+        ],
+        [
+          45112,
+          61742
+        ],
+        [
+          94799,
+          112911
+        ]
+      ]
+    },
+    "assets/diagram-events-message-3.gif": {
+      "input": "208aeef94b6ed16068a6fa70068d6e331dc887428b7f72057453d4f42de90447",
+      "sha256": "e00c8c0742bca19a089165c1511d2cb5f67b1fb21a2365b2f5ade4ce77678501",
+      "frames": [
+        [
+          800,
+          18437
+        ],
+        [
+          48352,
+          67430
+        ],
+        [
+          104458,
+          123141
+        ]
+      ]
+    },
+    "assets/diagram-events-parallel-0.gif": {
+      "input": "e09b3b5aeb029723d4b575ab4667bd241dfa85ef978e07761fd1b7e45e22f3a1",
+      "sha256": "7371a13a48ead9bcba9be7c595f0ca673defd2b343f413e2a2025dcccf66ecb0",
+      "frames": [
+        [
+          800,
+          20408
+        ],
+        [
+          62685,
+          82464
+        ],
+        [
+          124796,
+          144343
+        ]
+      ]
+    },
+    "assets/diagram-events-parallel-1.gif": {
+      "input": "f9e8bac0c697d4439c1e3aaa10fc4d8a1873b39d65a597fad3ef58a9b9db68fc",
+      "sha256": "893cc7584cd606e476893f017c2dc404ca2e5414b60b6ebdd8f82780a3808617",
+      "frames": [
+        [
+          800,
+          15632
+        ],
+        [
+          36850,
+          55244
+        ],
+        [
+          72134,
+          90146
+        ]
+      ]
+    },
+    "assets/diagram-events-parallel-2.gif": {
+      "input": "62e244aa9f8af76a1237a06b6aaf1faacca58d46fa1f13504b5a9cbee6e4a3a2",
+      "sha256": "4988b98034b5081048c664cc3f41a66d12db2c3c56ffa99a1da2c63bec271679",
+      "frames": [
+        [
+          800,
+          18573
+        ],
+        [
+          54121,
+          73648
+        ],
+        [
+          103484,
+          121659
+        ]
+      ]
+    },
+    "assets/diagram-events-parallel-3.gif": {
+      "input": "a76925039b4c8bd940d1ab5df1a854518e96ff4d428190729fd907aaf6694232",
+      "sha256": "5bfdf3d6f98343c0954f6d5901c69c8308ab9710b39cfc3d46fca4be67e0bd18",
+      "frames": [
+        [
+          800,
+          19769
+        ],
+        [
+          54331,
+          74552
+        ],
+        [
+          113047,
+          134073
+        ]
+      ]
+    },
+    "assets/diagram-events-race-0.gif": {
+      "input": "0af7c5d8098d9025a5f869f07d83669d72704228e809e54aa7c7ba8ae9f75035",
+      "sha256": "cdb5f99a7925384a072b21954b7b137c99e774ec0d32639bb0d75009dc98917e",
+      "frames": [
+        [
+          800,
+          18737
+        ],
+        [
+          58240,
+          76937
+        ],
+        [
+          116459,
+          135418
+        ]
+      ]
+    },
+    "assets/diagram-events-race-1.gif": {
+      "input": "0325de62c0b69625e3aff4bce3d57c166e0c2fb5a858fe93b2bd9c7bba7b8857",
+      "sha256": "d5c64336c0fa23884ef0b961eb41d270902bf2f427ea640ed827b779b2a9db55",
+      "frames": [
+        [
+          800,
+          16464
+        ],
+        [
+          34230,
+          53138
+        ],
+        [
+          71884,
+          91510
+        ]
+      ]
+    },
+    "assets/diagram-events-race-2.gif": {
+      "input": "b34d9d6db344b703f7e356478ac1e324525a40584a07e31f7d9eb91d15804ed1",
+      "sha256": "8573c2939d32809429590ac557928cf3ecc7e1b11950bb2a5c6e3fa7c3f167dd",
+      "frames": [
+        [
+          800,
+          18362
+        ],
+        [
+          48812,
+          66574
+        ],
+        [
+          97144,
+          114571
+        ]
+      ]
+    },
+    "assets/diagram-events-race-3.gif": {
+      "input": "afc9211b348cc17860cf7d3264b33eee7a76ba41e07c6c22839fe43f8de1cb09",
+      "sha256": "6830b6f8ab6ca4a7bc9bb9b7bdab0c90d1039d9d5e8b7bd34e55e67bde1b1692",
+      "frames": [
+        [
+          800,
+          19547
+        ],
+        [
+          51010,
+          70533
+        ],
+        [
+          106112,
+          126464
+        ]
+      ]
+    },
+    "assets/diagram-events-guard-0.gif": {
+      "input": "dc9ceb189a739b031c44b15758c69630ba4cbec208105c6c1aed96d99563226c",
+      "sha256": "dc22db2c82865a30a70d0ef42ff2a80c9def2413b50ebcabfc97a9c187404f7d",
+      "frames": [
+        [
+          800,
+          19249
+        ],
+        [
+          61235,
+          80574
+        ],
+        [
+          123797,
+          143178
+        ]
+      ]
+    },
+    "assets/diagram-events-guard-1.gif": {
+      "input": "d4383c94800ac905ffda0c6c0318030c5c91008bc01f9c29cd762824fca96e8b",
+      "sha256": "089535eb35c736c88d30724cab89bc005cab6641f5e1d9170b0c84b556d4f7bb",
+      "frames": [
+        [
+          800,
+          16271
+        ],
+        [
+          33641,
+          51807
+        ],
+        [
+          75401,
+          95797
+        ]
+      ]
+    },
+    "assets/diagram-events-guard-2.gif": {
+      "input": "e01cf4d5bcdbc1e484b0163a704e755bc51738bb0a10d9f2e0420b04735ff090",
+      "sha256": "d530197e987c7250a4bd97b65b4062ec2d8df5303f1b5475a630c70457b33e5c",
+      "frames": [
+        [
+          800,
+          18841
+        ],
+        [
+          49510,
+          67503
+        ],
+        [
+          102193,
+          120599
+        ]
+      ]
+    },
+    "assets/diagram-events-guard-3.gif": {
+      "input": "3a0ae555b1ddecb33e9220498d678a9e06b40c13c99361df876a0076db0d605e",
+      "sha256": "2bba5bd823a501b6f3f96f461476b2dfc7deb269e40b8c41633867c107b6fdd7",
+      "frames": [
+        [
+          800,
+          20109
+        ],
+        [
+          53116,
+          73275
+        ],
+        [
+          111735,
+          132072
+        ]
+      ]
+    },
+    "assets/diagram-events-ownership-0.gif": {
+      "input": "f57328e4b7069a577fd88b71baab615808042248acd1506ebd4f45748c27a00e",
+      "sha256": "0349dc4b4aa122a2a4317b81ed5a2dd64241a45e4ea16e8aa17c8794744a6084",
+      "frames": [
+        [
+          800,
+          19331
+        ],
+        [
+          57853,
+          76862
+        ],
+        [
+          115359,
+          134824
+        ]
+      ]
+    },
+    "assets/diagram-events-ownership-1.gif": {
+      "input": "9350c9df9d3fd98dddc8ff568ae50c8a3fedc865fe1511d6526f0678506b83f5",
+      "sha256": "4eb1d0925b953d37b03f785322c69d15c9df489a90d317b373ec1946e26fe070",
+      "frames": [
+        [
+          800,
+          14374
+        ],
+        [
+          29513,
+          45068
+        ],
+        [
+          63298,
+          81429
+        ]
+      ]
+    },
+    "assets/diagram-events-ownership-2.gif": {
+      "input": "4031a9df3e78d1e40f0a91070148f9943814c46ce19655855ad6147e10f72672",
+      "sha256": "282e7261dd38b4bc98f232e9330bc23c4043f8a8645553657b9f871a4d17ddfa",
+      "frames": [
+        [
+          800,
+          16756
+        ],
+        [
+          45268,
+          62956
+        ],
+        [
+          94162,
+          112912
+        ]
+      ]
+    },
+    "assets/diagram-events-ownership-3.gif": {
+      "input": "9ce1e1a5e498c5749528bebd5f4d40f4d734e4e491b49c4682bad966834d46be",
+      "sha256": "2bfc21e89cbbb79899b567c8e88c232fc97b6377c29b517624a115211afcb175",
+      "frames": [
+        [
+          800,
+          19424
+        ],
+        [
+          49865,
+          69279
+        ],
+        [
+          103452,
+          123439
+        ]
+      ]
+    }
+  }
+}
