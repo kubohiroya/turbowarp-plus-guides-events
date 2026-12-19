@@ -2,6 +2,18 @@
 # ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
 
 kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: イベント・メッセージ：進む前に状態を確かめる
   summary: 処理を進める直前に現在の状態を確認し、終了後の加点を抑えられます。
