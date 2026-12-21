@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: イベント・メッセージ：処理の入口を見つける
   summary: キーの入口とメッセージの入口を区別し、処理がどこから始まるか追えます。
@@ -65,7 +68,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: Scratchには開始の入口がいくつもある。Aキーで開始する入口と、開始メッセージを受ける入口をたどろう。
+        text:
+          - "Scratchには"
+          - span: {text: "開始の入口", style: keyword}
+          - "がいくつもある。Aキーで開始する入口と、"
+          - span: {text: "開始メッセージを受ける入口", style: keyword}
+          - "をたどろう。"
+        figure:
+          asset: figure_events_entry
+          alt: "処理の入口を見つける。入口と実行条件：緑の旗のハット＝作品を始めるとき、A キーのハット＝ステージが試合を始める、受信のハット＝指定の通知が届いたとき"
+          caption: "処理の入口を見つける"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -158,6 +170,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_events_entry:
+    kind: image
+    file: figures/entry.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }

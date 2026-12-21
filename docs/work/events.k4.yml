@@ -99,7 +99,20 @@ scenes:
         styles:
           - pura
         stableId: events-entry__feature-1
-        text: Scratchには開始の入口がいくつもある。Aキーで開始する入口と、開始メッセージを受ける入口をたどろう。
+        text:
+          - Scratchには
+          - span:
+              text: 開始の入口
+              style: keyword
+          - がいくつもある。Aキーで開始する入口と、
+          - span:
+              text: 開始メッセージを受ける入口
+              style: keyword
+          - をたどろう。
+        figure:
+          asset: figure_events_entry
+          alt: 処理の入口を見つける。入口と実行条件：緑の旗のハット＝作品を始めるとき、A キーのハット＝ステージが試合を始める、受信のハット＝指定の通知が届いたとき
+          caption: 処理の入口を見つける
         waitFor: advance
     - Pura.say:
         styles:
@@ -306,7 +319,24 @@ scenes:
         styles:
           - pura
         stableId: events-message__feature-1
-        text: メッセージパネルで「送信」と「受信」を確認できる。受信先が必要な処理を持つか、名前が合うかを調べよう。
+        text:
+          - メッセージパネルで「
+          - span:
+              text: 送信
+              style: keyword
+          - 」と「
+          - span:
+              text: 受信
+              style: keyword
+          - 」を確認できる。
+          - span:
+              text: 受信
+              style: keyword
+          - 先が必要な処理を持つか、名前が合うかを調べよう。
+        figure:
+          asset: figure_events_message
+          alt: 依頼をメッセージで渡す。送信から受信へ：送信役＝「試合を開始」を送る、同じメッセージ名＝試合を開始、受信役＝「試合を開始」を受け取ったとき
+          caption: 依頼をメッセージで渡す
         waitFor: advance
     - Pura.say:
         styles:
@@ -514,7 +544,20 @@ scenes:
         styles:
           - pura
         stableId: events-parallel__feature-1
-        text: 「送る」は受け取るスクリプトを始める。「送って待つ」なら、送った側は受け取ったスクリプトの終了を待つ。
+        text:
+          - 「
+          - span:
+              text: 送る
+              style: keyword
+          - 」は受け取るスクリプトを始める。「
+          - span:
+              text: 送って待つ
+              style: keyword
+          - 」なら、送った側は受け取ったスクリプトの終了を待つ。
+        figure:
+          asset: figure_events_parallel
+          alt: 一緒に動く処理を比べる。送信元が進むタイミング：送る＝受信側を始める、送って待つ＝受信側が終わるまで待機、送信元の次のブロック＝進む時刻が変わる
+          caption: 一緒に動く処理を比べる
         waitFor: advance
     - Pura.say:
         styles:
@@ -721,7 +764,20 @@ scenes:
         styles:
           - pura
         stableId: events-race__feature-1
-        text: 終了で試合中は0になる。でも、開始で始まり0.25秒待っていた処理は、試合中を見ずに進んでいるよ。
+        text:
+          - 終了で試合中は0になる。でも、開始で始まり
+          - span:
+              text: 0.25秒待っていた処理
+              style: keyword
+          - は、
+          - span:
+              text: 試合中を見ずに進んでいる
+              style: keyword
+          - よ。
+        figure:
+          asset: figure_events_race
+          alt: 終了後も動く理由。時間がずれる例：A で開始＝星出し係は途中で待機、1 秒以内に B＝「試合」を「終了」にする、待機が終わる＝終了後も出現数が増える
+          caption: 終了後も動く理由
         waitFor: advance
     - Pura.say:
         styles:
@@ -928,7 +984,20 @@ scenes:
         styles:
           - pura
         stableId: events-guard__feature-1
-        text: 待っている間にBが押されるかもしれない。星を出す直前に「試合＝プレイ中」を確かめよう。
+        text:
+          - 待っている間にBが押されるかもしれない。
+          - span:
+              text: 星を出す直前
+              style: keyword
+          - に「
+          - span:
+              text: 試合＝プレイ中
+              style: keyword
+          - 」を確かめよう。
+        figure:
+          asset: figure_events_guard
+          alt: 進む前に状態を確かめる。待機の後が確認箇所：少し待つ＝待機中に状態が変わる、試合 ＝ プレイ中？＝「もし 1 ＝ 1」をここで置換、はい → 実行＝いいえ → 加点しない
+          caption: 進む前に状態を確かめる
         waitFor: advance
     - Pura.say:
         styles:
@@ -1141,7 +1210,20 @@ scenes:
         styles:
           - pura
         stableId: events-ownership__feature-1
-        text: 連打で何が起きるかも確認しよう。一回だけ開始したいなら、プレイ中の開始を無視する、または古い処理を終了させると決める。
+        text:
+          - 連打で何が起きるかも確認しよう。一回だけ開始したいなら、
+          - span:
+              text: プレイ中の開始を無視する
+              style: keyword
+          - 、または
+          - span:
+              text: 古い処理を終了させる
+              style: keyword
+          - と決める。
+        figure:
+          asset: figure_events_ownership
+          alt: 開始と終了の担当。状態の担当を決める：開始担当＝初期化して開始通知、各スプライト＝自分の表示と動き、終了担当＝終了状態と通知を決める
+          caption: 開始と終了の担当
         waitFor: advance
     - Pura.say:
         styles:
@@ -1299,6 +1381,48 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  figure_events_entry:
+    kind: image
+    file: lessons/figures/entry.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_events_message:
+    kind: image
+    file: lessons/figures/message.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_events_parallel:
+    kind: image
+    file: lessons/figures/parallel.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_events_race:
+    kind: image
+    file: lessons/figures/race.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_events_guard:
+    kind: image
+    file: lessons/figures/guard.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_events_ownership:
+    kind: image
+    file: lessons/figures/ownership.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
 actors:
   Pura: PuraExplain
   Moko: MokoThink

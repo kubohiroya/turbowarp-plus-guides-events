@@ -14,6 +14,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: イベント・メッセージ：一緒に動く処理を比べる
   summary: 送って続ける場合と送って待つ場合の、送信側が読む値の違いを確かめられます。
@@ -65,7 +68,16 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: 「送る」は受け取るスクリプトを始める。「送って待つ」なら、送った側は受け取ったスクリプトの終了を待つ。
+        text:
+          - "「"
+          - span: {text: "送る", style: keyword}
+          - "」は受け取るスクリプトを始める。「"
+          - span: {text: "送って待つ", style: keyword}
+          - "」なら、送った側は受け取ったスクリプトの終了を待つ。"
+        figure:
+          asset: figure_events_parallel
+          alt: "一緒に動く処理を比べる。送信元が進むタイミング：送る＝受信側を始める、送って待つ＝受信側が終わるまで待機、送信元の次のブロック＝進む時刻が変わる"
+          caption: "一緒に動く処理を比べる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -158,6 +170,12 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  figure_events_parallel:
+    kind: image
+    file: figures/parallel.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   # 出演者と背景の設定。プラとモコは同じ位置に並びます。
   PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
   MokoThink: { kind: costume, target: Moko, name: MokoThink }
