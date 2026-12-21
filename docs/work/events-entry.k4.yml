@@ -100,26 +100,31 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
+        point: {block: akey}
         text: Aの帽子の下にある初期化、試合中を1にする処理、開始メッセージの送信を順に読もう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
+        point: {block: receive}
         text: 右上の「開始（講座…）を受け取ったとき」を探すね。同じ名前のメッセージを受けて、待機の後に星の数を増やしクローンを作る。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
+        point: {block: akey}
         text: Aのかたまりをクリックし、約0.25秒後に星の数が1になることを確認しよう。実行画面では星が短い間現れる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
+        point: {block: clonehat}
         text: クローンの開始帽子も別の入口だね。表示して約1秒後に消える処理を読み、最初のキーから三つの入口のつながりを説明する。
         waitFor: advance
     - goto: more

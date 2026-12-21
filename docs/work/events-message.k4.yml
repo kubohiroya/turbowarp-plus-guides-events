@@ -102,21 +102,25 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
+        point: {block: send, input: BROADCAST_INPUT}
         text: Aの送信メニューと右上の受信帽子で、同じ開始メッセージが選ばれているか確認しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
+        point: project.search
         text: Bにも同じ名前の送信があるね。作品全体からのキーワード検索で「開始」を探し、送る側と受ける側を分けて読む。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
+        point: {block: bkey}
         text: Bのかたまりをクリックし、星の数1・受信完了1になることを確かめよう。
         waitFor: advance
     - Moko.say:

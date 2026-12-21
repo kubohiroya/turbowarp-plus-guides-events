@@ -153,30 +153,39 @@ scenes:
         styles:
           - pura
         anchor: events-entry__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-entry__practice-0
+        point:
+          block: akey
         text: Aの帽子の下にある初期化、試合中を1にする処理、開始メッセージの送信を順に読もう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-entry__practice-1
+        point:
+          block: receive
         text: 右上の「開始（講座…）を受け取ったとき」を探すね。同じ名前のメッセージを受けて、待機の後に星の数を増やしクローンを作る。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-entry__practice-2
+        point:
+          block: akey
         text: Aのかたまりをクリックし、約0.25秒後に星の数が1になることを確認しよう。実行画面では星が短い間現れる。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-entry__practice-3
+        point:
+          block: clonehat
         text: クローンの開始帽子も別の入口だね。表示して約1秒後に消える処理を読み、最初のキーから三つの入口のつながりを説明する。
         waitFor: advance
     - goto: events-entry__more
@@ -377,24 +386,31 @@ scenes:
         styles:
           - pura
         anchor: events-message__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-message__practice-0
+        point:
+          block: send
+          input: BROADCAST_INPUT
         text: Aの送信メニューと右上の受信帽子で、同じ開始メッセージが選ばれているか確認しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-message__practice-1
+        point: project.search
         text: Bにも同じ名前の送信があるね。作品全体からのキーワード検索で「開始」を探し、送る側と受ける側を分けて読む。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-message__practice-2
+        point:
+          block: bkey
         text: Bのかたまりをクリックし、星の数1・受信完了1になることを確かめよう。
         waitFor: advance
     - Moko.say:
@@ -598,12 +614,15 @@ scenes:
         styles:
           - pura
         anchor: events-parallel__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-parallel__practice-0
+        point:
+          block: akey
         text: Aのかたまりをクリックし、約0.3秒待って変数を見ると、受信完了は1でも送信後の値は0だと確認できるよ。
         waitFor: advance
     - Moko.say:
@@ -616,6 +635,8 @@ scenes:
         styles:
           - pura
         anchor: events-parallel__practice-2
+        point:
+          block: bkey
         text: Bのかたまりをクリックしよう。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になる。
         waitFor: advance
     - Moko.say:
@@ -818,24 +839,31 @@ scenes:
         styles:
           - pura
         anchor: events-race__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-race__practice-0
+        point:
+          block: ckey
         text: Cは開始を送り、0.05秒待って終了を送る。受信側は0.25秒待つので、その途中で終了する順番になるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-race__practice-1
+        point:
+          block: ckey
         text: Cのかたまりをクリックし、約0.3秒後に試合中0・星の数1になっているか確認するね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-race__practice-2
+        point:
+          block: guard
         text: 開始の受信処理の「もし1=1」を探そう。試合の状態とは無関係に真になるため、終了後でも加点と星作りへ進む。
         waitFor: advance
     - Moko.say:
@@ -1044,30 +1072,40 @@ scenes:
         styles:
           - pura
         anchor: events-guard__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-guard__practice-0
+        point:
+          block: ckey
         text: 故障入りのCを一度実行し、試合中0でも星の数が1になることを確認しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-guard__practice-1
+        point:
+          block: guard
+          input: OPERAND1
         text: 開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」に置き換えるね。左の1を変数「試合中」にする。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-guard__practice-2
+        point:
+          block: ckey
         text: もう一度Cを実行し、試合中0・星の数0になることを確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-guard__practice-3
+        point:
+          block: bkey
         text: Bも実行するね。終了していない場合は星の数1になることを確認し、必要な処理まで止めていないか比べる。
         waitFor: advance
     - goto: events-guard__more
@@ -1264,24 +1302,31 @@ scenes:
         styles:
           - pura
         anchor: events-ownership__prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-ownership__practice-0
+        point:
+          block: accept
         text: この単元のAには「試合中=0なら開始」があり、開始の受信側にも「試合中=1なら星を作る」が入っているよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-ownership__practice-1
+        point:
+          block: rkey
         text: Rで初期化してからAを二回、間を空けて実行するね。一回目で試合中が1になるので、二回目は新しい開始を送らず、星の数は1のままになる。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-ownership__practice-2
+        point:
+          block: ckey
         text: Cで開始直後に終了する場合も試そう。受信側の条件が終了後の星作りを抑えるので、星の数0になる。
         waitFor: advance
     - Moko.say:
