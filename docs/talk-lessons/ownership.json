@@ -162,6 +162,7 @@
           "id": "prepare",
           "actor": "pura",
           "text": "講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。",
+          "point": "code.workspace",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -191,6 +192,9 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "この単元のAには「試合中=0なら開始」があり、開始の受信側にも「試合中=1なら星を作る」が入っているよ。",
+          "point": {
+            "block": "accept"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,6 +210,9 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "Rで初期化してからAを二回、間を空けて実行するね。一回目で試合中が1になるので、二回目は新しい開始を送らず、星の数は1のままになる。",
+          "point": {
+            "block": "rkey"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -221,6 +228,9 @@
           "id": "practice-2",
           "actor": "pura",
           "text": "Cで開始直後に終了する場合も試そう。受信側の条件が終了後の星作りを抑えるので、星の数0になる。",
+          "point": {
+            "block": "ckey"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

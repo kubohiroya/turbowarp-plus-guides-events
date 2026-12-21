@@ -105,26 +105,31 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
+        point: code.workspace
         text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
+        point: {block: ckey}
         text: 故障入りのCを一度実行し、試合中0でも星の数が1になることを確認しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
+        point: {block: guard, input: OPERAND1}
         text: 開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」に置き換えるね。左の1を変数「試合中」にする。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
+        point: {block: ckey}
         text: もう一度Cを実行し、試合中0・星の数0になることを確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
+        point: {block: bkey}
         text: Bも実行するね。終了していない場合は星の数1になることを確認し、必要な処理まで止めていないか比べる。
         waitFor: advance
     - goto: more
