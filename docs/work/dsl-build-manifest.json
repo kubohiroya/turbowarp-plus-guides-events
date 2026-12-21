@@ -2,19 +2,19 @@
   "version": 1,
   "course": "events",
   "app": {
-    "version": "4.0.114",
-    "baseSha256": "89eb3b07edd4a140c96c69fb96b4d5990c4dd008d72014c760ef3fa058c59a54",
-    "runtimeSha256": "65302936777d5cea8e721788fdb7adb20da4f1424281d5147111284c03199801",
-    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.114/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "version": "4.0.115",
+    "baseSha256": "6067ae2704284f54ac56c175b67fa3fcecfd46caf6aa66984f7d2a9cba660d88",
+    "runtimeSha256": "889707302312011913fd9c45584f8ed5895c88ab4f6ac544a1c1b3026da66131",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.115/dist/builder/generated/dsl4-playback-runtime-extension.js",
     "requiredCapability": "direct-story-start-v1"
   },
   "artifacts": [
     {
       "filename": "events-entry-4.0.sb3",
-      "bytes": 273572,
-      "sha256": "2424f4bb1ec1fad65633ad8b68cd6679377e811401cf741e0c15cb057c0de92e",
+      "bytes": 273567,
+      "sha256": "8f69e8a785df870ca6e88dba2432c866869d29d4892bcbcc88a3e968bf2f10a9",
       "source": "story/lessons/events-entry.k4.yml",
-      "sourceSha256": "2b31430e5055cbc276968717cf8a73a27133857560637791dfd1054abbe1e854",
+      "sourceSha256": "598796babd02ad0d10d1ef521ed67a48c2c7dbadf5d3914120ebea0437117218",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -28,10 +28,10 @@
     },
     {
       "filename": "events-message-4.0.sb3",
-      "bytes": 274321,
-      "sha256": "41a777b0a5769682a4fb24b05b116cb157b91e269b93f6d1fe4c009a0fa4210e",
+      "bytes": 274324,
+      "sha256": "56eb40f5147186b39613f1b89f19b951ef0389dcc622d089f4f28d251886918e",
       "source": "story/lessons/events-message.k4.yml",
-      "sourceSha256": "c65f5a9cbfd10c76da5af38b6f9124cdb31b89d1b620239a91b78eb822e016b0",
+      "sourceSha256": "92b1bc37a07477d339b4053d15a39acd337c62da192cec2fdffe8b684f04a935",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -45,10 +45,10 @@
     },
     {
       "filename": "events-parallel-4.0.sb3",
-      "bytes": 273479,
-      "sha256": "e8d89fb7a4b1d0d460a23cefb6b7aa97fe8a0845334207357f4184034cc778ab",
+      "bytes": 273482,
+      "sha256": "bcafae711847f3e71a24c3700f75e0df3dfbc1f41fe5212b69ce6c3cdc3b610a",
       "source": "story/lessons/events-parallel.k4.yml",
-      "sourceSha256": "fc8ad242091529b117e27b0b08756158a492bf44a8bb47a0504eb0e2022dffdf",
+      "sourceSha256": "fd6a03f95289f09811122507e9fb0d8c049573b0ec9fef3236349783f574a951",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -62,10 +62,10 @@
     },
     {
       "filename": "events-race-4.0.sb3",
-      "bytes": 273762,
-      "sha256": "662fb5bc7088c86221f216f4026e3c04b52205d6f3cc3c5d7a51ef8c591e475a",
+      "bytes": 273744,
+      "sha256": "53ebe8b50281a14baf25d11c7fbf9a128a9a82f0611d92fe55f7bfdebcc13af7",
       "source": "story/lessons/events-race.k4.yml",
-      "sourceSha256": "3f30656295e8253e30fb577d1ca34c629b0dfa27ff97182f944d3293da0e8b1b",
+      "sourceSha256": "7371c39e30024f477e4fafbb2515b9cd5692bac6ab67023da15036b91e744cc5",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -79,10 +79,10 @@
     },
     {
       "filename": "events-guard-4.0.sb3",
-      "bytes": 273924,
-      "sha256": "6de8cd503a586bf5e3a700cbeac379332da4647844d88bdfae5abd235bfae8e3",
+      "bytes": 273919,
+      "sha256": "0a5ad2b9979c6e460caf8b3b89a8990f4f4ab414172a92253e20bf18d0c07175",
       "source": "story/lessons/events-guard.k4.yml",
-      "sourceSha256": "7faaf3249441f09568b62878eca40da53f59d3c7ecbd4e0beca1f0498bb1a146",
+      "sourceSha256": "9ba8604e1e541e1b1d55e9d45e466830a3ab1946f96a7bf6d2f95d5bdff51ae9",
       "sections": 4,
       "speeches": 19,
       "targets": [
@@ -96,10 +96,10 @@
     },
     {
       "filename": "events-ownership-4.0.sb3",
-      "bytes": 273791,
-      "sha256": "e8679724ee298a7c9196e934690ffde3a2819490f93deff4dd25d0ab1b4e425e",
+      "bytes": 273804,
+      "sha256": "19d727278515e0e3de959b2850dfdc0d225794b2aaf29282124479f02f5dc51d",
       "source": "story/lessons/events-ownership.k4.yml",
-      "sourceSha256": "e2b1f3552c925a50c9ff5da0b91a8afb24b27992113641fe009006dde192351a",
+      "sourceSha256": "55a9a6d5281a30743e6d572fe337efc91fcd5c99afe67d523671b9a7fe8a5d7a",
       "sections": 4,
       "speeches": 18,
       "targets": [
@@ -113,10 +113,10 @@
     },
     {
       "filename": "events-4.0.sb3",
-      "bytes": 313887,
-      "sha256": "955330cccd7a453ab96b682ad3901c257172d64fde649aa04bd88ec384641834",
+      "bytes": 313937,
+      "sha256": "498e39b6abfd15c3ac718fd96c5ccc2ed3f84248c26be5e6d880d9ffa73c9839",
       "source": "story/events.k4.yml",
-      "sourceSha256": "06339232e1f54e03760dfbb2b0e0fbab3ae17684fec225f5a2ab3d6b6533e8af",
+      "sourceSha256": "54710b146f98f3a0bf28572117b388690674b2d774682befdf381479c024eb5c",
       "sections": 24,
       "speeches": 109,
       "targets": [
