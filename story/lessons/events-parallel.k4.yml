@@ -76,7 +76,7 @@ scenes:
           - "」なら、送った側は受け取ったスクリプトの終了を待つ。"
         figure:
           asset: figure_events_parallel
-          alt: "一緒に動く処理を比べるの説明図"
+          alt: "一緒に動く処理を比べる。送信元が進むタイミング：送る＝受信側を始める、送って待つ＝受信側が終わるまで待機、送信元の次のブロック＝進む時刻が変わる"
           caption: "一緒に動く処理を比べる"
         waitFor: advance
     - Pura.say:

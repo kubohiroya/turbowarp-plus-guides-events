@@ -76,7 +76,7 @@ scenes:
           - "と決める。"
         figure:
           asset: figure_events_ownership
-          alt: "開始と終了の担当の説明図"
+          alt: "開始と終了の担当。状態の担当を決める：開始担当＝初期化して開始通知、各スプライト＝自分の表示と動き、終了担当＝終了状態と通知を決める"
           caption: "開始と終了の担当"
         waitFor: advance
     - Pura.say:

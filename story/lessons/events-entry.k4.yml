@@ -76,7 +76,7 @@ scenes:
           - "をたどろう。"
         figure:
           asset: figure_events_entry
-          alt: "処理の入口を見つけるの説明図"
+          alt: "処理の入口を見つける。入口と実行条件：緑の旗のハット＝作品を始めるとき、A キーのハット＝ステージが試合を始める、受信のハット＝指定の通知が届いたとき"
           caption: "処理の入口を見つける"
         waitFor: advance
     - Pura.say:

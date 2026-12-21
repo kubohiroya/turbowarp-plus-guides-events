@@ -76,7 +76,7 @@ scenes:
           - "」を確かめよう。"
         figure:
           asset: figure_events_guard
-          alt: "進む前に状態を確かめるの説明図"
+          alt: "進む前に状態を確かめる。待機の後が確認箇所：少し待つ＝待機中に状態が変わる、試合 ＝ プレイ中？＝「もし 1 ＝ 1」をここで置換、はい → 実行＝いいえ → 加点しない"
           caption: "進む前に状態を確かめる"
         waitFor: advance
     - Pura.say:

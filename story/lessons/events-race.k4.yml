@@ -76,7 +76,7 @@ scenes:
           - "よ。"
         figure:
           asset: figure_events_race
-          alt: "終了後も動く理由の説明図"
+          alt: "終了後も動く理由。時間がずれる例：A で開始＝星出し係は途中で待機、1 秒以内に B＝「試合」を「終了」にする、待機が終わる＝終了後も出現数が増える"
           caption: "終了後も動く理由"
         waitFor: advance
     - Pura.say:

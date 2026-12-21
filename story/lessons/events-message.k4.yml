@@ -78,7 +78,7 @@ scenes:
           - "先が必要な処理を持つか、名前が合うかを調べよう。"
         figure:
           asset: figure_events_message
-          alt: "依頼をメッセージで渡すの説明図"
+          alt: "依頼をメッセージで渡す。送信から受信へ：送信役＝「試合を開始」を送る、同じメッセージ名＝試合を開始、受信役＝「試合を開始」を受け取ったとき"
           caption: "依頼をメッセージで渡す"
         waitFor: advance
     - Pura.say:
