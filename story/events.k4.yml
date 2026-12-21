@@ -46,7 +46,7 @@ scenes:
         styles:
           - moko
         anchor: events-entry__want
-        text: Aを押すと星が出るけれど、Aの下には星を出すブロックが見当たらない。
+        text: Aを押すと星が出るけれど、Aの下には星を出すブロックが見当たらない。星はどこから来たんだろう。もしかして、宇宙から？
         waitFor: advance
     - Pura.say:
         styles:
@@ -266,7 +266,7 @@ scenes:
         styles:
           - moko
         anchor: events-message__want
-        text: 開始の合図を送ったのに、別の名前で待っていた処理が動かなかった。
+        text: 開始の合図を送ったのに、別の名前で待っていた処理が動かなかった。呼んだのに返事がないのは、ぼくが寝ぼけて違う名前で呼んだときと同じだね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -491,7 +491,7 @@ scenes:
         styles:
           - moko
         anchor: events-parallel__want
-        text: メッセージを送った直後に結果を読んだら、まだゼロだった。
+        text: メッセージを送った直後に結果を読んだら、まだゼロだった。せっかちすぎたかな。カップ麺も三分待たないとだめだもんね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -711,7 +711,7 @@ scenes:
         styles:
           - moko
         anchor: events-race__want
-        text: 試合中を0にしたのに、少し後で星が増えた。
+        text: 試合中を0にしたのに、少し後で星が増えた。星にも、帰りのチャイムが聞こえてないみたい。
         waitFor: advance
     - Pura.say:
         styles:
@@ -931,7 +931,7 @@ scenes:
         styles:
           - moko
         anchor: events-guard__want
-        text: 待つ前に試合中を確認しただけでは、途中で終了する場合に間に合わなかった。
+        text: 待つ前に試合中を確認しただけでは、途中で終了する場合に間に合わなかった。ドアが閉まる直前に駆け込んだ気分。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1157,7 +1157,7 @@ scenes:
         styles:
           - moko
         anchor: events-ownership__want
-        text: 開始を何度も押したら、同じ試合の星出しが重なった。
+        text: 開始を何度も押したら、同じ試合の星出しが重なった。星の大売り出し状態だよ。
         waitFor: advance
     - Pura.say:
         styles:

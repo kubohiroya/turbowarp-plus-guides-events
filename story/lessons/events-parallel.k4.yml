@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: メッセージを送った直後に結果を読んだら、まだゼロだった。
+        text: "メッセージを送った直後に結果を読んだら、まだゼロだった。せっかちすぎたかな。カップ麺も三分待たないとだめだもんね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

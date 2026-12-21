@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 待つ前に試合中を確認しただけでは、途中で終了する場合に間に合わなかった。
+        text: "待つ前に試合中を確認しただけでは、途中で終了する場合に間に合わなかった。ドアが閉まる直前に駆け込んだ気分。"
         waitFor: advance
     - Pura.say:
         styles: [pura]

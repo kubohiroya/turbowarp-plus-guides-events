@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 開始を何度も押したら、同じ試合の星出しが重なった。
+        text: "開始を何度も押したら、同じ試合の星出しが重なった。星の大売り出し状態だよ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
