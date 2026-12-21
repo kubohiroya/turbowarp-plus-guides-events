@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "開始を何度も押したら、同じ試合の星出しが重なった。",
+          "text": "開始を何度も押したら、同じ試合の星出しが重なった。星の大売り出し状態だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

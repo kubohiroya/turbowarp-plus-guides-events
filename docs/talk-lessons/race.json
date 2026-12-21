@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "試合中を0にしたのに、少し後で星が増えた。",
+          "text": "試合中を0にしたのに、少し後で星が増えた。星にも、帰りのチャイムが聞こえてないみたい。",
           "placement": {
             "pura": {
               "target": "code.workspace",

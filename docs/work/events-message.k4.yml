@@ -35,7 +35,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: 開始の合図を送ったのに、別の名前で待っていた処理が動かなかった。
+        text: "開始の合図を送ったのに、別の名前で待っていた処理が動かなかった。呼んだのに返事がないのは、ぼくが寝ぼけて違う名前で呼んだときと同じだね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
