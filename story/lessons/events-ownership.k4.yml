@@ -108,6 +108,10 @@ scenes:
         anchor: practice-0
         point: {block: accept}
         text: この単元のAには「試合中=0なら開始」があり、開始の受信側にも「試合中=1なら星を作る」が入っているよ。
+        figure:
+          asset: blocks_ownership_guards
+          alt: "上はaキーの台本で「もし試合中＝0なら」が赤い枠、下は「開始を受け取ったとき」の台本で待機後の「もし試合中＝1なら」が赤い枠です。"
+          caption: "開始を受け付ける条件と、星を作る条件（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -125,6 +129,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: 開始を受け付ける係、試合中を書き換える係、星を作る係をコードから説明するね。再開前は古い処理が終わったことも確認する。
+        figure:
+          asset: blocks_ownership_roles
+          alt: "aキーの台本の「開始を送る」、「終了を受け取ったとき」の「試合中を0にする」、「開始を受け取ったとき」の「自分自身のクローンを作る」が、それぞれ赤い枠で囲まれています。"
+          caption: "三つの係（赤い枠：開始を送る・試合中を0にする・クローンを作る）"
         waitFor: advance
     - goto: more
   more:
@@ -174,6 +182,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_ownership_guards:
+    kind: image
+    file: figures/blocks/ownership-guards.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_ownership_roles:
+    kind: image
+    file: figures/blocks/ownership-roles.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_ownership:
     kind: image
     file: figures/ownership.svg

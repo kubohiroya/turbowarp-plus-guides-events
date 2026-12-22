@@ -1,0 +1,120 @@
+# 会話に添えるブロック図の定義です。npm run figures:blocks で figures/blocks/*.svg を作ります
+# （Playwright が要ります。入っていなければ先に npm i --no-save playwright）。
+# 図は練習作品のブロックを Plus Editor で描き、そのまま静的な SVG に写したものです。PNG は使いません。
+#
+# anchors: 図を添えるセリフ。project: ブロックを読む作品。target: スプライト名。
+# parts: 上から並べる台本。script は帽子ブロックから下まで、block はそのブロックだけ。
+# highlight: 赤い枠で囲むブロック。opcode（カテゴリなしの名前でもよい）・hat（所属する台本の
+#            帽子ブロック）・label（値の一致）・has（値の一部）・nth（何番目か、0から）で選びます。
+output: figures/blocks
+figures:
+  entry:
+    - anchors: [practice-0]
+      file: entry-key-a.svg
+      project: docs/work/events-entry-4.0.sb3
+      target: 講座：処理の入口を見つける
+      parts: [{script: {opcode: whenkeypressed, label: a}}]
+      highlight: [{opcode: whenkeypressed, label: a}, {opcode: setvariableto, label: '1', hat: {opcode: whenkeypressed, label: a}}, {opcode: broadcast, hat: {opcode: whenkeypressed, label: a}}]
+      caption: Aキーの入口（赤い枠：帽子・試合中を1にする・開始を送る）
+      alt: 「aキーが押されたとき」の台本。隠す、変数を0にする初期化の後、「試合中を1にする」と「開始を送る」が赤い枠で囲まれています。
+    - anchors: [practice-1]
+      file: entry-receive.svg
+      project: docs/work/events-entry-4.0.sb3
+      target: 講座：処理の入口を見つける
+      parts: [{script: {opcode: whenbroadcastreceived, label: 開始}}]
+      highlight: [{opcode: whenbroadcastreceived, label: 開始}, {opcode: changevariableby, hat: {opcode: whenbroadcastreceived, label: 開始}}, {opcode: create_clone_of}]
+      caption: 開始を受け取る入口（赤い枠：帽子・星の数を変える・クローンを作る）
+      alt: 「開始を受け取ったとき」の台本。0.25秒待った後、もし1＝1なら「星の数を1ずつ変える」と「自分自身のクローンを作る」。帽子と二つのブロックが赤い枠で囲まれています。
+    - anchors: [practice-3]
+      file: entry-clone.svg
+      project: docs/work/events-entry-4.0.sb3
+      target: 講座：処理の入口を見つける
+      parts: [{script: {opcode: start_as_clone}}]
+      highlight: [{opcode: start_as_clone}]
+      caption: クローンの入口（赤い枠）
+      alt: 「クローンされたとき」の台本。クローンかを1にする、表示する、1秒待つ、このクローンを削除する。帽子が赤い枠で囲まれています。
+  message:
+    - anchors: [practice-0]
+      file: message-pair.svg
+      project: docs/work/events-message-4.0.sb3
+      target: 講座：依頼をメッセージで渡す
+      parts: [{script: {opcode: whenkeypressed, label: a}}, {script: {opcode: whenbroadcastreceived, label: 開始}}]
+      highlight: [{opcode: broadcast, hat: {opcode: whenkeypressed, label: a}}, {opcode: whenbroadcastreceived, label: 開始}]
+      caption: 送る側と受け取る側（赤い枠：開始を送る・開始を受け取ったとき）
+      alt: 上はaキーの台本で「開始を送る」が赤い枠、下は「開始を受け取ったとき」の台本で帽子が赤い枠です。どちらも同じ「開始」を選んでいます。
+    - anchors: [practice-1]
+      file: message-b.svg
+      project: docs/work/events-message-4.0.sb3
+      target: 講座：依頼をメッセージで渡す
+      parts: [{script: {opcode: whenkeypressed, label: b}}]
+      highlight: [{opcode: broadcastandwait, hat: {opcode: whenkeypressed, label: b}}]
+      caption: Bにも同じ名前の送信（赤い枠：開始を送って待つ）
+      alt: bキーの台本。初期化の後の「開始を送って待つ」が赤い枠で囲まれています。
+  parallel:
+    - anchors: [practice-0]
+      file: parallel-a.svg
+      project: docs/work/events-parallel-4.0.sb3
+      target: 講座：一緒に動く処理を比べる
+      parts: [{script: {opcode: whenkeypressed, label: a}}, {script: {opcode: whenbroadcastreceived, label: 開始}}]
+      highlight: [{opcode: broadcast, hat: {opcode: whenkeypressed, label: a}}, {opcode: setvariableto, label: 送信後の値, hat: {opcode: whenkeypressed, label: a}, nth: 1}, {opcode: wait, label: '0.25'}]
+      caption: Aは送って続ける（赤い枠：開始を送る・値を読む場所・受信側の待機）
+      alt: 上はaキーの台本で「開始を送る」と最後の「送信後の値を受信完了にする」が赤い枠、下は受信側の台本で「0.25秒待つ」が赤い枠です。
+    - anchors: [practice-2]
+      file: parallel-b.svg
+      project: docs/work/events-parallel-4.0.sb3
+      target: 講座：一緒に動く処理を比べる
+      parts: [{script: {opcode: whenkeypressed, label: b}}]
+      highlight: [{opcode: broadcastandwait, hat: {opcode: whenkeypressed, label: b}}, {opcode: setvariableto, label: 送信後の値, hat: {opcode: whenkeypressed, label: b}, nth: 1}]
+      caption: Bは送って待つ（赤い枠：開始を送って待つ・値を読む場所）
+      alt: bキーの台本。「開始を送って待つ」と、その下の「送信後の値を受信完了にする」が赤い枠で囲まれています。
+  race:
+    - anchors: [practice-0]
+      file: race-c.svg
+      project: docs/work/events-race-4.0.sb3
+      target: 講座：終了後も動く理由
+      parts: [{script: {opcode: whenkeypressed, label: c}}, {script: {opcode: whenbroadcastreceived, label: 開始}}]
+      highlight: [{opcode: wait, label: '0.05'}, {opcode: broadcastandwait, hat: {opcode: whenkeypressed, label: c}}, {opcode: wait, label: '0.25'}]
+      caption: Cの順番（赤い枠：0.05秒待つ・終了を送って待つ・受信側の0.25秒待つ）
+      alt: 上はcキーの台本で「0.05秒待つ」と「終了を送って待つ」が赤い枠、下は「開始を受け取ったとき」の台本で「0.25秒待つ」が赤い枠です。
+    - anchors: [practice-2]
+      file: race-if.svg
+      project: docs/work/events-race-4.0.sb3
+      target: 講座：終了後も動く理由
+      parts: [{script: {opcode: whenbroadcastreceived, label: 開始}}]
+      highlight: [{opcode: if, hat: {opcode: whenbroadcastreceived, label: 開始}, nth: 1}]
+      caption: いつも真になる「もし1=1」（赤い枠）
+      alt: 「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれ、その中に星の数を変える命令とクローンを作る命令があります。
+  guard:
+    - anchors: [practice-0]
+      file: guard-c.svg
+      project: docs/work/events-guard-4.0.sb3
+      target: 講座：進む前に状態を確かめる
+      parts: [{script: {opcode: whenkeypressed, label: c}}, {script: {opcode: whenbroadcastreceived, label: 終了}}]
+      highlight: [{opcode: broadcastandwait, hat: {opcode: whenkeypressed, label: c}}, {opcode: setvariableto, hat: {opcode: whenbroadcastreceived, label: 終了}}]
+      caption: Cで終了する（赤い枠：終了を送って待つ・試合中を0にする）
+      alt: 上はcキーの台本で「終了を送って待つ」が赤い枠、下は「終了を受け取ったとき」の台本で「試合中を0にする」が赤い枠です。
+    - anchors: [practice-1]
+      file: guard-if.svg
+      project: docs/work/events-guard-4.0.sb3
+      target: 講座：進む前に状態を確かめる
+      parts: [{script: {opcode: whenbroadcastreceived, label: 開始}}]
+      highlight: [{opcode: if, hat: {opcode: whenbroadcastreceived, label: 開始}, nth: 1}]
+      caption: 直すのは待機の後の「もし1=1」（赤い枠）。左の1を変数「試合中」にします
+      alt: 「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれています。この左の1を変数「試合中」に置き換えます。
+  ownership:
+    - anchors: [practice-0]
+      file: ownership-guards.svg
+      project: docs/work/events-ownership-4.0.sb3
+      target: 講座：開始と終了の担当
+      parts: [{script: {opcode: whenkeypressed, label: a}}, {script: {opcode: whenbroadcastreceived, label: 開始}}]
+      highlight: [{opcode: if, hat: {opcode: whenkeypressed, label: a}}, {opcode: if, hat: {opcode: whenbroadcastreceived, label: 開始}, nth: 1}]
+      caption: 開始を受け付ける条件と、星を作る条件（赤い枠）
+      alt: 上はaキーの台本で「もし試合中＝0なら」が赤い枠、下は「開始を受け取ったとき」の台本で待機後の「もし試合中＝1なら」が赤い枠です。
+    - anchors: [practice-3]
+      file: ownership-roles.svg
+      project: docs/work/events-ownership-4.0.sb3
+      target: 講座：開始と終了の担当
+      parts: [{script: {opcode: whenkeypressed, label: a}}, {script: {opcode: whenbroadcastreceived, label: 終了}}, {script: {opcode: whenbroadcastreceived, label: 開始}}]
+      highlight: [{opcode: broadcast, hat: {opcode: whenkeypressed, label: a}}, {opcode: setvariableto, hat: {opcode: whenbroadcastreceived, label: 終了}}, {opcode: create_clone_of}]
+      caption: 三つの係（赤い枠：開始を送る・試合中を0にする・クローンを作る）
+      alt: aキーの台本の「開始を送る」、「終了を受け取ったとき」の「試合中を0にする」、「開始を受け取ったとき」の「自分自身のクローンを作る」が、それぞれ赤い枠で囲まれています。

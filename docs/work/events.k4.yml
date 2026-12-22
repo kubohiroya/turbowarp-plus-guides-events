@@ -163,6 +163,10 @@ scenes:
         point:
           block: akey
         text: Aの帽子の下にある初期化、試合中を1にする処理、開始メッセージの送信を順に読もう。
+        figure:
+          asset: blocks_entry_key_a
+          alt: 「aキーが押されたとき」の台本。隠す、変数を0にする初期化の後、「試合中を1にする」と「開始を送る」が赤い枠で囲まれています。
+          caption: Aキーの入口（赤い枠：帽子・試合中を1にする・開始を送る）
         waitFor: advance
     - Moko.say:
         styles:
@@ -171,6 +175,10 @@ scenes:
         point:
           block: receive
         text: 右上の「開始（講座…）を受け取ったとき」を探すね。同じ名前のメッセージを受けて、待機の後に星の数を増やしクローンを作る。
+        figure:
+          asset: blocks_entry_receive
+          alt: 「開始を受け取ったとき」の台本。0.25秒待った後、もし1＝1なら「星の数を1ずつ変える」と「自分自身のクローンを作る」。帽子と二つのブロックが赤い枠で囲まれています。
+          caption: 開始を受け取る入口（赤い枠：帽子・星の数を変える・クローンを作る）
         waitFor: advance
     - Pura.say:
         styles:
@@ -187,6 +195,10 @@ scenes:
         point:
           block: clonehat
         text: クローンの開始帽子も別の入口だね。表示して約1秒後に消える処理を読み、最初のキーから三つの入口のつながりを説明する。
+        figure:
+          asset: blocks_entry_clone
+          alt: 「クローンされたとき」の台本。クローンかを1にする、表示する、1秒待つ、このクローンを削除する。帽子が赤い枠で囲まれています。
+          caption: クローンの入口（赤い枠）
         waitFor: advance
     - goto: events-entry__more
   events-entry__more:
@@ -397,6 +409,10 @@ scenes:
           block: send
           input: BROADCAST_INPUT
         text: Aの送信メニューと右上の受信帽子で、同じ開始メッセージが選ばれているか確認しよう。
+        figure:
+          asset: blocks_message_pair
+          alt: 上はaキーの台本で「開始を送る」が赤い枠、下は「開始を受け取ったとき」の台本で帽子が赤い枠です。どちらも同じ「開始」を選んでいます。
+          caption: 送る側と受け取る側（赤い枠：開始を送る・開始を受け取ったとき）
         waitFor: advance
     - Moko.say:
         styles:
@@ -404,6 +420,10 @@ scenes:
         anchor: events-message__practice-1
         point: project.search
         text: Bにも同じ名前の送信があるね。作品全体からのキーワード検索で「開始」を探し、送る側と受ける側を分けて読む。
+        figure:
+          asset: blocks_message_b
+          alt: bキーの台本。初期化の後の「開始を送って待つ」が赤い枠で囲まれています。
+          caption: Bにも同じ名前の送信（赤い枠：開始を送って待つ）
         waitFor: advance
     - Pura.say:
         styles:
@@ -624,6 +644,10 @@ scenes:
         point:
           block: akey
         text: Aのかたまりをクリックし、約0.3秒待って変数を見ると、受信完了は1でも送信後の値は0だと確認できるよ。
+        figure:
+          asset: blocks_parallel_a
+          alt: 上はaキーの台本で「開始を送る」と最後の「送信後の値を受信完了にする」が赤い枠、下は受信側の台本で「0.25秒待つ」が赤い枠です。
+          caption: Aは送って続ける（赤い枠：開始を送る・値を読む場所・受信側の待機）
         waitFor: advance
     - Moko.say:
         styles:
@@ -638,6 +662,10 @@ scenes:
         point:
           block: bkey
         text: Bのかたまりをクリックしよう。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になる。
+        figure:
+          asset: blocks_parallel_b
+          alt: bキーの台本。「開始を送って待つ」と、その下の「送信後の値を受信完了にする」が赤い枠で囲まれています。
+          caption: Bは送って待つ（赤い枠：開始を送って待つ・値を読む場所）
         waitFor: advance
     - Moko.say:
         styles:
@@ -849,6 +877,10 @@ scenes:
         point:
           block: ckey
         text: Cは開始を送り、0.05秒待って終了を送る。受信側は0.25秒待つので、その途中で終了する順番になるよ。
+        figure:
+          asset: blocks_race_c
+          alt: 上はcキーの台本で「0.05秒待つ」と「終了を送って待つ」が赤い枠、下は「開始を受け取ったとき」の台本で「0.25秒待つ」が赤い枠です。
+          caption: Cの順番（赤い枠：0.05秒待つ・終了を送って待つ・受信側の0.25秒待つ）
         waitFor: advance
     - Moko.say:
         styles:
@@ -865,6 +897,10 @@ scenes:
         point:
           block: guard
         text: 開始の受信処理の「もし1=1」を探そう。試合の状態とは無関係に真になるため、終了後でも加点と星作りへ進む。
+        figure:
+          asset: blocks_race_if
+          alt: 「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれ、その中に星の数を変える命令とクローンを作る命令があります。
+          caption: いつも真になる「もし1=1」（赤い枠）
         waitFor: advance
     - Moko.say:
         styles:
@@ -1082,6 +1118,10 @@ scenes:
         point:
           block: ckey
         text: 故障入りのCを一度実行し、試合中0でも星の数が1になることを確認しよう。
+        figure:
+          asset: blocks_guard_c
+          alt: 上はcキーの台本で「終了を送って待つ」が赤い枠、下は「終了を受け取ったとき」の台本で「試合中を0にする」が赤い枠です。
+          caption: Cで終了する（赤い枠：終了を送って待つ・試合中を0にする）
         waitFor: advance
     - Moko.say:
         styles:
@@ -1091,6 +1131,10 @@ scenes:
           block: guard
           input: OPERAND1
         text: 開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」に置き換えるね。左の1を変数「試合中」にする。
+        figure:
+          asset: blocks_guard_if
+          alt: 「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれています。この左の1を変数「試合中」に置き換えます。
+          caption: 直すのは待機の後の「もし1=1」（赤い枠）。左の1を変数「試合中」にします
         waitFor: advance
     - Pura.say:
         styles:
@@ -1312,6 +1356,10 @@ scenes:
         point:
           block: accept
         text: この単元のAには「試合中=0なら開始」があり、開始の受信側にも「試合中=1なら星を作る」が入っているよ。
+        figure:
+          asset: blocks_ownership_guards
+          alt: 上はaキーの台本で「もし試合中＝0なら」が赤い枠、下は「開始を受け取ったとき」の台本で待機後の「もし試合中＝1なら」が赤い枠です。
+          caption: 開始を受け付ける条件と、星を作る条件（赤い枠）
         waitFor: advance
     - Moko.say:
         styles:
@@ -1334,6 +1382,10 @@ scenes:
           - moko
         anchor: events-ownership__practice-3
         text: 開始を受け付ける係、試合中を書き換える係、星を作る係をコードから説明するね。再開前は古い処理が終わったことも確認する。
+        figure:
+          asset: blocks_ownership_roles
+          alt: aキーの台本の「開始を送る」、「終了を受け取ったとき」の「試合中を0にする」、「開始を受け取ったとき」の「自分自身のクローンを作る」が、それぞれ赤い枠で囲まれています。
+          caption: 三つの係（赤い枠：開始を送る・試合中を0にする・クローンを作る）
         waitFor: advance
     - goto: events-ownership__more
   events-ownership__more:
@@ -1426,9 +1478,39 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  blocks_entry_key_a:
+    kind: image
+    file: lessons/figures/blocks/entry-key-a.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_entry_receive:
+    kind: image
+    file: lessons/figures/blocks/entry-receive.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_entry_clone:
+    kind: image
+    file: lessons/figures/blocks/entry-clone.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_entry:
     kind: image
     file: lessons/figures/entry.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_message_pair:
+    kind: image
+    file: lessons/figures/blocks/message-pair.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_message_b:
+    kind: image
+    file: lessons/figures/blocks/message-b.svg
     delivery: embedded
     loading: eager
     retention: story
@@ -1438,9 +1520,33 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  blocks_parallel_a:
+    kind: image
+    file: lessons/figures/blocks/parallel-a.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_parallel_b:
+    kind: image
+    file: lessons/figures/blocks/parallel-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_parallel:
     kind: image
     file: lessons/figures/parallel.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_race_c:
+    kind: image
+    file: lessons/figures/blocks/race-c.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_race_if:
+    kind: image
+    file: lessons/figures/blocks/race-if.svg
     delivery: embedded
     loading: eager
     retention: story
@@ -1450,9 +1556,33 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  blocks_guard_c:
+    kind: image
+    file: lessons/figures/blocks/guard-c.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_guard_if:
+    kind: image
+    file: lessons/figures/blocks/guard-if.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_guard:
     kind: image
     file: lessons/figures/guard.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_ownership_guards:
+    kind: image
+    file: lessons/figures/blocks/ownership-guards.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_ownership_roles:
+    kind: image
+    file: lessons/figures/blocks/ownership-roles.svg
     delivery: embedded
     loading: eager
     retention: story

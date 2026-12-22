@@ -108,6 +108,10 @@ scenes:
         anchor: practice-0
         point: {block: ckey}
         text: Cは開始を送り、0.05秒待って終了を送る。受信側は0.25秒待つので、その途中で終了する順番になるよ。
+        figure:
+          asset: blocks_race_c
+          alt: "上はcキーの台本で「0.05秒待つ」と「終了を送って待つ」が赤い枠、下は「開始を受け取ったとき」の台本で「0.25秒待つ」が赤い枠です。"
+          caption: "Cの順番（赤い枠：0.05秒待つ・終了を送って待つ・受信側の0.25秒待つ）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -120,6 +124,10 @@ scenes:
         anchor: practice-2
         point: {block: guard}
         text: 開始の受信処理の「もし1=1」を探そう。試合の状態とは無関係に真になるため、終了後でも加点と星作りへ進む。
+        figure:
+          asset: blocks_race_if
+          alt: "「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれ、その中に星の数を変える命令とクローンを作る命令があります。"
+          caption: "いつも真になる「もし1=1」（赤い枠）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -174,6 +182,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_race_c:
+    kind: image
+    file: figures/blocks/race-c.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_race_if:
+    kind: image
+    file: figures/blocks/race-if.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_race:
     kind: image
     file: figures/race.svg

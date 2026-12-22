@@ -108,6 +108,10 @@ scenes:
         anchor: practice-0
         point: {block: akey}
         text: Aのかたまりをクリックし、約0.3秒待って変数を見ると、受信完了は1でも送信後の値は0だと確認できるよ。
+        figure:
+          asset: blocks_parallel_a
+          alt: "上はaキーの台本で「開始を送る」と最後の「送信後の値を受信完了にする」が赤い枠、下は受信側の台本で「0.25秒待つ」が赤い枠です。"
+          caption: "Aは送って続ける（赤い枠：開始を送る・値を読む場所・受信側の待機）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -119,6 +123,10 @@ scenes:
         anchor: practice-2
         point: {block: bkey}
         text: Bのかたまりをクリックしよう。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になる。
+        figure:
+          asset: blocks_parallel_b
+          alt: "bキーの台本。「開始を送って待つ」と、その下の「送信後の値を受信完了にする」が赤い枠で囲まれています。"
+          caption: "Bは送って待つ（赤い枠：開始を送って待つ・値を読む場所）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -173,6 +181,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_parallel_a:
+    kind: image
+    file: figures/blocks/parallel-a.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_parallel_b:
+    kind: image
+    file: figures/blocks/parallel-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_parallel:
     kind: image
     file: figures/parallel.svg
