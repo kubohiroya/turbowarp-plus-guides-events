@@ -108,12 +108,20 @@ scenes:
         anchor: practice-0
         point: {block: akey}
         text: Aの帽子の下にある初期化、試合中を1にする処理、開始メッセージの送信を順に読もう。
+        figure:
+          asset: blocks_entry_key_a
+          alt: "「aキーが押されたとき」の台本。隠す、変数を0にする初期化の後、「試合中を1にする」と「開始を送る」が赤い枠で囲まれています。"
+          caption: "Aキーの入口（赤い枠：帽子・試合中を1にする・開始を送る）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         point: {block: receive}
         text: 右上の「開始（講座…）を受け取ったとき」を探すね。同じ名前のメッセージを受けて、待機の後に星の数を増やしクローンを作る。
+        figure:
+          asset: blocks_entry_receive
+          alt: "「開始を受け取ったとき」の台本。0.25秒待った後、もし1＝1なら「星の数を1ずつ変える」と「自分自身のクローンを作る」。帽子と二つのブロックが赤い枠で囲まれています。"
+          caption: "開始を受け取る入口（赤い枠：帽子・星の数を変える・クローンを作る）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -126,6 +134,10 @@ scenes:
         anchor: practice-3
         point: {block: clonehat}
         text: クローンの開始帽子も別の入口だね。表示して約1秒後に消える処理を読み、最初のキーから三つの入口のつながりを説明する。
+        figure:
+          asset: blocks_entry_clone
+          alt: "「クローンされたとき」の台本。クローンかを1にする、表示する、1秒待つ、このクローンを削除する。帽子が赤い枠で囲まれています。"
+          caption: "クローンの入口（赤い枠）"
         waitFor: advance
     - goto: more
   more:
@@ -175,6 +187,25 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_entry_key_a:
+    kind: image
+    file: figures/blocks/entry-key-a.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_entry_receive:
+    kind: image
+    file: figures/blocks/entry-receive.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_entry_clone:
+    kind: image
+    file: figures/blocks/entry-clone.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_entry:
     kind: image
     file: figures/entry.svg

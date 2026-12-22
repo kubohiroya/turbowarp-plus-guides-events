@@ -113,12 +113,20 @@ scenes:
         anchor: practice-0
         point: {block: ckey}
         text: 故障入りのCを一度実行し、試合中0でも星の数が1になることを確認しよう。
+        figure:
+          asset: blocks_guard_c
+          alt: "上はcキーの台本で「終了を送って待つ」が赤い枠、下は「終了を受け取ったとき」の台本で「試合中を0にする」が赤い枠です。"
+          caption: "Cで終了する（赤い枠：終了を送って待つ・試合中を0にする）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         point: {block: guard, input: OPERAND1}
         text: 開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」に置き換えるね。左の1を変数「試合中」にする。
+        figure:
+          asset: blocks_guard_if
+          alt: "「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれています。この左の1を変数「試合中」に置き換えます。"
+          caption: "直すのは待機の後の「もし1=1」（赤い枠）。左の1を変数「試合中」にします"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -180,6 +188,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_guard_c:
+    kind: image
+    file: figures/blocks/guard-c.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_guard_if:
+    kind: image
+    file: figures/blocks/guard-if.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_guard:
     kind: image
     file: figures/guard.svg

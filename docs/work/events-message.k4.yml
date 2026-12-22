@@ -110,12 +110,20 @@ scenes:
         anchor: practice-0
         point: {block: send, input: BROADCAST_INPUT}
         text: Aの送信メニューと右上の受信帽子で、同じ開始メッセージが選ばれているか確認しよう。
+        figure:
+          asset: blocks_message_pair
+          alt: "上はaキーの台本で「開始を送る」が赤い枠、下は「開始を受け取ったとき」の台本で帽子が赤い枠です。どちらも同じ「開始」を選んでいます。"
+          caption: "送る側と受け取る側（赤い枠：開始を送る・開始を受け取ったとき）"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-1
         point: project.search
         text: Bにも同じ名前の送信があるね。作品全体からのキーワード検索で「開始」を探し、送る側と受ける側を分けて読む。
+        figure:
+          asset: blocks_message_b
+          alt: "bキーの台本。初期化の後の「開始を送って待つ」が赤い枠で囲まれています。"
+          caption: "Bにも同じ名前の送信（赤い枠：開始を送って待つ）"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -177,6 +185,19 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+  blocks_message_pair:
+    kind: image
+    file: figures/blocks/message-pair.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_message_b:
+    kind: image
+    file: figures/blocks/message-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   figure_events_message:
     kind: image
     file: figures/message.svg
