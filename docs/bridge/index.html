@@ -1,0 +1,24 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同時に動けば速いの？｜プラとモコ</title><link rel="stylesheet" href="lesson.css">
+<header><a href="../talk-lessons/#chapter-03">イベントとメッセージ</a> → 並列プログラミング
+<h1>同時に動けば速いの？</h1>情報Ⅰ → 情報Ⅱ・PD・SF　50分 × 2</header>
+<main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a></div><article><h2>1　返事を待つのは誰？　15分</h2>
+<p>モコ「走れ、と送った直後にゴールって言っちゃう！」<br>プラ「受け取る側が1秒待ってから返事をしたら、どっちが先かな？」</p>
+<p>空の作品にリスト「順番」を作ろう。緑の旗で全消去し、「走れ」を送り、「ゴール」を追加。受信側は1秒待ち「到着」を追加。「送って待つ」に替えた場合も順を予想して試そう。</p>
+<details><summary>説明できたら次へ</summary>通常はゴール→到着。送って待つと到着→ゴール。待つのは送信側の続き。複数の台本が交互に進んでも、CPUが複数使われた証拠にはならない。</details></article>
+<article><h2>2　絵は全部同じ？　35分</h2>
+<p>モコ「Workerを増やせば、絵も変わる？」<br>プラ「同じマンデルブロ集合の違う行を担当して、元の位置に戻そう。別のスレッドで計算できても、同時にいくつ動くかは端末次第だよ」</p>
+<a class="go" target="_blank" rel="noopener" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-parallel%2Ftalk-lessons%2Fparallel-12.sb3">単元12をEditorで開く</a>
+<p>ステージの緑の旗の台本を見よう。「画素一致」を代入するブロックを複製して one、two、dynamic の時間を代入する直後にも置き、各々別の変数に保存しよう。最後の表示だけでは途中の結果は分からない。同じ入力で緑の旗を押し、逐次の基準と各結果の一致を確認する。失敗時は状態と理由を記録し、条件を直して再試行。</p>
+<form id="lab"><label>端末・OS・ブラウザ・利用できない機能と理由<textarea name="device" required></textarea></label>
+<div id="checks"></div><fieldset disabled id="times"><legend>3　時間と応答性を切り分ける　50分</legend>
+<p>モコ「絵は同じなのに1 Workerの方が遅いよ」<br>プラ「計算以外の時間は？　旗を押してから時計が止まって見える長さは？」</p>
+<p>毎回一致を確かめ、同一端末の前面タブで3回測ろう。基準、one、two、dynamic の各 ms を半角スペース区切りで記入。</p>
+<div id="rows"></div>
+<button>中央値を比較</button><output id="result" aria-live="polite"></output></fieldset>
+<p><a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/04.html">04</a> の基準最大間隔と frame、<a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/talk-lessons/08.html">08</a> の固定・動的分配の担当量と待ち時間をパネルで比較。条件の違う単元の時間を混ぜず、転送や起動の費用も考えよう。</p>
+<label>記録と考察（PD・SF）<textarea name="notes" placeholder="待機順、画素、最大間隔、担当の偏り、倍率の限界を根拠とともに。利用不可なら代わりに81行を4人に分け、担当範囲を図示。"></textarea></label>
+<button type="button" id="save">記録を保存（JSON）</button></form>
+<details><summary>評価例</summary>全画素の一致を条件に、逐次と1 Workerの差を起動・通信と関連づけ、1 Workerと4 Workerの倍率を求める。最大間隔が短くなっても全体時間は延び得る。81行なら21・20・20・20行でも境界付近の反復量が偏る。未測定と0を区別できればよい。</details>
+<a href="https://kubohiroya.github.io/turbowarp-plus-guides-parallel/sheet.html">全15単元の実験シートへ</a></article></main>
+<script src="lab.js"></script></html>
