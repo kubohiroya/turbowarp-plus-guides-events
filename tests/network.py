@@ -1,5 +1,8 @@
 """Two independent Editor contexts, real LAN WebRTC. Never log pairing data."""
 from pathlib import Path
+from zipfile import ZipFile
+import hashlib
+import json
 from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 
@@ -10,6 +13,12 @@ url = base+'editor/editor.html?lang=ja&screen=editor&project_url='+quote(project
 
 def open_desk(browser):
     p = browser.new_page(locale='ja-JP',viewport={'width':1366,'height':850})
+    # Only the reviewed extension in this checkout, in an isolated browser context.
+    with ZipFile('docs/network/desk.sb3') as archive:
+        data=json.loads(archive.read('project.json'))
+        assert data['extensions']==['kubohiroyawebrtc']
+        assert list(data['extensionURLs'])==data['extensions']
+        assert hashlib.sha256(data['extensionURLs']['kubohiroyawebrtc'].encode()).hexdigest()=='a444569d81240776ca117e7589068c36fea616f4e096b43695e1452e90448207'
     p.route(project+'*',lambda r:r.fulfill(path=Path('docs/network/desk.sb3').resolve(),
                                          content_type='application/octet-stream'))
     p.on('pageerror',lambda e:print('load error',str(e)[:160],flush=True) if not ready else None)
@@ -17,6 +26,9 @@ def open_desk(browser):
     p.on('console',lambda e:print('load',e.text[:170],flush=True) if not ready and e.type=='error' else None)
     p.goto(url,wait_until='domcontentloaded',timeout=90000)
     try:
+        confirm=p.get_by_role('button',name='すべて有効にして実行')
+        p.locator('body').get_by_text('WebRTC Manual Pairing',exact=True).first.wait_for(timeout=50000)
+        confirm.click()
         p.wait_for_function("()=>window.vm?.runtime?.getTargetForStage()?.variables.pending",timeout=40000)
     except Exception:
         print('Editor',p.locator('body').inner_text()[:650],flush=True)

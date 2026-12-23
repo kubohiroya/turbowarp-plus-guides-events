@@ -34,7 +34,7 @@
 <p>名前・顔・住所は使わない。接続コードには通信先の情報が含まれ得る。掲示板、提出物や画面共有に載せない。暗号化だけでは目の前の人だと確認できない。身元を確認できない相手との接続は中止する。拡張の提供元と権限を確認し、不明な許可は与えない。カメラとマイクは不要。</p></aside>
 <p><a class="go" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fnetwork%2Fdesk.sb3" target="_blank" rel="noopener">Editorで案内所を開く</a> <a href="desk.sb3" download>SB3を保存</a></p>
 <ol>
-<li>双方で同じ作品を開き、ステージのコードと実行画面を表示。緑の旗で初期化する。英数入力にして、キーを押す前に実行画面をクリックする。</li>
+<li>双方で同じ作品を開く。拡張の確認画面では、配布元を確認し「WebRTC Manual Pairing」（kubohiroyawebrtc）1件だけで、サンドボックスなしの実行を許可できる場合に限り「すべて有効にして実行」を選ぶ。判断できない場合は「実行しない」を選んで模擬実験に戻る。ステージのコードと実行画面を表示。緑の旗で初期化する。英数入力にして、キーを押す前に実行画面をクリックする。</li>
 <li>来場者が <kbd>O</kbd> を押す。準備ができたら台本の下に単独で置いた「offer code」の丸いブロックをクリック。結果をコピーし、案内係だけに渡す。</li>
 <li>案内係が <kbd>A</kbd> を押し、受け取ったコードを質問欄に貼り付けて確定。次に「answer code」の丸いブロックで結果をコピーし、来場者だけに返す。</li>
 <li>来場者は <kbd>F</kbd> で返されたコードを入力。両方の「接続」が connected になるまで待つ。接続できなければ両方で緑の旗を押し、新しいコードでやり直す。</li>
