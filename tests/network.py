@@ -12,8 +12,16 @@ def open_desk(browser):
     p = browser.new_page(locale='ja-JP',viewport={'width':1366,'height':850})
     p.route(project+'*',lambda r:r.fulfill(path=Path('docs/network/desk.sb3').resolve(),
                                          content_type='application/octet-stream'))
+    p.on('pageerror',lambda e:print('load error',str(e)[:160],flush=True) if not ready else None)
+    ready=False
+    p.on('console',lambda e:print('load',e.text[:170],flush=True) if not ready and e.type=='error' else None)
     p.goto(url,wait_until='domcontentloaded',timeout=90000)
-    p.wait_for_function("()=>window.vm?.runtime?.getTargetForStage()?.variables.pending",timeout=90000)
+    try:
+        p.wait_for_function("()=>window.vm?.runtime?.getTargetForStage()?.variables.pending",timeout=40000)
+    except Exception:
+        print('Editor',p.locator('body').inner_text()[:650],flush=True)
+        raise
+    ready=True
     p.evaluate("""()=>{
       const rt=window.vm.runtime;
       window.desk=k=>rt.getTargetForStage().variables[k].value;
