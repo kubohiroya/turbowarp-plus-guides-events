@@ -5,7 +5,7 @@
   "lessons": 6,
   "sources": {
     "glossary.lock.json": "4b1644660081b25512752f3582e28d09baf74f900d3fa3a73c90e7c34953405a",
-    "story/terms.tsv": "4bf19e4712471b70e42d5506348a637c249b284225342f8d325d3de28ef5e651",
+    "story/terms.tsv": "4c08154d32ad4b280ae14009857b99dfa14777ff9193b67b340dc1c7f34efee9",
     "scripts/glossary.ts": "a53112b55acc17d0193bcccf52a4215096c04f3ecd2bff52ccc08e71cb863ce0",
     "scripts/load-specialist.mjs": "ecc91256912e450c67085abf407866f11d050c34d2d11977d4c0ae2b67918865",
     "scripts/specialist-glossary.mjs": "804eb6c3cd1a95ef1dc04f1b54a8bfd9e604c25404d8aba8faec2a2af0bd49c3",
@@ -42,7 +42,7 @@
     "exercises/talk/practice.ts": "8012c65d7d1384a7f48b38230653c36abf30e20d6f8482bc6b2bb6c88a6518c2"
   },
   "files": {
-    "../glossary.html": "e2814129e661a66eac5ba4f775448d36a17f7583a3615eab96831bacf009e092",
+    "../glossary.html": "b46dc0121ace0de2091e1ad1a10a6582faa942e32ff8f3dd44cbb4639d5b98c6",
     "scripts/events-entry.html": "60a6da9d1d0676218f3e37a2c6355dbdf219e4cfc7741560cb6e9016b3603129",
     "scripts/events-message.html": "3cd241825625fc0b5bd778dff81816671bd5cb6a01c495169794914fcce1247a",
     "scripts/events-parallel.html": "13eb12b37b75a14be837bef0a1677929619ade0fc5a30a3972677d2d8d21a135",
