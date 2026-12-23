@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上映会の案内所｜プラとモコ</title><link rel="stylesheet" href="lesson.css">
+<header><a href="../talk-lessons/#chapter-02">イベントとメッセージ</a>　中学校 技術D(2) → 情報Ⅰ・Ⅱ(4)
+<h1>質問は隣の端末まで届く？</h1>プラとモコの上映会　50分 × 2</header>
+<main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../index.html">講座トップ</a></div>
+<article><h2>1　来場者と案内係を作ろう　20分</h2>
+<p>モコ「『入口はどこ？』ってメッセージを送ったよ。プラの画面にも出た？」<br>プラ「ふつうの『送る』が届くのは同じ作品の中だよ。まず、どんな返事を待つか決めよう」</p>
+<p>この枠は1画面の模擬実験。相手へ通信しない。質問した直後と返信した後の表示を予想してから、両方の役を交代で試そう。</p>
+<button id="connect">模擬接続</button><button id="close" disabled>切断</button>
+<div class="pair">
+<aside><strong>来場者</strong><output id="guest" aria-live="polite">未接続</output>
+<button id="q1" disabled>1　入口はどこ？</button><button id="q2" disabled>2　上映は何時？</button></aside>
+<aside><strong>案内係</strong><output id="desk" aria-live="polite">未接続</output>
+<button id="reply" disabled>R　返信</button><button id="invalid" disabled>未定義の番号を試す</button></aside>
+</div>
+<ol id="log" aria-label="模擬実験の記録"></ol>
+<p>質問後に返信せず切断し、つなぎ直してみよう。前の質問に返信できてしまうと、何が困るかな？</p>
+<details><summary>設計と評価例</summary>1件だけ応答を待ち、待っている間は次の質問を受け付けない。切断したら待ち状態を消す。再接続後に新しい質問を送り直し、前の答えが表示されないことを確かめる。</details></article>
+<article><h2>2　Webページと作品の通信を分ける　15分</h2>
+<p>プラ「端末は相手の場所をどうやって知るのかな？」<br>モコ「作品をダウンロードする相手と、案内に答える相手は別だね」</p>
+<strong>① 教材を読み込むときの例</strong>
+<div class="flow"><span>端末</span><b>→ 名前を問い合わせる →</b><span>DNS</span><b>→ IPアドレスを返す →</b><span>端末</span></div>
+<div class="flow"><span>端末</span><b>⇄ HTTPS ⇄</b><span>ルーター</span><b>⇄</b><span>Webサーバー</span></div>
+<p>DNSは名前からアドレスを調べる仕組み。HTTPは要求と応答の約束で、HTTPSは通信を暗号化する。データは宛先などを持つパケットに分かれ、ルーターは宛先IPアドレスをもとに次の転送先を決める。経路は一定とは限らない。</p>
+<strong>② 案内所の質問と返信</strong>
+<div class="flow"><span>来場者</span><b>→ 質問 [1] →</b><span>同じLANの通信経路</span><b>→</b><span>案内係</span></div>
+<div class="flow"><span>来場者</span><b>← 応答 [11] ←</b><span>WebRTC DataChannel</span><b>←</b><span>案内係</span></div>
+<p>接続情報はペアで手渡しする。接続後はWebRTCのデータチャネルで、質問ごとにWebサーバーに問い合わせる処理はない。図の [1] はアプリが決めたデータで、パケット数やアドレスを表してはいない。1回の送信が必ず1パケットになるとも限らない。</p>
+<details><summary>確認問題　ページが開ければペアもつながる？</summary>学校からWebサイトへは接続できても、校内の端末間通信が制限されている場合がある。Webの読込と端末間の通信経路を別々に描こう。</details></article>
+<article><h2>3　2台で実際にやりとりする　35分</h2>
+<p>モコ「知らない人が答えを送ったら？」<br>プラ「向かいの相手を確かめ、先生が指定した方法でその人だけに接続コードを渡そう」</p>
+<aside><strong>授業前の確認</strong>
+<p>教員が許可を得た同一LANで、WebRTC DataChannel、端末間の直接通信、教材・EditorのHTTPS読込、個別にコードを渡す経路を確認する。この作品は外部STUN・TURNを使わない。端末分離やブラウザーの制限で接続できない場合、設定を勝手に変えず模擬実験と紙の手順表へ戻る。</p>
+<p>名前・顔・住所は使わない。接続コードには通信先の情報が含まれ得る。掲示板、提出物や画面共有に載せない。暗号化だけでは目の前の人だと確認できない。身元を確認できない相手との接続は中止する。拡張の提供元と権限を確認し、不明な許可は与えない。カメラとマイクは不要。</p></aside>
+<p><a class="go" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-events%2Fnetwork%2Fdesk.sb3" target="_blank" rel="noopener">Editorで案内所を開く</a> <a href="desk.sb3" download>SB3を保存</a></p>
+<ol>
+<li>双方で同じ作品を開く。拡張の確認画面では、配布元を確認し「WebRTC Manual Pairing」（kubohiroyawebrtc）1件だけで、サンドボックスなしの実行を許可できる場合に限り「すべて有効にして実行」を選ぶ。判断できない場合は「実行しない」を選んで模擬実験に戻る。ステージのコードと実行画面を表示。緑の旗で初期化する。英数入力にして、キーを押す前に実行画面をクリックする。</li>
+<li>来場者が <kbd>O</kbd> を押す。準備ができたら台本の下に単独で置いた「offer code」の丸いブロックをクリック。結果をコピーし、案内係だけに渡す。</li>
+<li>案内係が <kbd>A</kbd> を押し、受け取ったコードを質問欄に貼り付けて確定。次に「answer code」の丸いブロックで結果をコピーし、来場者だけに返す。</li>
+<li>来場者は <kbd>F</kbd> で返されたコードを入力。両方の「接続」が connected になるまで待つ。接続できなければ両方で緑の旗を押し、新しいコードでやり直す。</li>
+<li>来場者が <kbd>1</kbd> を押す。案内係の画面で質問を読み、<kbd>R</kbd> で返信する。来場者の「案内」に「入口は東口です」と表示され、双方の「完了」が1増えるか確認。<kbd>2</kbd> でも試そう。</li>
+<li>双方で <kbd>X</kbd> を押し closed を確認。緑の旗から再接続し、もう一度質問と返信を試す。終了時は切断し、コードを残さず、共有端末のクリップボードを無関係な文字で上書きする。</li>
+</ol>
+<h3>自分たちの案内所に変える</h3>
+<p>まず接続前の作品を複製。来場者の「1が押されたとき」の質問と、案内係の受信時の表示を「会場は何階？」に変える。案内係のRと来場者の受信時の答えを「2階です」にそろえる。コード [1] と [11] は維持し、両方で同じ版を使い、初めての人にも案内できるか試そう。</p>
+<details><summary>発展　なぜ案内係以外は返信できない？</summary>受信側で相手の接続名 peer、チャネル desk、種類 event、質問 [1]・[2]、返信 [11]・[12] と待ち状態を照合する。受信した自由な文は表示しない。役割分担と入力検査は人の本人確認とは別。作品を編集できる相手には役割を強制できない。一般公開に必要な認証と権限管理を考えよう。</details></article>
+<article><h2>4　証拠を分けて記録する　15分</h2>
+<p>プラ「1台の中で動いたら、学校の2台でも成功と言える？」<br>モコ「別の端末まで届いたことを、実際に試した組だけが記録できるようにしよう」</p>
+<p>模擬の履歴は自動記録。以下は実際に観察した人が入力する自己記録。Editorとは自動連携しない。接続コード、個人情報、IPアドレスは書かない。</p>
+<div id="records"></div>
+<label>説明　通信相手の確認、許可した操作、拒否した入力、切断後の変化<textarea id="notes" rows="4"></textarea></label>
+<button id="save">実習記録を保存（テキスト）</button>
+<details><summary>評価例と授業の進め方</summary>第1時は模擬実験、通信図、作品の変更まで。第2時は接続、相互試験と記録。技術D(2)は双方向の表示と改善、情報Ⅰ(4)は通信経路と安全な選択、情報Ⅱ(4)は役割別の状態と入力検証を評価する。模擬で説明できたこと、同じ端末で実通信できたこと、別端末で再接続後も返信を確認したことを分ける。接続できない場合は未実測とし、制約と代替策を評価する。</details>
+<details><summary>教員向け　使用した仕組みと代替案</summary>
+<p><a href="https://github.com/kubohiroya/turbowarp-webrtc/tree/484fd081be49aa63b0d8fcbb80747c53757b252c">WebRTC拡張（MPL-2.0）</a>の作例と同じ拡張を使用。権限確認の表示はEditor側のextension-security-dialogに従う。QRコードを使う場合は別の<a href="https://kubohiroya.github.io/turbowarp-webrtc-qrcode-pairing/">QRペアリング作例</a>でカメラの利用条件を確認する。今回の案内所とは別の実習である。</p>
+<p>HTTPの要求に応答する授業には<a href="https://github.com/kubohiroya/turbowarp-http-server">HTTPブリッジ</a>、外部で処理を実行する場合は<a href="https://github.com/kubohiroya/turbowarp-cloudflare-worker">Worker</a>の例がある。今回は校内ペア間の通信に絞り、サーバーの設置や外部公開を行わない。</p>
+<p>参考　<a href="https://www.rfc-editor.org/rfc/rfc8831.html">WebRTC Data Channels</a>・<a href="https://www.rfc-editor.org/rfc/rfc8827.html">通信と相手の確認</a>・<a href="https://www.rfc-editor.org/rfc/rfc8828.html">アドレスの扱い</a></p></details></article></main>
+<script src="desk.js"></script></html>
