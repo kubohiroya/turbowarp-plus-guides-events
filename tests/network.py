@@ -1,6 +1,7 @@
 """Two independent Editor contexts, real LAN WebRTC. Never log pairing data."""
 from pathlib import Path
 from zipfile import ZipFile
+import base64
 import hashlib
 import json
 from urllib.parse import quote
@@ -18,7 +19,9 @@ def open_desk(browser):
         data=json.loads(archive.read('project.json'))
         assert data['extensions']==['kubohiroyawebrtc']
         assert list(data['extensionURLs'])==data['extensions']
-        assert hashlib.sha256(data['extensionURLs']['kubohiroyawebrtc'].encode()).hexdigest()=='a444569d81240776ca117e7589068c36fea616f4e096b43695e1452e90448207'
+        # The exact file published as @kubohiroya/turbowarp-webrtc@0.9.2.
+        code=base64.b64decode(data['extensionURLs']['kubohiroyawebrtc'].split(',',1)[1])
+        assert hashlib.sha256(code).hexdigest()=='cdac662d7d113fc6f68bded215494a3e6d86ae39c7ece0e3a242fcab54ef3424'
     p.route(project+'*',lambda r:r.fulfill(path=Path('docs/network/desk.sb3').resolve(),
                                          content_type='application/octet-stream'))
     p.on('pageerror',lambda e:print('load error',str(e)[:160],flush=True) if not ready else None)
@@ -26,10 +29,8 @@ def open_desk(browser):
     p.on('console',lambda e:print('load',e.text[:170],flush=True) if not ready and e.type=='error' else None)
     p.goto(url,wait_until='domcontentloaded',timeout=90000)
     try:
-        confirm=p.get_by_role('button',name='すべて有効にして実行')
-        p.locator('body').get_by_text('WebRTC Manual Pairing',exact=True).first.wait_for(timeout=50000)
-        confirm.click()
-        p.wait_for_function("()=>window.vm?.runtime?.getTargetForStage()?.variables.pending",timeout=40000)
+        # An official release opens without a review; a review here leaves this waiting.
+        p.wait_for_function("()=>window.vm?.runtime?.getTargetForStage()?.variables.pending",timeout=90000)
     except Exception:
         print('Editor',p.locator('body').inner_text()[:650],flush=True)
         raise

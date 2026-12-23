@@ -1,6 +1,12 @@
-"""Rebuild from turbowarp-webrtc@484fd081be49aa63b0d8fcbb80747c53757b252c/samples/two-tab-ping.sb3."""
+"""Rebuild from turbowarp-webrtc@484fd081be49aa63b0d8fcbb80747c53757b252c/samples/two-tab-ping.sb3.
+
+Pass the sample as argv[1] and dist/turbowarp-webrtc.js of @kubohiroya/turbowarp-webrtc@0.9.2 as
+argv[2]. The published file is embedded as it is: the Editor opens a project without a question
+only when its extension matches an official release byte for byte.
+"""
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import base64
 import hashlib
 import json
 import sys
@@ -10,6 +16,10 @@ if hashlib.sha256(sample.read_bytes()).hexdigest() != '3d56975f578fd6505bf28ef5b
     raise ValueError('Unexpected WebRTC sample')
 with ZipFile(sample) as source:
     project = json.loads(source.read('project.json'))
+extension = Path(sys.argv[2]).read_bytes()
+if hashlib.sha256(extension).hexdigest() != 'cdac662d7d113fc6f68bded215494a3e6d86ae39c7ece0e3a242fcab54ef3424':
+    raise ValueError('Unexpected WebRTC extension')
+project['extensionURLs'] = {'kubohiroyawebrtc': 'data:application/javascript;base64,'+base64.b64encode(extension).decode()}
 stage = project['targets'][0]
 stage['comments'] = {}
 blocks = stage['blocks'] = {}
