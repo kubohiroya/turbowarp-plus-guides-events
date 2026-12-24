@@ -76,8 +76,8 @@
 <span class="ln" id="L76">76</span>          - &quot;」なら、送った側は受け取ったスクリプトの終了を待つ。&quot;
 <span class="ln" id="L77">77</span>        figure:
 <span class="ln" id="L78">78</span>          asset: figure_events_parallel
-<span class="ln" id="L79">79</span>          alt: &quot;一緒に動く処理を比べる。送信元が進むタイミング：送る＝受信側を始める、送って待つ＝受信側が終わるまで待機、送信元の次のブロック＝進む時刻が変わる&quot;
-<span class="ln" id="L80">80</span>          caption: &quot;一緒に動く処理を比べる&quot;
+<span class="ln" id="L79">79</span>          alt: &quot;Aの「送る」では、受信側が0.25秒待つ間に送信側が先へ進み、完了前の0を読む。Bの「送って待つ」では受信側が終わるまで送信側が待ち、1を読む。&quot;
+<span class="ln" id="L80">80</span>          caption: &quot;送信側は、いつ先へ進む？&quot;
 <span class="ln" id="L81">81</span>        waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#events-parallel--feature-2">会話で読む</a><span class="ln" id="L82">82</span>    - Pura.say:
 <span class="ln" id="L83">83</span>        styles: [pura]
