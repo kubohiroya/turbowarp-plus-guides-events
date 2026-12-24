@@ -118,6 +118,10 @@ scenes:
         anchor: practice-1
         point: {block: ckey}
         text: Cのかたまりをクリックし、約0.3秒後に試合中0・星の数1になっているか確認するね。
+        figure:
+          asset: result_race_practice_1
+          alt: "Cを実行した後、試合中は0、星の数は1。"
+          caption: "終了した後なのに星が増えている"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -182,6 +186,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_race_practice_1:
+    kind: image
+    file: figures/results/race-practice-1.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_race_c:
     kind: image

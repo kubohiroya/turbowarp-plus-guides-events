@@ -118,12 +118,20 @@ scenes:
         anchor: practice-1
         point: {block: rkey}
         text: Rで初期化してからAを二回、間を空けて実行するね。一回目で試合中が1になるので、二回目は新しい開始を送らず、星の数は1のままになる。
+        figure:
+          asset: result_ownership_practice_1
+          alt: "1回目のAの後も、2回目のAの後も、試合中は1、星の数は1。"
+          caption: "2回目のAは受け付けられず、星の数は1のまま"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-2
         point: {block: ckey}
         text: Cで開始直後に終了する場合も試そう。受信側の条件が終了後の星作りを抑えるので、星の数0になる。
+        figure:
+          asset: result_ownership_practice_2
+          alt: "Cを実行した後、試合中は0、星の数は0。"
+          caption: "開始直後に終了すると、星は増えない"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -182,6 +190,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_ownership_practice_2:
+    kind: image
+    file: figures/results/ownership-practice-2.svg
+    delivery: embedded
+  result_ownership_practice_1:
+    kind: image
+    file: figures/results/ownership-practice-1.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_ownership_guards:
     kind: image

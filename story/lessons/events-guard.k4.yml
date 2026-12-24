@@ -133,12 +133,20 @@ scenes:
         anchor: practice-2
         point: {block: ckey}
         text: もう一度Cを実行し、試合中0・星の数0になることを確かめよう。
+        figure:
+          asset: result_guard_practice_2
+          alt: "待機の後の条件が「もし 試合中＝1」に変わり、赤い枠で囲まれている。Cを実行した後、試合中は0、星の数は0。"
+          caption: "条件を直した後のCでは、星が増えない"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: practice-3
         point: {block: bkey}
         text: Bも実行するね。終了していない場合は星の数1になることを確認し、必要な処理まで止めていないか比べる。
+        figure:
+          asset: result_guard_practice_3
+          alt: "条件を直した後にBを実行すると、試合中は1、星の数は1。"
+          caption: "終了していないBでは、星が1つ増える"
         waitFor: advance
     - goto: more
   more:
@@ -188,6 +196,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_guard_practice_3:
+    kind: image
+    file: figures/results/guard-practice-3.svg
+    delivery: embedded
+  result_guard_practice_2:
+    kind: image
+    file: figures/results/guard-practice-2.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_guard_c:
     kind: image

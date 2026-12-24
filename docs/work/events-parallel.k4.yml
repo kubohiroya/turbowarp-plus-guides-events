@@ -117,6 +117,10 @@ scenes:
         styles: [moko]
         anchor: practice-1
         text: Aでは受信側が0.25秒待つ間に、送信側が受信完了の0を読み取って保存したんだね。
+        figure:
+          asset: result_parallel_practice_1
+          alt: "Aの直後は受信完了0、送信後の値0。約0.6秒後は受信完了が1になっても、送信後の値は0のまま。"
+          caption: "Aでは、受信が終わる前に値を読んでいる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -132,6 +136,10 @@ scenes:
         styles: [moko]
         anchor: practice-3
         text: 二つの送信ブロックと、値を読む場所を並べて説明するね。待機が必要なのはどちらの結果を使うためかを言葉にする。
+        figure:
+          asset: result_parallel_practice_3
+          alt: "Bの直後は受信完了0、送信後の値0。約0.6秒後は受信完了1、送信後の値1。"
+          caption: "Bでは、受信が終わってから値を読む"
         waitFor: advance
     - goto: more
   more:
@@ -181,6 +189,14 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_parallel_practice_3:
+    kind: image
+    file: figures/results/parallel-practice-3.svg
+    delivery: embedded
+  result_parallel_practice_1:
+    kind: image
+    file: figures/results/parallel-practice-1.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_parallel_a:
     kind: image

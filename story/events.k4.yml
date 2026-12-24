@@ -187,6 +187,10 @@ scenes:
         point:
           block: akey
         text: Aのかたまりをクリックし、約0.25秒後に星の数が1になることを確認しよう。実行画面では星が短い間現れる。
+        figure:
+          asset: result_entry_practice_2
+          alt: ステージに星が一つ現れ、星の数は1、受信完了は1。
+          caption: Aを実行した約0.5秒後
         waitFor: advance
     - Moko.say:
         styles:
@@ -432,6 +436,10 @@ scenes:
         point:
           block: bkey
         text: Bのかたまりをクリックし、星の数1・受信完了1になることを確かめよう。
+        figure:
+          asset: result_message_practice_2
+          alt: Bを実行した後、星の数は1、受信完了は1。
+          caption: Bを実行した結果：受け取った側の処理まで終わった
         waitFor: advance
     - Moko.say:
         styles:
@@ -654,6 +662,10 @@ scenes:
           - moko
         anchor: events-parallel__practice-1
         text: Aでは受信側が0.25秒待つ間に、送信側が受信完了の0を読み取って保存したんだね。
+        figure:
+          asset: result_parallel_practice_1
+          alt: Aの直後は受信完了0、送信後の値0。約0.6秒後は受信完了が1になっても、送信後の値は0のまま。
+          caption: Aでは、受信が終わる前に値を読んでいる
         waitFor: advance
     - Pura.say:
         styles:
@@ -672,6 +684,10 @@ scenes:
           - moko
         anchor: events-parallel__practice-3
         text: 二つの送信ブロックと、値を読む場所を並べて説明するね。待機が必要なのはどちらの結果を使うためかを言葉にする。
+        figure:
+          asset: result_parallel_practice_3
+          alt: Bの直後は受信完了0、送信後の値0。約0.6秒後は受信完了1、送信後の値1。
+          caption: Bでは、受信が終わってから値を読む
         waitFor: advance
     - goto: events-parallel__more
   events-parallel__more:
@@ -889,6 +905,10 @@ scenes:
         point:
           block: ckey
         text: Cのかたまりをクリックし、約0.3秒後に試合中0・星の数1になっているか確認するね。
+        figure:
+          asset: result_race_practice_1
+          alt: Cを実行した後、試合中は0、星の数は1。
+          caption: 終了した後なのに星が増えている
         waitFor: advance
     - Pura.say:
         styles:
@@ -1143,6 +1163,10 @@ scenes:
         point:
           block: ckey
         text: もう一度Cを実行し、試合中0・星の数0になることを確かめよう。
+        figure:
+          asset: result_guard_practice_2
+          alt: 待機の後の条件が「もし 試合中＝1」に変わり、赤い枠で囲まれている。Cを実行した後、試合中は0、星の数は0。
+          caption: 条件を直した後のCでは、星が増えない
         waitFor: advance
     - Moko.say:
         styles:
@@ -1151,6 +1175,10 @@ scenes:
         point:
           block: bkey
         text: Bも実行するね。終了していない場合は星の数1になることを確認し、必要な処理まで止めていないか比べる。
+        figure:
+          asset: result_guard_practice_3
+          alt: 条件を直した後にBを実行すると、試合中は1、星の数は1。
+          caption: 終了していないBでは、星が1つ増える
         waitFor: advance
     - goto: events-guard__more
   events-guard__more:
@@ -1368,6 +1396,10 @@ scenes:
         point:
           block: rkey
         text: Rで初期化してからAを二回、間を空けて実行するね。一回目で試合中が1になるので、二回目は新しい開始を送らず、星の数は1のままになる。
+        figure:
+          asset: result_ownership_practice_1
+          alt: 1回目のAの後も、2回目のAの後も、試合中は1、星の数は1。
+          caption: 2回目のAは受け付けられず、星の数は1のまま
         waitFor: advance
     - Pura.say:
         styles:
@@ -1376,6 +1408,10 @@ scenes:
         point:
           block: ckey
         text: Cで開始直後に終了する場合も試そう。受信側の条件が終了後の星作りを抑えるので、星の数0になる。
+        figure:
+          asset: result_ownership_practice_2
+          alt: Cを実行した後、試合中は0、星の数は0。
+          caption: 開始直後に終了すると、星は増えない
         waitFor: advance
     - Moko.say:
         styles:
@@ -1478,6 +1514,10 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  result_entry_practice_2:
+    kind: image
+    file: lessons/figures/results/entry-practice-2.svg
+    delivery: embedded
   blocks_entry_key_a:
     kind: image
     file: lessons/figures/blocks/entry-key-a.svg
@@ -1502,6 +1542,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_message_practice_2:
+    kind: image
+    file: lessons/figures/results/message-practice-2.svg
+    delivery: embedded
   blocks_message_pair:
     kind: image
     file: lessons/figures/blocks/message-pair.svg
@@ -1520,6 +1564,14 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_parallel_practice_3:
+    kind: image
+    file: lessons/figures/results/parallel-practice-3.svg
+    delivery: embedded
+  result_parallel_practice_1:
+    kind: image
+    file: lessons/figures/results/parallel-practice-1.svg
+    delivery: embedded
   blocks_parallel_a:
     kind: image
     file: lessons/figures/blocks/parallel-a.svg
@@ -1538,6 +1590,10 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_race_practice_1:
+    kind: image
+    file: lessons/figures/results/race-practice-1.svg
+    delivery: embedded
   blocks_race_c:
     kind: image
     file: lessons/figures/blocks/race-c.svg
@@ -1556,6 +1612,14 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_guard_practice_3:
+    kind: image
+    file: lessons/figures/results/guard-practice-3.svg
+    delivery: embedded
+  result_guard_practice_2:
+    kind: image
+    file: lessons/figures/results/guard-practice-2.svg
+    delivery: embedded
   blocks_guard_c:
     kind: image
     file: lessons/figures/blocks/guard-c.svg
@@ -1574,6 +1638,14 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_ownership_practice_2:
+    kind: image
+    file: lessons/figures/results/ownership-practice-2.svg
+    delivery: embedded
+  result_ownership_practice_1:
+    kind: image
+    file: lessons/figures/results/ownership-practice-1.svg
+    delivery: embedded
   blocks_ownership_guards:
     kind: image
     file: lessons/figures/blocks/ownership-guards.svg

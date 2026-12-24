@@ -128,6 +128,10 @@ scenes:
         anchor: practice-2
         point: {block: akey}
         text: Aのかたまりをクリックし、約0.25秒後に星の数が1になることを確認しよう。実行画面では星が短い間現れる。
+        figure:
+          asset: result_entry_practice_2
+          alt: "ステージに星が一つ現れ、星の数は1、受信完了は1。"
+          caption: "Aを実行した約0.5秒後"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -187,6 +191,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_entry_practice_2:
+    kind: image
+    file: figures/results/entry-practice-2.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_entry_key_a:
     kind: image
