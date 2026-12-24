@@ -76,8 +76,8 @@ scenes:
           - "よ。"
         figure:
           asset: figure_events_race
-          alt: "終了後も動く理由。時間がずれる例：A で開始＝星出し係は途中で待機、1 秒以内に B＝「試合」を「終了」にする、待機が終わる＝終了後も出現数が増える"
-          caption: "終了後も動く理由"
+          alt: "Cの時間の流れ。0秒で開始、0.05秒で終了し試合中が0になる。受信側は0.25秒まで待っているので、終了後に星の数が1へ増えてしまう。"
+          caption: "終了の後に、待機が終わる"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -118,6 +118,10 @@ scenes:
         anchor: practice-1
         point: {block: ckey}
         text: Cのかたまりをクリックし、約0.3秒後に試合中0・星の数1になっているか確認するね。
+        figure:
+          asset: result_race_practice_1
+          alt: "Cを実行した後、試合中は0、星の数は1。"
+          caption: "終了した後なのに星が増えている"
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -182,6 +186,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_race_practice_1:
+    kind: image
+    file: figures/results/race-practice-1.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_race_c:
     kind: image

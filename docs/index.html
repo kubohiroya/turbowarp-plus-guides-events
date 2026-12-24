@@ -114,7 +114,7 @@
   </section>
   <section class="unit" id="parallel">
     <h2>3. 一緒に動く処理を比べる</h2>
-<figure><img src="images/lesson/parallel.svg" width="480" height="360" loading="lazy" alt="送る・受信側を始める。送って待つ・受信側が終わるまで待機。送信元の次のブロック・進む時刻が変わる。"><figcaption>送信元が進むタイミング</figcaption></figure>
+<figure><img src="images/lesson/parallel.svg" width="480" height="286" loading="lazy" alt="Aの「送る」では、受信側が0.25秒待つ間に送信側が先へ進み、完了前の0を読む。Bの「送って待つ」では受信側が終わるまで送信側が待ち、1を読む。"><figcaption>送信元が進むタイミング</figcaption></figure>
     <p>「送る」は受け取るスクリプトを始める。「送って待つ」なら、送った側は受け取ったスクリプトの終了を待つ。</p>
     <p>Aで星出しが始まっても、Bの終了キーの処理は別に動ける。待つ送信でも、作品全体の他の処理まで止まるわけではない。</p>
     <p><strong>練習</strong> Aを押してすぐBを押し、星出し係が動いている間に「試合」が終了になるか読む。</p>
@@ -122,7 +122,7 @@
   </section>
   <section class="unit" id="race">
     <h2>4. 終了後も動く理由</h2>
-<figure><img src="images/lesson/race.svg" width="480" height="360" loading="lazy" alt="A で開始・星出し係は途中で待機。1 秒以内に B・「試合」を「終了」にする。待機が終わる・終了後も出現数が増える。"><figcaption>時間がずれる例</figcaption></figure>
+<figure><img src="images/lesson/race.svg" width="480" height="238" loading="lazy" alt="Cの時間の流れ。0秒で開始、0.05秒で終了し試合中が0になる。受信側は0.25秒まで待っているので、終了後に星の数が1へ増えてしまう。"><figcaption>時間がずれる例</figcaption></figure>
     <p>終了キーは試合を終了に変えた。でも、開始で始まった「繰り返す」はもう走っていて、状態を見ていない。</p>
     <p>A→すぐBと操作し、終了時の出現数と少し待った後の出現数を比べる。増えていれば、終了後にも加算が走ったことが分かる。</p>
     <p><strong>練習</strong> Aを押し1秒以内にBを押す。終了直後と数秒後の出現数を比べる。</p>
@@ -130,7 +130,7 @@
   </section>
   <section class="unit" id="guard">
     <h2>5. 進む前に状態を確かめる</h2>
-<figure><img src="images/lesson/guard.svg" width="480" height="360" loading="lazy" alt="少し待つ・待機中に状態が変わる。試合 ＝ プレイ中？・「もし 1 ＝ 1」をここで置換。はい → 実行・いいえ → 加点しない。"><figcaption>待機の後が確認箇所</figcaption></figure>
+<figure><img src="images/lesson/guard.svg" width="480" height="254" loading="lazy" alt="0.25秒待った直後に「試合中＝1」を調べる。はいなら星を増やし、いいえなら何もしない。練習では「もし1＝1」をこの条件に置き換える。"><figcaption>待機の後が確認箇所</figcaption></figure>
     <p>待っている間にBが押されるかもしれない。星を出す直前に「試合＝プレイ中」を確かめよう。</p>
     <p>今回の練習には条件ブロックがすでにあり、初期値は「もし1＝1」。これを試合の状態を調べる条件に置き換える。</p>
     <p><strong>練習</strong> 星出し係の「もし1＝1」を「もし試合＝プレイ中」に変えてA→Bを再試行する。</p>

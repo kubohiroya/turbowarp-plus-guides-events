@@ -130,6 +130,10 @@ scenes:
         anchor: practice-2
         point: {block: bkey}
         text: Bのかたまりをクリックし、星の数1・受信完了1になることを確かめよう。
+        figure:
+          asset: result_message_practice_2
+          alt: "Bを実行した後、星の数は1、受信完了は1。"
+          caption: "Bを実行した結果：受け取った側の処理まで終わった"
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -185,6 +189,10 @@ textStyles:
   # 上部の見出し。単元名と場面名は variables から表示します。
   heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
 assets:
+  result_message_practice_2:
+    kind: image
+    file: figures/results/message-practice-2.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_message_pair:
     kind: image
