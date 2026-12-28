@@ -1,0 +1,369 @@
+# Events and messages: Who starts and who ends
+# Generated from the Japanese source story/lessons/events-ownership.k4.yml and story/locales/en/events-ownership.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Events and messages: Who starts and who ends"
+  summary: Separate the condition for accepting a start from the job of ending, and control repeated starts.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I pressed start again and again, and the star makers for the same game piled up. It was like a clearance sale on stars.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So you want to ignore start while a game is on, and accept the next start only after it ends?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Yes. I want to check that rule both where the game starts and in the receiver.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can separate the condition for accepting a start from the job of ending, and control repeated starts.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: Mash the A key and you get even more stars! It's not a bug, it's a feature!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - "Check what happens when you press it repeatedly, too. If you want just one start, decide either to "
+          - span:
+              text: ignore start while a game is on
+              style: keyword
+          - ", or to "
+          - span:
+              text: end the old scripts
+              style: keyword
+          - .
+        figure:
+          asset: figure_events_ownership
+          alt: "Who starts and who ends. Decide who looks after the state. Starter: resets and announces the start. Each sprite: its own look and movement. Ender: sets the end state and announces it."
+          caption: Who starts and who ends
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: One part starts the game, one part changes the state at the end, and the star maker looks at the state and does its work. If you write down who does what, the next fix is easier.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I want to try "Who starts and who ends" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point:
+          block: accept
+        text: In this unit, A has "start if playing = 0", and the script that receives start has "make a star if playing = 1".
+        figure:
+          asset: blocks_ownership_guards
+          alt: The A key script is at the top, with "if playing = 0 then" outlined in red. Below is the "when I receive start" script, with "if playing = 1 then" after the wait outlined in red.
+          caption: The condition for accepting a start and the condition for making a star (outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        point:
+          block: rkey
+        text: I'll reset with R, then run A twice with a gap in between. The first run sets playing to 1, so the second one doesn't send a new start, and star count stays at 1.
+        figure:
+          asset: result_ownership_practice_1
+          alt: After the first A and after the second A, playing is 1 and star count is 1.
+          caption: The second A isn't accepted, so star count stays at 1
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        point:
+          block: ckey
+        text: Also try C, which ends right after starting. The receiver's condition stops it making a star after the end, so star count is 0.
+        figure:
+          asset: result_ownership_practice_2
+          alt: After running C, playing is 0 and star count is 0.
+          caption: If the game ends right after it starts, no star is added
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: I'll use the code to explain which part accepts the start, which part changes playing, and which part makes the star. Before restarting, I'll also check that the old scripts have finished.
+        figure:
+          asset: blocks_ownership_roles
+          alt: '"broadcast start" in the A key script, "set playing to 0" under "when I receive end", and "create clone of myself" under "when I receive start" are each outlined in red.'
+          caption: The three jobs ("broadcast start", "set playing to 0" and "create clone" outlined in red)
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Which would you try here?
+          A: Add a longer wait every time things collide
+          B: Decide who starts and who ends, and on what conditions
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: B. Timing is easier to fix when you can explain what you expect in terms of who does it, the state and the start condition.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: In this short example, the old script finishes in 0.25 seconds. It doesn't guarantee other ways of restarting, such as pressing R or B again and again partway through.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: To restart a long script in a real project, I'd also need a way to keep scripts from the last game from writing to the new state.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          Timing is easier to fix when I can explain what I expect in terms of who does it, the state and the start condition.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_ownership_practice_2:
+    kind: image
+    file: figures/results/ownership-practice-2.svg
+    delivery: embedded
+  result_ownership_practice_1:
+    kind: image
+    file: figures/results/ownership-practice-1.svg
+    delivery: embedded
+  blocks_ownership_guards:
+    kind: image
+    file: figures/blocks/ownership-guards.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_ownership_roles:
+    kind: image
+    file: figures/blocks/ownership-roles.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_events_ownership:
+    kind: image
+    file: figures/ownership.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

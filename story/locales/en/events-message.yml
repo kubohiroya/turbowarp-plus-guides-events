@@ -1,0 +1,137 @@
+# events-message の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: イベント・メッセージ：依頼をメッセージで渡す
+    en: "Events and messages: Hand over a job with a message"
+  - ja: 講座：依頼をメッセージで渡す
+    en: "Lesson: Hand over a job with a message"
+  - ja: 送信する名前と受信する名前を照合し、依頼の内容と担当を説明できます。
+    en: Match the name that is sent with the name that is received, and explain what the job is and who does it.
+  - ja: 検索欄をクリックして「試合を開始」を探そう。送信側と受信側を見分けられます。
+    en: Click the search box and look for "start". You can tell the sender from the receiver.
+lines:
+  want:
+    ja: 開始の合図を送ったのに、別の名前で待っていた処理が動かなかった。呼んだのに返事がないのは、ぼくが寝ぼけて違う名前で呼んだときと同じだね。
+    en: I sent the start message, but a script waiting for a different name didn't run. No wonder there was no answer. It's like when I'm half asleep and call someone by the wrong name.
+  clarify:
+    ja: 送り手と受け手の名前が一致しているかを確認したいのかな？
+    en: So you want to check that the sender and the receiver use the same name?
+  answer:
+    ja: うん。名前を変えるときに両方を追えるようにしたい。
+    en: Yes. When I change a name, I want to be able to track down both sides.
+  capability:
+    ja: 送信する名前と受信する名前を照合し、依頼の内容と担当を説明できます。
+    en: You can match the name that is sent with the name that is received, and explain what the job is and who does it.
+  feature-0:
+    ja: 「開始」を送るたび、誰かが聞いていると信じてる。
+    en: Every time I send "start", I just believe somebody is listening.
+  feature-1:
+    ja: メッセージパネルで「送信」と「受信」を確認できる。受信先が必要な処理を持つか、名前が合うかを調べよう。
+    en:
+      - "In the Messages panel, you can check who "
+      - span:
+          text: sends
+          style: keyword
+      - " and who "
+      - span:
+          text: receives
+          style: keyword
+      - ". See whether each "
+      - span:
+          text: receiver
+          style: keyword
+      - " has the script you need, and whether the names match."
+    figure:
+      alt:
+        ja: 依頼をメッセージで渡す。送信から受信へ：送信役＝「試合を開始」を送る、同じメッセージ名＝試合を開始、受信役＝「試合を開始」を受け取ったとき
+        en: 'Hand over a job with a message. From sender to receiver. Sender: broadcasts "start the game". Same message name: start the game. Receiver: when I receive "start the game".'
+      caption:
+        ja: 依頼をメッセージで渡す
+        en: Hand over a job with a message
+  feature-2:
+    ja: 連絡は「試合を開始」のように起きたことが分かる名前が便利。受信側に処理を置くと、送り手から細部を隠せる。
+    en: It helps to use a name that says what happened, like "start the game". If you put the work in the receiver, the sender doesn't need to know the details.
+  how:
+    ja: 「依頼をメッセージで渡す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "Hand over a job with a message" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: Aの送信メニューと右上の受信帽子で、同じ開始メッセージが選ばれているか確認しよう。
+    en: Check that the send menu in A and the receiver hat at the upper right have the same start message selected.
+    figure:
+      alt:
+        ja: 上はaキーの台本で「開始を送る」が赤い枠、下は「開始を受け取ったとき」の台本で帽子が赤い枠です。どちらも同じ「開始」を選んでいます。
+        en: The A key script is at the top, with "broadcast start" outlined in red. Below is the "when I receive start" script, with its hat outlined in red. Both have the same "start" selected.
+      caption:
+        ja: 送る側と受け取る側（赤い枠：開始を送る・開始を受け取ったとき）
+        en: The sender and the receiver ("broadcast start" and "when I receive start" outlined in red)
+  practice-1:
+    ja: Bにも同じ名前の送信があるね。作品全体からのキーワード検索で「開始」を探し、送る側と受ける側を分けて読む。
+    en: B sends the same name too. I'll search the whole project for "start", and read the senders and receivers separately.
+    figure:
+      alt:
+        ja: bキーの台本。初期化の後の「開始を送って待つ」が赤い枠で囲まれています。
+        en: The B key script. After the reset, "broadcast start and wait" is outlined in red.
+      caption:
+        ja: Bにも同じ名前の送信（赤い枠：開始を送って待つ）
+        en: B sends the same name too ("broadcast start and wait" outlined in red)
+  practice-2:
+    ja: Bのかたまりをクリックし、星の数1・受信完了1になることを確かめよう。
+    en: Click the B script, and check that star count and receiver done both become 1.
+    figure:
+      alt:
+        ja: Bを実行した後、星の数は1、受信完了は1。
+        en: After running B, star count is 1 and receiver done is 1.
+      caption:
+        ja: Bを実行した結果：受け取った側の処理まで終わった
+        en: "After running B: the receiver has finished too"
+  practice-3:
+    ja: メッセージ名を変える場合は、送信と受信の両方を確認するね。講座用の識別子を外して、既存作品の同名メッセージへ意図せず接続しないようにする。
+    en: When I change a message name, I'll check both the sender and the receiver. I also won't take the prefix off the lesson's messages, so they don't get connected by accident to a message with the same name in another project.
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：名前だけで実行を保証したと思う
+      B：送受信の関係を両側から見る
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Trust the name alone to make it run
+      B: Look at the message from both sides
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: B。どの役が受け取り何をするかを確かめると、思いがけない実行も見つけやすい。
+    en: B. When you check who receives a message and what they do with it, you're also more likely to spot scripts running when you didn't expect it.
+  caution-0:
+    ja: メッセージはスプライト間で共有できる。送信しただけで、受け手が存在することや期待する処理が完了したことは保証されない。
+    en: Sprites can share messages. Sending one doesn't guarantee that there is a receiver, or that the work you expect has been done.
+  caution-1:
+    ja: 一つのメッセージに受信処理が複数あれば複数が動く。対象の数と役割を確認する。
+    en: If several scripts receive one message, they all run. I'll check how many there are and what each one does.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      どの役が受け取り何をするかを確かめると、思いがけない実行も見つけやすい。
+    en: |-
+      I'll check for myself what I used and what happened.
+      When I check who receives a message and what they do with it, I'm also more likely to spot scripts running when I didn't expect it.
+figures:
+  figures/message.svg:
+    - ja: 依頼をメッセージで渡す
+      en: Hand over a job with a message
+    - ja: 送信から受信へ
+      en: From sender to receiver
+    - ja: 送信役
+      en: Sender
+    - ja: 「試合を開始」を送る
+      en: Broadcasts "start the game"
+    - ja: 同じメッセージ名
+      en: Same message name
+    - ja: 試合を開始
+      en: start the game
+    - ja: 受信役
+      en: Receiver
+    - ja: 「試合を開始」を受け取ったとき
+      en: When I receive "start the game"
+resultLabels:
+  - ja: Bを実行した後
+    en: After running B

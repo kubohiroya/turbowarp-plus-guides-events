@@ -1,0 +1,184 @@
+# 目次と用語索引の英訳。ja を原文（story の各台本、story/terms.tsv）と照合します。
+title:
+  ja: プラとモコのイベント・メッセージ講座
+  en: Events and messages with Pura and Moko
+summary:
+  ja: 送信と受信、待機、終了後の処理を、実際のブロックと変数で追いかけます。
+  en: Follow sending, receiving, waiting, and what still runs after the end, using real blocks and variables.
+units:
+  events-entry:
+    title:
+      ja: イベント・メッセージ：処理の入口を見つける
+      en: "Events and messages: Find where a script starts"
+    summary:
+      ja: キーの入口とメッセージの入口を区別し、処理がどこから始まるか追えます。
+      en: Tell key starting points from message starting points, and trace where a script begins.
+  events-message:
+    title:
+      ja: イベント・メッセージ：依頼をメッセージで渡す
+      en: "Events and messages: Hand over a job with a message"
+    summary:
+      ja: 送信する名前と受信する名前を照合し、依頼の内容と担当を説明できます。
+      en: Match the name that is sent with the name that is received, and explain what the job is and who does it.
+  events-parallel:
+    title:
+      ja: イベント・メッセージ：一緒に動く処理を比べる
+      en: "Events and messages: Compare scripts that run together"
+    summary:
+      ja: 送って続ける場合と送って待つ場合の、送信側が読む値の違いを確かめられます。
+      en: See how the value the sender reads differs between sending and carrying on, and sending and waiting.
+  events-race:
+    title:
+      ja: イベント・メッセージ：終了後も動く理由
+      en: "Events and messages: Why things keep running after the end"
+    summary:
+      ja: 終了の合図を出した後も、すでに動き始めた処理が続くことを確認できます。
+      en: See that a script that has already started keeps going even after the end signal.
+  events-guard:
+    title:
+      ja: イベント・メッセージ：進む前に状態を確かめる
+      en: "Events and messages: Check the state before going on"
+    summary:
+      ja: 処理を進める直前に現在の状態を確認し、終了後の加点を抑えられます。
+      en: Check the current state just before going on, and stop points being added after the end.
+  events-ownership:
+    title:
+      ja: イベント・メッセージ：開始と終了の担当
+      en: "Events and messages: Who starts and who ends"
+    summary:
+      ja: 開始を受け付ける条件と終了の担当を分け、重複する開始を制御できます。
+      en: Separate the condition for accepting a start from the job of ending, and control repeated starts.
+terms:
+  entry:
+    term:
+      ja: 開始の入口
+      en: starting point
+    definition:
+      ja: どんな合図で処理を始めるかを決めるところ。キーを押したときや、メッセージを受け取ったときなどがある。
+      en: What decides which signal starts a script, such as a key press or a message arriving.
+  hat:
+    term:
+      ja: 帽子
+      en: hat
+    definition:
+      ja: スクリプトの先頭に置く、上が丸い形のブロック。ここでは処理を始めるきっかけを表す。
+      en: The block with a rounded top that goes at the start of a script. Here it shows what makes the script begin.
+  script:
+    term:
+      ja: スクリプト
+      en: script
+    definition:
+      ja: ブロックをつないで作るひとまとまりの手順。同じスプライトにいくつも置ける。
+      en: One set of steps made by joining blocks together. A sprite can have as many as you like.
+  message:
+    term:
+      ja: メッセージ
+      en: message
+    definition:
+      ja: 別の処理を始めるために送る、名前の付いた合図。同じ名前で待つ処理が複数あれば、それぞれが動き出す。
+      en: A named signal sent to start another script. If several scripts are waiting for the same name, each of them starts.
+  send:
+    term:
+      ja: 送信
+      en: send
+    definition:
+      ja: 名前を指定してメッセージを送ること。受け手がいるかどうかは別に確認する。
+      en: To broadcast a message by name. Whether anyone receives it has to be checked separately.
+  receive:
+    term:
+      ja: 受信
+      en: receive
+    definition:
+      ja: 指定した名前のメッセージを受け取ること。その名前を待っていたスクリプトが動き出す。
+      en: To get a message with a certain name. The scripts that were waiting for that name start.
+  broadcast:
+    term:
+      ja: 送って続ける
+      en: send and carry on
+    definition:
+      ja: メッセージを送った側が、受け手の処理の終了を待たずに次の命令へ進むこと。
+      en: When the sender goes on to its next block without waiting for the receivers to finish.
+  broadcast-wait:
+    term:
+      ja: 送って待つ
+      en: send and wait
+    definition:
+      ja: 送ったメッセージで始まった処理がすべて終わってから、送り手が次の命令へ進むこと。他の処理は動ける。
+      en: When the sender goes on to its next block only after every script the message started has finished. Other scripts can still run.
+  order:
+    term:
+      ja: 実行順
+      en: order of execution
+    definition:
+      ja: 処理が実際に動く順番。画面でブロックのかたまりを並べた順とは限らない。
+      en: The order in which things actually run. It isn't always the order in which the scripts are laid out on the screen.
+  identifier:
+    term:
+      ja: 識別子
+      en: identifier
+    definition:
+      ja: ほかのものと見分けるための名前や記号。練習では別の講座の合図と混ざらないように使う。
+      en: A name or symbol that tells one thing from another. In the practice, it keeps messages from being mixed up with those of other lessons.
+  variable:
+    term:
+      ja: 変数
+      en: variable
+    definition:
+      ja: 得点や試合の状態など、途中で変わる値に名前を付けて覚えておく場所。
+      en: A named place that remembers a value that can change, such as a score or the state of a game.
+  reset:
+    term:
+      ja: 初期化
+      en: initialize
+    definition:
+      ja: 処理を始められるように、変数などを決めた値にそろえること。
+      en: To set variables and other things to chosen values so that a script is ready to start.
+  wait:
+    term:
+      ja: 待機
+      en: wait
+    definition:
+      ja: 今の処理が、決めた時間が過ぎたり条件が整ったりするまで先に進まずに待つこと。
+      en: When a script holds off going any further until a set time has passed or a condition is met.
+  end-signal:
+    term:
+      ja: 終了の合図
+      en: end signal
+    definition:
+      ja: 試合などの終了を知らせるメッセージ。すでに動いている処理が自動で全部止まるわけではない。
+      en: A message that announces the end of something, such as a game. It doesn't automatically stop every script that is already running.
+  state:
+    term:
+      ja: 状態
+      en: state
+    definition:
+      ja: 試合中か終了後かなど、今どうなっているかを示す情報。待っている間にも変わることがある。
+      en: Information about how things are now, such as whether a game is on or over. It can change while a script is waiting.
+  condition:
+    term:
+      ja: 条件ブロック
+      en: condition block
+    definition:
+      ja: 「試合中が1か」などを調べ、はい・いいえで答えるブロック。「もし」の中に入れて動きを分けられる。
+      en: A block that checks something like "is playing 1?" and answers yes or no. Put it in an "if" block to choose what happens.
+  generation:
+    term:
+      ja: 世代番号
+      en: generation number
+    definition:
+      ja: 開始するたびに変える番号。前の試合から残った処理かどうかを見分けるのに使える。
+      en: A number that changes with every start. You can use it to tell whether a script is left over from an earlier game.
+  duplicate:
+    term:
+      ja: 開始の重複
+      en: duplicate start
+    definition:
+      ja: すでに試合を始めているのに、もう一度開始を受け付けて同じ仕事が重なってしまうこと。
+      en: When a start is accepted again while a game is already on, so the same work is done more than once at the same time.
+  start-rule:
+    term:
+      ja: 開始条件
+      en: start condition
+    definition:
+      ja: いつ開始してよいかを決める約束。例えば、試合が終わっているときだけ次の開始を受け付ける。
+      en: A rule for when a start is allowed. For example, accept the next start only when the game is over.

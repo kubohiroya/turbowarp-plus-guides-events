@@ -1,0 +1,135 @@
+# events-race の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: イベント・メッセージ：終了後も動く理由
+    en: "Events and messages: Why things keep running after the end"
+  - ja: 講座：終了後も動く理由
+    en: "Lesson: Why things keep running after the end"
+  - ja: 終了の合図を出した後も、すでに動き始めた処理が続くことを確認できます。
+    en: See that a script that has already started keeps going even after the end signal.
+lines:
+  want:
+    ja: 試合中を0にしたのに、少し後で星が増えた。星にも、帰りのチャイムが聞こえてないみたい。
+    en: I set playing to 0, but a moment later the star count went up. I guess the stars can't hear the home-time bell.
+  clarify:
+    ja: 開始して待っていた処理が、終了後も条件を確かめず進んだのかな？
+    en: So a script that started and was waiting went on after the end without checking anything?
+  answer:
+    ja: うん。Cを一回実行して、その順番を確認したい。
+    en: Yes. I want to run C once and check what happens in what order.
+  capability:
+    ja: 終了の合図を出した後も、すでに動き始めた処理が続くことを確認できます。
+    en: You can see that a script that has already started keeps going even after the end signal.
+  feature-0:
+    ja: ゲーム終了したのに、星出し係は残業してる！
+    en: The game is over, but the star maker is working overtime!
+  feature-1:
+    ja: 終了で試合中は0になる。でも、開始で始まり0.25秒待っていた処理は、試合中を見ずに進んでいるよ。
+    en:
+      - "When the game ends, playing becomes 0. But the script that started and "
+      - span:
+          text: was waiting 0.25 seconds
+          style: keyword
+      - " "
+      - span:
+          text: goes on without looking at playing
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: Cの時間の流れ。0秒で開始、0.05秒で終了し試合中が0になる。受信側は0.25秒まで待っているので、終了後に星の数が1へ増えてしまう。
+        en: What happens over time in C. It starts at 0 seconds and ends at 0.05 seconds, when playing becomes 0. The receiver is waiting until 0.25 seconds, so the star count goes up to 1 after the end.
+      caption:
+        ja: 終了の後に、待機が終わる
+        en: The wait finishes after the end
+  feature-2:
+    ja: この教材ではCを一回実行しよう。開始の0.05秒後に終了を送り、受信側が進んだ後の星の数を確認できる。
+    en: Here, run C once. It sends the end message 0.05 seconds after the start, so you can check the star count after the receiver has moved on.
+  how:
+    ja: 「終了後も動く理由」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "Why things keep running after the end" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: Cは開始を送り、0.05秒待って終了を送る。受信側は0.25秒待つので、その途中で終了する順番になるよ。
+    en: C sends start, waits 0.05 seconds and sends end. The receiver waits 0.25 seconds, so the end comes in the middle of that wait.
+    figure:
+      alt:
+        ja: 上はcキーの台本で「0.05秒待つ」と「終了を送って待つ」が赤い枠、下は「開始を受け取ったとき」の台本で「0.25秒待つ」が赤い枠です。
+        en: The C key script is at the top, with "wait 0.05 seconds" and "broadcast end and wait" outlined in red. Below is the "when I receive start" script, with "wait 0.25 seconds" outlined in red.
+      caption:
+        ja: Cの順番（赤い枠：0.05秒待つ・終了を送って待つ・受信側の0.25秒待つ）
+        en: The order in C ("wait 0.05 seconds", "broadcast end and wait" and the receiver's "wait 0.25 seconds" outlined in red)
+  practice-1:
+    ja: Cのかたまりをクリックし、約0.3秒後に試合中0・星の数1になっているか確認するね。
+    en: I'll click the C script, and check that playing is 0 and star count is 1 about 0.3 seconds later.
+    figure:
+      alt:
+        ja: Cを実行した後、試合中は0、星の数は1。
+        en: After running C, playing is 0 and star count is 1.
+      caption:
+        ja: 終了した後なのに星が増えている
+        en: The star count went up even though the game had ended
+  practice-2:
+    ja: 開始の受信処理の「もし1=1」を探そう。試合の状態とは無関係に真になるため、終了後でも加点と星作りへ進む。
+    en: Find "if 1 = 1" in the script that receives start. It's always true, whatever the state of the game, so even after the end it goes on to add a point and make a star.
+    figure:
+      alt:
+        ja: 「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれ、その中に星の数を変える命令とクローンを作る命令があります。
+        en: The "when I receive start" script. After the 0.25-second wait, "if 1 = 1 then" is outlined in red. Inside it are the blocks that change the star count and create a clone.
+      caption:
+        ja: いつも真になる「もし1=1」（赤い枠）
+        en: '"if 1 = 1", which is always true (outlined in red)'
+  practice-3:
+    ja: 期待は試合中0の後に星を増やさないことだね。終了の合図を送る側だけでなく、待機から戻った側の条件を直す必要があると記録する。
+    en: "What we expect is no more stars once playing is 0. I'll note that sending the end signal isn't enough: the condition in the script that comes back from its wait needs fixing too."
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：Bを押せば全スクリプトが止まるはず
+      B：すでに始まった繰り返しを調べる
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Pressing B should stop every script
+      B: Look into the scripts that have already started
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: B。終了の合図と、実際に処理をやめる条件を区別しよう。
+    en: B. Keep the end signal separate from the condition that actually stops the work.
+  caution-0:
+    ja: この例は一回の待機の後に一個だけ作る。長い繰り返しでも、続ける前に状態を確認する考え方は同じ。
+    en: "This example waits once and then makes just one star. The idea is the same for a long loop: check the state before you carry on."
+  caution-1:
+    ja: 終了メッセージは全スクリプトを自動停止する命令ではない。受け手が何をするかによって動きが決まる。
+    en: The end message isn't a command that stops every script. What happens depends on what the receivers do.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      終了の合図と、実際に処理をやめる条件を区別しよう。
+    en: |-
+      I'll check for myself what I used and what happened.
+      I'll keep the end signal separate from the condition that actually stops the work.
+figures:
+  figures/race.svg:
+    - ja: 終了の後に、待機が終わる
+      en: The wait finishes after the end
+    - ja: 0秒
+      en: 0 s
+    - ja: 0.05秒
+      en: 0.05 s
+    - ja: 0.25秒
+      en: 0.25 s
+    - ja: 開始
+      en: Start
+    - ja: 終了：試合中 0
+      en: "End: playing 0"
+    - ja: 受信側は待っている
+      en: Receiver is waiting
+    - ja: 星の数 1
+      en: star count 1
+    - ja: 増えてしまう
+      en: Goes up!
+    - ja: 終了を知らせても、待っている処理は止まらない
+      en: Announcing the end doesn't stop a script that is waiting
+resultLabels:
+  - ja: Cを実行した後
+    en: After running C
