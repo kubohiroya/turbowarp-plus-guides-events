@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "course": "events",
+  "app": {
+    "version": "4.0.124",
+    "baseSha256": "b10bc849b7f7c385a184e1eebc3ce777e1de787803cd106f836cb05bb681f4f6",
+    "runtimeSha256": "9fbb0695c5d720e959317eaf4503e23dc340f892d2afb3e986679f59c334c3f3",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.124/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "events-entry-4.0.sb3",
+      "bytes": 94489,
+      "sha256": "d3eb61ad8cd10117d734444dba3b505483df2fcb0ea398d3419008b33cd05cf6",
+      "source": "docs/en/work/events-entry.k4.yml",
+      "sourceSha256": "146df80cd101770657974a204b017cbb883d4a5b67c93199b0fbcde1f798cdd5",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Find where a script starts",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "events-message-4.0.sb3",
+      "bytes": 94909,
+      "sha256": "7b9bc01fd9b8541e5cc817f81784bd1f46e83dfb4c23f68a56b13d8e82f564c2",
+      "source": "docs/en/work/events-message.k4.yml",
+      "sourceSha256": "20c15f41d6320a86fb0877d8845bd944d317aec03d258c1ac04621d1cce64afd",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Hand over a job with a message",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 1
+    },
+    {
+      "filename": "events-parallel-4.0.sb3",
+      "bytes": 95962,
+      "sha256": "3b6ec58b80578ea123d2d116bc93c4c5a09efa84a9a3876bf378c47c7242a5ca",
+      "source": "docs/en/work/events-parallel.k4.yml",
+      "sourceSha256": "f4e67b9a64f035dbdf0a442a88ddfdec3630ba07c2d3a746d66e695ea263e083",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Compare scripts that run together",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "events-race-4.0.sb3",
+      "bytes": 93817,
+      "sha256": "898d95ca3b9c7b90a752928aa113e9b0a2ef6e990be1c2fa897818dd5c92b5d8",
+      "source": "docs/en/work/events-race.k4.yml",
+      "sourceSha256": "c18c3f3965e757bbf736c1b179109f73a12a3c01272fbb25b2ae915ce18ef168",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Why things keep running after the end",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "events-guard-4.0.sb3",
+      "bytes": 95660,
+      "sha256": "7b98325a35ac5ae5a201890ef1a26bfe41556c66525730ee7bc9ac4dcff4ffea",
+      "source": "docs/en/work/events-guard.k4.yml",
+      "sourceSha256": "a98399ff4213c6ff71aa0ebd95724ae06f7a689b63b1ed7e2a683f76f5e84e49",
+      "sections": 4,
+      "speeches": 19,
+      "targets": [
+        "Stage",
+        "Lesson: Check the state before going on",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "events-ownership-4.0.sb3",
+      "bytes": 97215,
+      "sha256": "52a7d36a744c198d1480ac3308f6e605afef08807568131237ac50e4e9ec40ac",
+      "source": "docs/en/work/events-ownership.k4.yml",
+      "sourceSha256": "05dc490809a6da1a420db9aa15b2a95bce51a74ab259ba2f621da66d79ae24d7",
+      "sections": 4,
+      "speeches": 18,
+      "targets": [
+        "Stage",
+        "Lesson: Who starts and who ends",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "events-4.0.sb3",
+      "bytes": 166307,
+      "sha256": "1b3d346958d54bf1ec0d4687a4ab5da89af2169f7f4c7f4a802e5de2f52fff05",
+      "source": "docs/en/work/events.k4.yml",
+      "sourceSha256": "ddc81c5d563bcf8569422954588d5e0e744044a0ca62dbcc6d590be33e276ff5",
+      "sections": 24,
+      "speeches": 109,
+      "targets": [
+        "Stage",
+        "Lesson: Find where a script starts",
+        "Lesson: Hand over a job with a message",
+        "Lesson: Compare scripts that run together",
+        "Lesson: Why things keep running after the end",
+        "Lesson: Check the state before going on",
+        "Lesson: Who starts and who ends",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 1
+    }
+  ]
+}

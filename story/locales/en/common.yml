@@ -1,0 +1,58 @@
+# 全単元に共通する英訳。ja は原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: プラとモコ
+    en: Pura and Moko
+  - ja: プラ
+    en: Pura
+  - ja: モコ
+    en: Moko
+  - ja: 動機
+    en: Motivation
+  - ja: 機能
+    en: What it does
+  - ja: 使い方
+    en: Try it
+  - ja: 補足
+    en: More
+  - ja: ステージをクリックして進む　Space で一時停止・再生
+    en: Click the stage to continue. Press Space to pause or play.
+  - ja: 講座の操作結果
+    en: "lesson action result "
+  - ja: 講座の操作を確かめる
+    en: check lesson action
+  - ja: やりたいことを考えるモコ
+    en: Moko thinking about what to do
+  - ja: 確認するポイントを整理したモコ
+    en: Moko with the points to check worked out
+  - ja: この単元の詳しい操作と確認事項
+    en: Detailed steps for this unit (Japanese)
+  - ja: 機能ガイド：検索
+    en: "Feature guide: Search and replace"
+  - ja: 機能ガイド：ブレークポイント
+    en: "Feature guide: Blocks and breakpoints"
+  - ja: 機能ガイド：テスト
+    en: "Feature guide: Test projects"
+  - ja: 機能ガイド：メッセージ
+    en: "Feature guide: Messages"
+  - ja: 試合中
+    en: playing
+  - ja: 星の数
+    en: star count
+  - ja: 受信完了
+    en: receiver done
+  - ja: 送信後の値
+    en: value read
+  - ja: クローンか
+    en: is clone
+  - ja: 開始
+    en: start
+  - ja: 終了
+    en: end
+  - ja: 星
+    en: star
+  - ja: Aは送って続ける、Bは受信側の完了を待つ例です。Cでは送信直後に終了します。「もし1=1」を「もし試合中=1」に変えると、終了後の加点を抑えられます。Rは初期化です。
+    en: A sends and carries on. B waits for the receiver to finish. C ends the game right after sending. Change "if 1 = 1" to "if playing = 1" to stop points being added after the end. R resets everything.
+lines:
+  prepare:
+    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
+    en: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.

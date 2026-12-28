@@ -1,0 +1,367 @@
+# Events and messages: Compare scripts that run together
+# Generated from the Japanese source story/lessons/events-parallel.k4.yml and story/locales/en/events-parallel.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Events and messages: Compare scripts that run together"
+  summary: See how the value the sender reads differs between sending and carrying on, and sending and waiting.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I read the result right after sending a message, and it was still zero. Maybe I was too impatient. Even cup noodles need three minutes.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: So while the receiver was waiting, only the sender moved on?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: I want to compare that in A and B under the same conditions.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can see how the value the sender reads differs between sending and carrying on, and sending and waiting.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: I've sent it, so the other script must be finished by now.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text:
+          - '"'
+          - span:
+              text: broadcast
+              style: keyword
+          - '" starts the scripts that receive the message. With "'
+          - span:
+              text: broadcast and wait
+              style: keyword
+          - '", the sender waits until those scripts have finished.'
+        figure:
+          asset: figure_events_parallel
+          alt: With "broadcast" in A, the sender moves on while the receiver waits 0.25 seconds, and reads 0 before the receiver is done. With "broadcast and wait" in B, the sender waits until the receiver finishes, and reads 1.
+          caption: When does the sender move on?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: A reads the value while the receiver is still waiting. B reads it after the receiver has finished. But that doesn't stop other keys or other scripts.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I want to try "Compare scripts that run together" for myself. What do I use, and what should I check?
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point: code.workspace
+        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point:
+          block: akey
+        text: Click the A script, wait about 0.3 seconds and look at the variables. Receiver done is 1, but value read is 0.
+        figure:
+          asset: blocks_parallel_a
+          alt: The A key script is at the top, with "broadcast start" and the last block, "set value read to receiver done", outlined in red. The receiver's script is below, with "wait 0.25 seconds" outlined in red.
+          caption: A sends and carries on ("broadcast start", the block that reads the value, and the receiver's wait outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: So in A, while the receiver was waiting 0.25 seconds, the sender read receiver done as 0 and stored it.
+        figure:
+          asset: result_parallel_practice_1
+          alt: Right after A, receiver done is 0 and value read is 0. About 0.6 seconds later, receiver done is 1, but value read is still 0.
+          caption: In A, the value is read before the receiver finishes
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        point:
+          block: bkey
+        text: Click the B script. It reads the value after "broadcast and wait", so receiver done and value read are both 1.
+        figure:
+          asset: blocks_parallel_b
+          alt: The B key script. "broadcast start and wait" and "set value read to receiver done" below it are outlined in red.
+          caption: B sends and waits ("broadcast start and wait" and the block that reads the value outlined in red)
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: I'll put the two broadcast blocks side by side with the places that read the value, and explain them. I'll also say which result needs the wait, and why.
+        figure:
+          asset: result_parallel_practice_3
+          alt: Right after B, receiver done is 0 and value read is 0. About 0.6 seconds later, receiver done is 1 and value read is 1.
+          caption: In B, the value is read after the receiver finishes
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Which would you try here?
+          A: Only the sender waits for the receiver to finish
+          B: Everything in the project stops and waits
+          Decide on your answer, then click the stage to read the explanation.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: A. If you keep in mind who is waiting, you can pick out the parts that run at the same time.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: While "broadcast and wait" is waiting, the other scripts in the project don't all stop. Another input might change the state.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: If a receiver has a script that never ends, the sender keeps waiting too. I'll check what makes it finish.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          I'll check for myself what I used and what happened.
+          If I keep in mind who is waiting, I can pick out the parts that run at the same time.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_parallel_practice_3:
+    kind: image
+    file: figures/results/parallel-practice-3.svg
+    delivery: embedded
+  result_parallel_practice_1:
+    kind: image
+    file: figures/results/parallel-practice-1.svg
+    delivery: embedded
+  blocks_parallel_a:
+    kind: image
+    file: figures/blocks/parallel-a.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_parallel_b:
+    kind: image
+    file: figures/blocks/parallel-b.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_events_parallel:
+    kind: image
+    file: figures/parallel.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

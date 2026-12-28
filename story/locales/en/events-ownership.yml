@@ -1,0 +1,142 @@
+# events-ownership の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: イベント・メッセージ：開始と終了の担当
+    en: "Events and messages: Who starts and who ends"
+  - ja: 講座：開始と終了の担当
+    en: "Lesson: Who starts and who ends"
+  - ja: 開始を受け付ける条件と終了の担当を分け、重複する開始を制御できます。
+    en: Separate the condition for accepting a start from the job of ending, and control repeated starts.
+lines:
+  want:
+    ja: 開始を何度も押したら、同じ試合の星出しが重なった。星の大売り出し状態だよ。
+    en: I pressed start again and again, and the star makers for the same game piled up. It was like a clearance sale on stars.
+  clarify:
+    ja: プレイ中の開始は無視し、終了してから次の開始を受けたいのかな？
+    en: So you want to ignore start while a game is on, and accept the next start only after it ends?
+  answer:
+    ja: そう。その約束を、入口と受信側の両方で確かめたい。
+    en: Yes. I want to check that rule both where the game starts and in the receiver.
+  capability:
+    ja: 開始を受け付ける条件と終了の担当を分け、重複する開始を制御できます。
+    en: You can separate the condition for accepting a start from the job of ending, and control repeated starts.
+  feature-0:
+    ja: Aを連打すれば星がもっとたくさん出る！ これは仕様です！
+    en: Mash the A key and you get even more stars! It's not a bug, it's a feature!
+  feature-1:
+    ja: 連打で何が起きるかも確認しよう。一回だけ開始したいなら、プレイ中の開始を無視する、または古い処理を終了させると決める。
+    en:
+      - "Check what happens when you press it repeatedly, too. If you want just one start, decide either to "
+      - span:
+          text: ignore start while a game is on
+          style: keyword
+      - ", or to "
+      - span:
+          text: end the old scripts
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 開始と終了の担当。状態の担当を決める：開始担当＝初期化して開始通知、各スプライト＝自分の表示と動き、終了担当＝終了状態と通知を決める
+        en: "Who starts and who ends. Decide who looks after the state. Starter: resets and announces the start. Each sprite: its own look and movement. Ender: sets the end state and announces it."
+      caption:
+        ja: 開始と終了の担当
+        en: Who starts and who ends
+  feature-2:
+    ja: 開始は試合を始める係、終了は状態を変える係、星出しは状態を見て働く係。誰が何を受け持つかを書けば、次の修正がしやすい。
+    en: One part starts the game, one part changes the state at the end, and the star maker looks at the state and does its work. If you write down who does what, the next fix is easier.
+  how:
+    ja: 「開始と終了の担当」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "Who starts and who ends" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: この単元のAには「試合中=0なら開始」があり、開始の受信側にも「試合中=1なら星を作る」が入っているよ。
+    en: In this unit, A has "start if playing = 0", and the script that receives start has "make a star if playing = 1".
+    figure:
+      alt:
+        ja: 上はaキーの台本で「もし試合中＝0なら」が赤い枠、下は「開始を受け取ったとき」の台本で待機後の「もし試合中＝1なら」が赤い枠です。
+        en: The A key script is at the top, with "if playing = 0 then" outlined in red. Below is the "when I receive start" script, with "if playing = 1 then" after the wait outlined in red.
+      caption:
+        ja: 開始を受け付ける条件と、星を作る条件（赤い枠）
+        en: The condition for accepting a start and the condition for making a star (outlined in red)
+  practice-1:
+    ja: Rで初期化してからAを二回、間を空けて実行するね。一回目で試合中が1になるので、二回目は新しい開始を送らず、星の数は1のままになる。
+    en: I'll reset with R, then run A twice with a gap in between. The first run sets playing to 1, so the second one doesn't send a new start, and star count stays at 1.
+    figure:
+      alt:
+        ja: 1回目のAの後も、2回目のAの後も、試合中は1、星の数は1。
+        en: After the first A and after the second A, playing is 1 and star count is 1.
+      caption:
+        ja: 2回目のAは受け付けられず、星の数は1のまま
+        en: The second A isn't accepted, so star count stays at 1
+  practice-2:
+    ja: Cで開始直後に終了する場合も試そう。受信側の条件が終了後の星作りを抑えるので、星の数0になる。
+    en: Also try C, which ends right after starting. The receiver's condition stops it making a star after the end, so star count is 0.
+    figure:
+      alt:
+        ja: Cを実行した後、試合中は0、星の数は0。
+        en: After running C, playing is 0 and star count is 0.
+      caption:
+        ja: 開始直後に終了すると、星は増えない
+        en: If the game ends right after it starts, no star is added
+  practice-3:
+    ja: 開始を受け付ける係、試合中を書き換える係、星を作る係をコードから説明するね。再開前は古い処理が終わったことも確認する。
+    en: I'll use the code to explain which part accepts the start, which part changes playing, and which part makes the star. Before restarting, I'll also check that the old scripts have finished.
+    figure:
+      alt:
+        ja: aキーの台本の「開始を送る」、「終了を受け取ったとき」の「試合中を0にする」、「開始を受け取ったとき」の「自分自身のクローンを作る」が、それぞれ赤い枠で囲まれています。
+        en: '"broadcast start" in the A key script, "set playing to 0" under "when I receive end", and "create clone of myself" under "when I receive start" are each outlined in red.'
+      caption:
+        ja: 三つの係（赤い枠：開始を送る・試合中を0にする・クローンを作る）
+        en: The three jobs ("broadcast start", "set playing to 0" and "create clone" outlined in red)
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：衝突するたびに長い待ち時間を足す
+      B：開始と終了の担当と条件を決める
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Add a longer wait every time things collide
+      B: Decide who starts and who ends, and on what conditions
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: B。タイミングの期待を、担当・状態・開始条件で説明できると直しやすい。
+    en: B. Timing is easier to fix when you can explain what you expect in terms of who does it, the state and the start condition.
+  caution-0:
+    ja: この短い例では古い処理が0.25秒で終わる。途中でRやBを連打するなど、別の再開条件まで保証するものではない。
+    en: In this short example, the old script finishes in 0.25 seconds. It doesn't guarantee other ways of restarting, such as pressing R or B again and again partway through.
+  caution-1:
+    ja: 実際の作品で長い処理を再開するなら、前の試合の処理が新しい状態へ書き込まない仕組みも必要になる。
+    en: To restart a long script in a real project, I'd also need a way to keep scripts from the last game from writing to the new state.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      タイミングの期待を、担当・状態・開始条件で説明できると直しやすい。
+    en: |-
+      I'll check for myself what I used and what happened.
+      Timing is easier to fix when I can explain what I expect in terms of who does it, the state and the start condition.
+figures:
+  figures/ownership.svg:
+    - ja: 開始と終了の担当
+      en: Who starts and who ends
+    - ja: 状態の担当を決める
+      en: Decide who looks after the state
+    - ja: 開始担当
+      en: Starter
+    - ja: 初期化して開始通知
+      en: Resets and announces the start
+    - ja: 各スプライト
+      en: Each sprite
+    - ja: 自分の表示と動き
+      en: Its own look and movement
+    - ja: 終了担当
+      en: Ender
+    - ja: 終了状態と通知を決める
+      en: Sets the end state and announces it
+resultLabels:
+  - ja: 1回目のA
+    en: First A
+  - ja: 2回目のA
+    en: Second A
+  - ja: Cを実行した後
+    en: After running C

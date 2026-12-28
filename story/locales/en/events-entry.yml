@@ -1,0 +1,138 @@
+# events-entry の英訳。lines は台本の anchor、ja は原文です。
+# 原文を直したら、訳を見直してから ja も同じ文に直します（それまでビルドが止まります）。
+strings:
+  - ja: イベント・メッセージ：処理の入口を見つける
+    en: "Events and messages: Find where a script starts"
+  - ja: 講座：処理の入口を見つける
+    en: "Lesson: Find where a script starts"
+  - ja: キーの入口とメッセージの入口を区別し、処理がどこから始まるか追えます。
+    en: Tell key starting points from message starting points, and trace where a script begins.
+lines:
+  want:
+    ja: Aを押すと星が出るけれど、Aの下には星を出すブロックが見当たらない。星はどこから来たんだろう。もしかして、宇宙から？
+    en: When I press A, a star appears, but I can't see any block under A that makes a star. Where did it come from? Outer space, maybe?
+  clarify:
+    ja: キーの処理から、別の受信処理へ進む流れを見つけたいのかな？
+    en: So you want to find how things get from the key script to another script that receives a message?
+  answer:
+    ja: そう。星を作る実際の場所までたどりたい。
+    en: Yes. I want to trace it to the place that actually makes the star.
+  capability:
+    ja: キーの入口とメッセージの入口を区別し、処理がどこから始まるか追えます。
+    en: You can tell key starting points from message starting points, and trace where a script begins.
+  feature-0:
+    ja: コードを上から読み切ったのに、星が出る始まりが分からない。
+    en: I read the code all the way from top to bottom, and I still don't know what starts the star.
+  feature-1:
+    ja: Scratchには開始の入口がいくつもある。Aキーで開始する入口と、開始メッセージを受ける入口をたどろう。
+    en:
+      - "Scratch has many "
+      - span:
+          text: starting points
+          style: keyword
+      - ". Let's follow the one that starts with the A key, and the one that "
+      - span:
+          text: receives the start message
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 処理の入口を見つける。入口と実行条件：緑の旗のハット＝作品を始めるとき、A キーのハット＝ステージが試合を始める、受信のハット＝指定の通知が届いたとき
+        en: "Find where a script starts. Starting points and when they run. Green flag hat: when the project starts. A key hat: when the stage starts the game. Receiver hat: when a certain message arrives."
+      caption:
+        ja: 処理の入口を見つける
+        en: Find where a script starts
+  feature-2:
+    ja: 同じ対象でも複数のスクリプトが実行される。見た目の並び順だけで実行の順を決めない。
+    en: Even one sprite can run several scripts. Don't decide the order just from how they are laid out.
+  how:
+    ja: 「処理の入口を見つける」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+    en: I want to try "Find where a script starts" for myself. What do I use, and what should I check?
+  practice-0:
+    ja: Aの帽子の下にある初期化、試合中を1にする処理、開始メッセージの送信を順に読もう。
+    en: "Under the A hat, read these in order: the reset, setting playing to 1, and sending the start message."
+    figure:
+      alt:
+        ja: 「aキーが押されたとき」の台本。隠す、変数を0にする初期化の後、「試合中を1にする」と「開始を送る」が赤い枠で囲まれています。
+        en: The "when a key pressed" script. After the reset, which hides the sprite and sets the variables to 0, "set playing to 1" and "broadcast start" are outlined in red.
+      caption:
+        ja: Aキーの入口（赤い枠：帽子・試合中を1にする・開始を送る）
+        en: The A key starting point (hat, "set playing to 1" and "broadcast start" outlined in red)
+  practice-1:
+    ja: 右上の「開始（講座…）を受け取ったとき」を探すね。同じ名前のメッセージを受けて、待機の後に星の数を増やしクローンを作る。
+    en: I'll look for "when I receive start" at the upper right. It receives the message with the same name, waits, then adds to the star count and makes a clone.
+    figure:
+      alt:
+        ja: 「開始を受け取ったとき」の台本。0.25秒待った後、もし1＝1なら「星の数を1ずつ変える」と「自分自身のクローンを作る」。帽子と二つのブロックが赤い枠で囲まれています。
+        en: The "when I receive start" script. After waiting 0.25 seconds, if 1 = 1 it runs "change star count by 1" and "create clone of myself". The hat and these two blocks are outlined in red.
+      caption:
+        ja: 開始を受け取る入口（赤い枠：帽子・星の数を変える・クローンを作る）
+        en: The starting point that receives start (hat, "change star count" and "create clone" outlined in red)
+  practice-2:
+    ja: Aのかたまりをクリックし、約0.25秒後に星の数が1になることを確認しよう。実行画面では星が短い間現れる。
+    en: Click the A script and check that the star count becomes 1 about 0.25 seconds later. In the run view, a star appears for a short time.
+    figure:
+      alt:
+        ja: ステージに星が一つ現れ、星の数は1、受信完了は1。
+        en: One star appears on the stage. The star count is 1 and receiver done is 1.
+      caption:
+        ja: Aを実行した約0.5秒後
+        en: About 0.5 seconds after running A
+  practice-3:
+    ja: クローンの開始帽子も別の入口だね。表示して約1秒後に消える処理を読み、最初のキーから三つの入口のつながりを説明する。
+    en: The clone's starting hat is another starting point. I'll read how it shows the star and removes it about 1 second later, then explain how the three starting points connect, beginning with the key.
+    figure:
+      alt:
+        ja: 「クローンされたとき」の台本。クローンかを1にする、表示する、1秒待つ、このクローンを削除する。帽子が赤い枠で囲まれています。
+        en: The "when I start as a clone" script. It sets is clone to 1, shows the sprite, waits 1 second and deletes the clone. The hat is outlined in red.
+      caption:
+        ja: クローンの入口（赤い枠）
+        en: The clone's starting point (outlined in red)
+  question:
+    ja: |-
+      この場面で試すなら、どちら？
+      A：送る側と受ける側のハットを探す
+      B：コード画面の上から順に実行と考える
+      自分の答えを考えてから、ステージをクリックして説明を読もう。
+    en: |-
+      Which would you try here?
+      A: Look for the hats that send and receive
+      B: Assume the code runs in order from the top of the code area
+      Decide on your answer, then click the stage to read the explanation.
+  explanation:
+    ja: A。何が入口を動かすかをそろえると、スクリプトどうしをたどれる。
+    en: A. Once you match each starting point with what triggers it, you can follow one script to the next.
+  caution-0:
+    ja: スクリプトの画面上の並び順は、そのまま実行順を意味しない。帽子と送信先をたどる。
+    en: The order of scripts on the screen isn't the order in which they run. Follow the hats and where messages are sent.
+  caution-1:
+    ja: 会話を先へ進めてもAを実行したことにはならない。自分で対象のかたまりを実行し、変数の値を確認する。
+    en: Moving the conversation forward doesn't mean A has been run. I'll run the script myself and check the variables.
+  takeaway:
+    ja: |-
+      操作した場所と結果を自分で確かめるね。
+      何が入口を動かすかをそろえると、スクリプトどうしをたどれる。
+    en: |-
+      I'll check for myself what I used and what happened.
+      Once I match each starting point with what triggers it, I can follow one script to the next.
+figures:
+  figures/entry.svg:
+    - ja: 処理の入口を見つける
+      en: Find where a script starts
+    - ja: 入口と実行条件
+      en: Starting points and when they run
+    - ja: 緑の旗のハット
+      en: Green flag hat
+    - ja: 作品を始めるとき
+      en: When the project starts
+    - ja: A キーのハット
+      en: A key hat
+    - ja: ステージが試合を始める
+      en: When the stage starts the game
+    - ja: 受信のハット
+      en: Receiver hat
+    - ja: 指定の通知が届いたとき
+      en: When a certain message arrives
+resultLabels:
+  - ja: Aの約0.5秒後
+    en: About 0.5 s after A
