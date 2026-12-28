@@ -34,7 +34,7 @@ async function practice(id){
 export function tools(sprite,say=v=>v){
  const blocks=sprite.blocks;let n=0;const marks=[];
  const id=(kind,name)=>Object.entries(sprite[kind]).find(([,v])=>v[0]===say(name))?.[0]??assert.fail('No '+name);
- const api={blocks,marks,mark:k=>(marks.push(k),k),
+ const api={blocks,marks,say,mark:k=>(marks.push(k),k),
   find:(opcode,field,nth=0)=>Object.entries(blocks).filter(([,b])=>b.opcode===opcode&&(!field||Object.values(b.fields).some(f=>f[0]===say(field))))[nth]?.[0]??assert.fail(opcode+' '+field),
   set(k,input,value){const v=blocks[k].inputs[input][1];assert.ok(Array.isArray(v),k);v[1]=String(say(value));return api.mark(k)},
   read(k,input,name){blocks[k].inputs[input]=[3,[12,say(name),id('variables',name)],[10,'']];return api.mark(k)},
@@ -56,7 +56,7 @@ try{
  for(const [id,byAnchor] of Object.entries(results)){
   if(only.size&&!only.has(id))continue;
   const lesson=course.lessons.find(l=>l.id===id);assert.ok(lesson,id);
-  const words=locale&&await readUnit(`story/locales/${locale}`,id),catalog=locale&&new Catalog(`${locale}/${id}`,words.common,words.strings);
+  const words=locale&&await readUnit(`story/locales/${locale}`,id),catalog=locale&&new Catalog(`${locale}/${id}`,words.common,words.strings,words.resultLabels);
   // 図のための書き換え（edit）は日本語の名前で書いてあるので、訳した作品の名前に直して探す。
   const say=v=>locale&&typeof v==='string'?catalog.text(v):v;
   for(const [anchor,source] of Object.entries(byAnchor)){
@@ -93,7 +93,7 @@ try{
    await page.evaluate(()=>vm.stopAll());
    let y=10,w=300,body='';
    for(const b of drawn){const k=Math.min(1,560/b.width);body+=`<g transform="translate(4,${round(y)}) scale(${round(k*100)/100})">${b.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/<rect width="\d+" height="\d+" fill="#f9f9f9"\/>/,'')}</g>`;y+=b.height*k+4;w=Math.max(w,b.width*k+8)}
-   for(const s of shots){const r=stageSvg(s);body+=`<g transform="translate(12,${round(y+4)})">${r.svg}</g>`;y+=r.height+12;w=Math.max(w,512)}
+   for(const s of shots){const r=stageSvg(s,locale?{length:'length',more:' (more below)'}:undefined);body+=`<g transform="translate(12,${round(y+4)})">${r.svg}</g>`;y+=r.height+12;w=Math.max(w,512)}
    w=Math.ceil(w);y=Math.ceil(y);
    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${y}" viewBox="0 0 ${w} ${y}" role="img" aria-label="${esc(f.alt)}"><title>${esc(f.caption)}</title><rect width="${w}" height="${y}" fill="#f9f9f9"/>${body}</svg>\n`;
    assert.ok(!/url\(|<style|<script|data:|<image/.test(svg),id+' unsupported SVG content');
