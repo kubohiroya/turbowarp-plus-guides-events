@@ -101,28 +101,29 @@ def close():
     return [rtc('closePeer'),block(ext+'clearMessages'),put('pending',0),put('role','未選択'),state()]
 
 
+# Leave room for arguments shown on the right (the editor's automatic argument layout).
 script(30,30,block('event_whenflagclicked'),*close(),block(ext+'setIceMode',MODE='lan'),
        put('count',0),put('note','来場者はO、案内係はA'),
        block('control_forever',SUBSTACK=chain(block('control_wait',DURATION='0.5'),state())))
-script(30,620,key('x'),*close(),put('note','切断。再接続は双方で緑の旗'),
+script(30,830,key('x'),*close(),put('note','切断。再接続は双方で緑の旗'),
        block('control_stop',{'STOP_OPTION':['all',None]}))
 script(560,30,key('o'),guard(eq('role','未選択'),put('role','来場者'),put('note','準備中'),
        rtc('createOffer'),put('note','offer code を案内係へ')))
-script(560,310,rtc('getOffer'))
-script(560,430,key('a'),guard(eq('role','未選択'),put('role','案内係'),
+script(560,430,rtc('getOffer'))
+script(560,520,key('a'),guard(eq('role','未選択'),put('role','案内係'),
        block('sensing_askandwait',QUESTION='来場者の offer code を貼り付ける'),
        rtc('acceptOffer',CODE=block('sensing_answer')),put('note','answer code を来場者へ')))
-script(560,740,rtc('getAnswer'))
-script(560,860,key('f'),guard(both(eq('role','来場者'),eq('note','offer code を案内係へ')),
+script(560,920,rtc('getAnswer'))
+script(560,1010,key('f'),guard(both(eq('role','来場者'),eq('note','offer code を案内係へ')),
        block('sensing_askandwait',QUESTION='案内係の answer code を貼り付ける'),
        rtc('acceptAnswer',CODE=block('sensing_answer')),put('note','connected で 1 または 2')))
 questions = ['入口はどこ？','上映は何時？']
 answers = ['入口は東口です','上映は14時です']
 for i in (1,2):
-    script(1120,30+360*(i-1),key(str(i)),state(),
+    script(1120,30+700*(i-1),key(str(i)),state(),
            guard(both(eq('state','connected'),both(eq('role','来場者'),free())),
                  put('pending',i),put('note',questions[i-1]+'　返信待ち'),send(i)))
-script(1120,800,key('r'),state(),guard(both(eq('state','connected'),eq('role','案内係')),
+script(1120,1430,key('r'),state(),guard(both(eq('state','connected'),eq('role','案内係')),
        *[guard(eq('pending',i),send(i+10),put('note',answers[i-1]+'　送信済み'),put('pending',0),done())
          for i in (1,2)]))
 # Match the complete JSON value. Never display or execute received text.
