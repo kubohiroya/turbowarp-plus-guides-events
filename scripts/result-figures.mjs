@@ -1,5 +1,6 @@
 const S=['試合中','星の数','受信完了','送信後の値'];
 const repair=t=>{t.read('guard','OPERAND1','試合中');return [{script:'receive'}]};
+export const settings={columns:1};
 export const results={
  'events-entry':{'practice-2':{expect:{"星の数":1},caption:'Aを実行した約0.5秒後',alt:'ステージに星が一つ現れ、星の数は1、受信完了は1。',show:['星の数','受信完了'],stage:true,do:[['key','a'],['wait',500],['snap','Aの約0.5秒後']]}},
  'events-message':{'practice-2':{expect:{"星の数":1,"受信完了":1},caption:'Bを実行した結果：受け取った側の処理まで終わった',alt:'Bを実行した後、星の数は1、受信完了は1。',show:['星の数','受信完了'],do:[['key','b'],['wait',700],['snap','Bを実行した後']]}},

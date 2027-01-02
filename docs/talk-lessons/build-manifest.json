@@ -3,15 +3,12 @@
   "issue": "kubohiroya/turbowarp-plus-guides-editor#5",
   "course": "events",
   "lessons": 6,
-  "template": "0.14.0",
+  "template": "0.15.0",
   "sources": {
     "story/terms.tsv": "4c08154d32ad4b280ae14009857b99dfa14777ff9193b67b340dc1c7f34efee9",
     "story/assessment-checks.json": "f4b1a4bd39b789dd80fe44da827dd1e2fe0388e4cd9e82468ba78f76f842bf6f",
-    "scripts/guide-navigation.mjs": "0fc7ed8bae36d1f1fb58806abe65e1f875ca4b712b938139f81283bc05194a02",
     "story/diagrams.tsv": "bd444efd965874e85a43038323f823d80c9857a06e96b2a0e876061336a84837",
     "story/diagram-frames.json": "1e2a87ff7ce57322f1e442773a3abf9733ea2d697dee03ab4cd97020a004338d",
-    "scripts/diagram-index.mjs": "88899b219b2bce4f09a9b9133518456833ef7b65fb625f07dc6683dc0cffd741",
-    "scripts/diagram-index-view.mjs": "3192fbafd609fdd106c942979603e3d91475a8cae68e8b4e9a23a9a79174cafb",
     "story/course.json": "45d3850ec67a260b469bbc788fb2e1b61c9e75e9a563d7e2e80a5ee82fdf5c95",
     "story/lessons/events-entry.k4.yml": "430e5dc92f5dd1c1f9af59630f73511a3cdb8605f8f421edd0b05370a1eb5bb7",
     "story/lessons/events-entry.presentation.json": "6ac115a1b66c5a012b5529de92aad509683ccad5990b84d92c6a8a852ad46515",
@@ -27,15 +24,12 @@
     "story/lessons/events-ownership.presentation.json": "7dcc403ee030b6181608324be42edb19cb4ee0f97a0a806210b937f0129d176a",
     "scripts/build-talk-lessons.ts": "8fe6fce25d095761f0bf4f9f681bf8cb272cb1de84c377ad8b1dae7ff2b95c4e",
     "scripts/build-talk-assets.ts": "63e652a5076c7eb01b52d4e80c75493b655767579c885370c75d74a163fbbc19",
-    "scripts/cast-art.ts": "9780c2cd7462f617c203a032a8661e2615d88c643ce2045fffd177b3d9f6bdd0",
     "scripts/build-lesson-pages.ts": "2dda877eaf19724087d460a61f737400b8dc6f7f8d97805304e4300dce1d254d",
     "scripts/lesson-dsl.ts": "eed3485a8c594de0be75649d62546563db78c10e52b952b62d79287d0e87704c",
     "story/assets/pura-explain.svg": "a6a703b83e73060eca277da1d1b544b62d09848e3560969a9f239730c86ccfa9",
     "story/assets/moko-think.svg": "56f3e86411114ed2ea182637e794aefdd65123d49db9abd45b4a89bb8f4d2289",
     "story/assets/moko-celebrate.svg": "c51ef7e88dc6b62824ed2ef4877e0664647693da258b6fb5902e5cd83fa691ea",
-    "scripts/talk-sprite-builder.ts": "f03c3e4f8ccab7ce56ba409c76625ff9559b935df37191e44349a06af9cae0aa",
-    "scripts/talk-star-practice.ts": "cb000e5867f5670d149b52d371958d368eb5675bbe64e63d6a2055fe2d9ceb05",
-    "exercises/talk/practice.ts": "8012c65d7d1384a7f48b38230653c36abf30e20d6f8482bc6b2bb6c88a6518c2"
+    "exercises/talk/practice.ts": "479e738c1ba56d34d7f417583e0e1d62f1fecf11dfd18de72fec6296cc4759c5"
   },
   "files": {
     "../glossary.html": "713dee9e5e71b93973d55abcfd44fc89f160a445062acc7ba76bae34a0e68689",

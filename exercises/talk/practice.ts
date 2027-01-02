@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-import {SpriteBuilder, block, named, equals, when, wait, clone} from '../../scripts/talk-sprite-builder.ts';
+import {SpriteBuilder, block, named, equals, when, wait, clone} from '@kubohiroya/turbowarp-plus-guides-template/src/talk-sprite-builder.mjs';
 export function createPractice(unit: string, title: string) {
     const b = new SpriteBuilder('events-' + unit, title);
     for (const name of ['試合中', '星の数', '受信完了', '送信後の値', 'クローンか']) b.variable(name);
