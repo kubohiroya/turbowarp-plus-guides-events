@@ -9,28 +9,28 @@ strings:
     en: Check the current state just before going on, and stop points being added after the end.
 lines:
   want:
-    ja: 待つ前に試合中を確認しただけでは、途中で終了する場合に間に合わなかった。ドアが閉まる直前に駆け込んだ気分。
-    en: Checking playing only before the wait was no use when the game ended partway through. It was like dashing in just as the doors were closing.
+    ja: 待つ前に試合中を確認したのに、途中で終了したら間に合わなかった。並んで待ってたら、目の前でパンが売り切れた気分。
+    en: I checked playing before the wait, but it was no use when the game ended partway through. It's like waiting in line and seeing the bread sell out right in front of you.
   clarify:
-    ja: 待った後、実際に星を増やす直前にも状態を読みたいのかな？
-    en: So you want to read the state after the wait too, just before the star count goes up?
+    ja: それは切ないですね。待った後、実際に星を増やす直前にも状態を読む、というのはいかがですか？
+    en: That is sad. How about reading the state after the wait too, just before the star count goes up?
   answer:
-    ja: そう。条件を変えた前後をCで比べたい。
-    en: Yes. I want to compare C before and after I change the condition.
+    ja: なるほど。条件を変える前と後を、Cで比べてみたい。
+    en: I see. I want to compare C before and after I change the condition.
   capability:
-    ja: 処理を進める直前に現在の状態を確認し、終了後の加点を抑えられます。
-    en: You can check the current state just before going on, and stop points being added after the end.
+    ja: ぜひ試しましょう。処理を進める直前に現在の状態を確認すると、終了後の加点を抑えられます。
+    en: Please do. If you check the current state just before going on, you can stop points being added after the end.
   feature-0:
-    ja: 待つ前にゲーム中なら、起きてからもゲーム中だよね。
-    en: If the game is on before I take a nap, it'll still be on when I wake up, right?
+    ja: でもさ、昼寝の前にゲーム中だったら、起きてもゲーム中でしょ？
+    en: But if the game is on before I take a nap, it'll still be on when I wake up, right?
   feature-1:
-    ja: 待っている間にBが押されるかもしれない。星を出す直前に「試合＝プレイ中」を確かめよう。
+    ja: そうとは限りません。待っている間にBが押されるかもしれませんよ。星を出す直前に「試合＝プレイ中」を確かめましょう。
     en:
-      - "The game might end during the wait. "
+      - "Not always. The game might end during the wait. "
       - span:
           text: Just before making the star
           style: keyword
-      - ', check that "'
+      - ', let us check that "'
       - span:
           text: playing = 1
           style: keyword
@@ -43,17 +43,17 @@ lines:
         ja: 待った後に、もう一度確かめる
         en: Check once more after the wait
   feature-2:
-    ja: 今回の練習には条件ブロックがすでにあり、初期値は「もし1＝1」。これを試合の状態を調べる条件に置き換える。
-    en: This practice already has an if block, and at first it says "if 1 = 1". Replace that with a condition that checks the state of the game.
+    ja: 今回の練習には条件ブロックがすでにあり、初期値は「もし1＝1」です。これを、試合の状態を調べる条件に置き換えてください。
+    en: This practice already has an if block, and at first it says "if 1 = 1". Please replace that with a condition that checks the state of the game.
   feature-3:
-    ja: 止まっている間にゲームが終わることもある。図の真ん中、待機が終わった直後に状態を見るんだね。
-    en: The game can end while the script is paused. So we look at the state in the middle of the figure, right after the wait finishes.
+    ja: 寝てる間にゲームが終わることもあるのか。じゃあ図の真ん中、待機が終わってすぐに見ればいいんだね。
+    en: So the game can end while I'm asleep. Then I look at the state in the middle of the figure, right after the wait finishes.
   how:
-    ja: 「進む前に状態を確かめる」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-    en: I want to try "Check the state before going on" for myself. What do I use, and what should I check?
+    ja: 「進む前に状態を確かめる」、ぼくもやってみる。どこを触って、何を見ればいいの？
+    en: I'll try "Check the state before going on", too. What do I touch, and what do I look at?
   practice-0:
-    ja: 故障入りのCを一度実行し、試合中0でも星の数が1になることを確認しよう。
-    en: Run C once while it still has the bug, and check that star count becomes 1 even though playing is 0.
+    ja: まず故障入りのCを一度実行し、試合中0でも星の数が1になることを確認してください。
+    en: First, please run C once while it still has the bug, and check that star count becomes 1 even though playing is 0.
     figure:
       alt:
         ja: 上はcキーの台本で「終了を送って待つ」が赤い枠、下は「終了を受け取ったとき」の台本で「試合中を0にする」が赤い枠です。
@@ -62,8 +62,8 @@ lines:
         ja: Cで終了する（赤い枠：終了を送って待つ・試合中を0にする）
         en: How C ends the game ("broadcast end and wait" and "set playing to 0" outlined in red)
   practice-1:
-    ja: 開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」に置き換えるね。左の1を変数「試合中」にする。
-    en: In the script that receives start, I'll change "if 1 = 1" after the 0.25-second wait to "if playing = 1". I'll put the variable "playing" in place of the 1 on the left.
+    ja: 開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」にするね。左の1のとこに、変数「試合中」を入れる。
+    en: In the script that receives start, I change "if 1 = 1" after the 0.25-second wait to "if playing = 1". The variable "playing" goes in place of the 1 on the left.
     figure:
       alt:
         ja: 「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれています。この左の1を変数「試合中」に置き換えます。
@@ -72,8 +72,8 @@ lines:
         ja: 直すのは待機の後の「もし1=1」（赤い枠）。左の1を変数「試合中」にします
         en: Fix "if 1 = 1" after the wait (outlined in red). Put the variable "playing" in place of the left 1
   practice-2:
-    ja: もう一度Cを実行し、試合中0・星の数0になることを確かめよう。
-    en: Run C again, and check that playing is 0 and star count is 0.
+    ja: よくできました。もう一度Cを実行し、試合中0・星の数0になることを確かめてください。
+    en: Well done. Please run C again, and check that playing is 0 and star count is 0.
     figure:
       alt:
         ja: 待機の後の条件が「もし 試合中＝1」に変わり、赤い枠で囲まれている。Cを実行した後、試合中は0、星の数は0。
@@ -82,8 +82,8 @@ lines:
         ja: 条件を直した後のCでは、星が増えない
         en: With the condition fixed, C doesn't add a star
   practice-3:
-    ja: Bも実行するね。終了していない場合は星の数1になることを確認し、必要な処理まで止めていないか比べる。
-    en: I'll run B too. If the game hasn't ended, star count should be 1, so I can see that I haven't stopped the work we do need.
+    ja: Bも動かしとくね。終了してないときは星の数1。よかった、いるものまで止めてない！
+    en: I'll run B too. When the game hasn't ended, star count is 1. Good, I haven't stopped the work we do need!
     figure:
       alt:
         ja: 条件を直した後にBを実行すると、試合中は1、星の数は1。
@@ -93,31 +93,31 @@ lines:
         en: In B, where the game hasn't ended, one star is added
   question:
     ja: |-
-      この場面で試すなら、どちら？
+      この場面で試すなら、どちらでしょうか？
       A：出現する直前に状態を読む
       B：最初に一回だけ状態を読む
-      自分の答えを考えてから、ステージをクリックして説明を読もう。
+      自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
     en: |-
       Which would you try here?
       A: Read the state just before the star appears
       B: Read the state just once at the beginning
-      Decide on your answer, then click the stage to read the explanation.
+      Please decide on your answer, then click the stage to read the explanation.
   explanation:
-    ja: A。待つ前に正しかった条件は途中で変わる。動作の直前にも確かめよう。
-    en: A. A condition that was true before the wait can change along the way. Check it again just before you act.
+    ja: 答えはAです。待つ前に正しかった条件は途中で変わります。動作の直前にも確かめましょう。
+    en: The answer is A. A condition that was true before the wait can change along the way. Please check it again just before you act.
   caution-0:
-    ja: 状態を読む場所が重要。待機の前だけで判断すると、待っている間の変更を見落とす。
-    en: Where you read the state matters. If you decide only before the wait, you miss changes that happen during it.
+    ja: ポイントは、状態を読む場所です。待機の前だけで判断すると、待っている間の変更を見落とします。
+    en: The point is where you read the state. If you decide only before the wait, you miss changes that happen during it.
   caution-1:
-    ja: この確認は一回の終了を扱う。複数の開始を同時に受ける設計では、開始の重複や世代番号なども別に検討する。
-    en: This check deals with one ending. For a design that can receive several starts at once, I'd also need to think about things like duplicate starts and generation numbers.
+    ja: ちなみに、この確認は一回の終了を扱います。複数の開始を同時に受ける設計では、開始の重複や世代番号なども検討します。世代番号は実に賢い方法で……いえ、またの機会に。
+    en: By the way, this check deals with one ending. For a design that can receive several starts at once, you also think about duplicate starts and generation numbers. Generation numbers are such a clever idea... but that is for another time.
   takeaway:
     ja: |-
-      操作した場所と結果を自分で確かめるね。
-      待つ前に正しかった条件は途中で変わる。動作の直前にも確かめよう。
+      ぼくも動かして確かめるね。
+      待つ前はよくても、待ってる間に変わるかも。だから、動く直前にもう一回見る！
     en: |-
-      I'll check for myself what I used and what happened.
-      A condition that was true before the wait can change along the way. I'll check it again just before acting.
+      I'll run it and check for myself.
+      It may be fine before the wait, and change during it. So I look once more just before acting!
 figures:
   figures/guard.svg:
     - ja: 待った後に、もう一度確かめる

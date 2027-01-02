@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "メッセージを送った直後に結果を読んだら、まだゼロだった。せっかちすぎたかな。カップ麺も三分待たないとだめだもんね。"
+        text: "メッセージを送ってすぐ結果を見たら、まだゼロだった。せっかちすぎたかな。カップ麺も三分待たないとだめだもんね。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 受信側が待っている間に、送信側だけ先へ進んだのかな？
+        text: "受信側が待っている間に、送信側だけ先へ進んだのかもしれませんね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: それをAとBの同じ条件で比べたい。
+        text: "なんでそうなるの？ AとBを、同じ条件で比べてみたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 送って続ける場合と送って待つ場合の、送信側が読む値の違いを確かめられます。
+        text: "よい比べ方です。送って続ける場合と送って待つ場合で、送信側が読む値がどう違うかを確かめましょう。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 送ったから相手の処理がもう終わったよね。
+        text: "送ったんだから、相手の処理はもう終わったでしょ？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "「"
+          - "それが、まだなんです。「"
           - span: {text: "送る", style: keyword}
-          - "」は受け取るスクリプトを始める。「"
+          - "」は受け取るスクリプトを始めるだけです。「"
           - span: {text: "送って待つ", style: keyword}
-          - "」なら、送った側は受け取ったスクリプトの終了を待つ。"
+          - "」なら、送った側は受け取ったスクリプトの終了を待ちます。"
         figure:
           asset: figure_events_parallel
           alt: "Aの「送る」では、受信側が0.25秒待つ間に送信側が先へ進み、完了前の0を読む。Bの「送って待つ」では受信側が終わるまで送信側が待ち、1を読む。"
@@ -82,12 +82,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: Aは受信側が待つ間に次の値を読む。Bは受信側の終了を待ってから読む。ただし他のキーや別のスクリプトまで停止するわけではないよ。
+        text: "Aは受信側が待つ間に次の値を読み、Bは受信側の終了を待ってから読みます。念のため、他のキーや別のスクリプトまで停止するわけではありませんよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「一緒に動く処理を比べる」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「一緒に動く処理を比べる」、ぼくもやってみたい。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -101,13 +101,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例です。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試しましょう。メッセージには講座ごとの識別子が付きます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: {block: akey}
-        text: Aのかたまりをクリックし、約0.3秒待って変数を見ると、受信完了は1でも送信後の値は0だと確認できるよ。
+        text: "Aのかたまりをクリックし、約0.3秒待って変数を見てください。受信完了は1でも、送信後の値は0だと確認できます。"
         figure:
           asset: blocks_parallel_a
           alt: "上はaキーの台本で「開始を送る」と最後の「送信後の値を受信完了にする」が赤い枠、下は受信側の台本で「0.25秒待つ」が赤い枠です。"
@@ -116,7 +116,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-1
-        text: Aでは受信側が0.25秒待つ間に、送信側が受信完了の0を読み取って保存したんだね。
+        text: "Aは、受信側が0.25秒待ってる間に、受信完了の0を読んじゃったのか。三分たつ前にフタを開けたんだ！"
         figure:
           asset: result_parallel_practice_1
           alt: "Aの直後は受信完了0、送信後の値0。約0.6秒後は受信完了が1になっても、送信後の値は0のまま。"
@@ -126,7 +126,7 @@ scenes:
         styles: [pura]
         anchor: practice-2
         point: {block: bkey}
-        text: Bのかたまりをクリックしよう。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になる。
+        text: "そのとおりです。次はBのかたまりをクリックしてください。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になります。"
         figure:
           asset: blocks_parallel_b
           alt: "bキーの台本。「開始を送って待つ」と、その下の「送信後の値を受信完了にする」が赤い枠で囲まれています。"
@@ -135,7 +135,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 二つの送信ブロックと、値を読む場所を並べて説明するね。待機が必要なのはどちらの結果を使うためかを言葉にする。
+        text: "送信ブロック二つと、値を読む場所を並べて見たよ。相手の結果をすぐ使うなら待つ。使わないなら、待たなくていい！"
         figure:
           asset: result_parallel_practice_3
           alt: "Bの直後は受信完了0、送信後の値0。約0.6秒後は受信完了1、送信後の値1。"
@@ -153,33 +153,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：送信側だけが受信側の終了を待つ
           B：全作品の処理を止めて待つ
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: A。誰が待つのかを意識すると、同時に動く部分を切り分けられる。
+        text: "答えはAです。誰が待つのかを意識すると、同時に動く部分を切り分けられます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 送って待つ間も、作品全体の他のスクリプトがすべて止まるわけではない。別の入力が状態を変える場合がある。
+        text: "大事なことなので、もう一度。送って待つ間も、作品全体の他のスクリプトがすべて止まるわけではありません。別の入力が状態を変える場合もあります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: 受信側に終わらない処理があると、送信側も待ち続ける。完了の条件を確認する。
+        text: "受信側がずーっと終わらなかったら、送信側もずーっと待つの？ やだなあ。どうなったら終わるか、先に見とく。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          誰が待つのかを意識すると、同時に動く部分を切り分けられる。
+          ぼくも動かして確かめるね。
+          待ってるのは誰？ それを考えると、一緒に動いてるとこが見えてくる！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

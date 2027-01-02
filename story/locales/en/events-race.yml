@@ -9,24 +9,24 @@ strings:
     en: See that a script that has already started keeps going even after the end signal.
 lines:
   want:
-    ja: 試合中を0にしたのに、少し後で星が増えた。星にも、帰りのチャイムが聞こえてないみたい。
-    en: I set playing to 0, but a moment later the star count went up. I guess the stars can't hear the home-time bell.
+    ja: 試合中を0にしたのに、少し後で星が増えた。なんで？ 星には、帰りのチャイムが聞こえてないのかな。
+    en: I set playing to 0, but a moment later the star count went up. Why? Can't the stars hear the home-time bell?
   clarify:
-    ja: 開始して待っていた処理が、終了後も条件を確かめず進んだのかな？
-    en: So a script that started and was waiting went on after the end without checking anything?
+    ja: 開始して待っていた処理が、終了後も条件を確かめずに進んだのかもしれませんね。
+    en: Perhaps a script that started and was waiting went on after the end without checking anything.
   answer:
-    ja: うん。Cを一回実行して、その順番を確認したい。
-    en: Yes. I want to run C once and check what happens in what order.
+    ja: あやしい。Cを一回動かして、どんな順番か見てみたい。
+    en: Fishy. I want to run C once and see what happens in what order.
   capability:
-    ja: 終了の合図を出した後も、すでに動き始めた処理が続くことを確認できます。
-    en: You can see that a script that has already started keeps going even after the end signal.
+    ja: よい調べ方です。終了の合図を出した後も、すでに動き始めた処理が続くことを確認しましょう。
+    en: That is a good way to investigate. Let us see that a script that has already started keeps going even after the end signal.
   feature-0:
-    ja: ゲーム終了したのに、星出し係は残業してる！
-    en: The game is over, but the star maker is working overtime!
+    ja: ゲーム終了したのに、星出し係は残業してる！ ぼくなら、チャイムと同時におやつなのに。
+    en: The game is over, but the star maker is working overtime! Me, I'm eating a snack the moment the bell rings.
   feature-1:
-    ja: 終了で試合中は0になる。でも、開始で始まり0.25秒待っていた処理は、試合中を見ずに進んでいるよ。
+    ja: 働き者なんです。終了で試合中は0になります。でも、開始で始まり0.25秒待っていた処理は、試合中を見ずに進んでいるんですよ。
     en:
-      - "When the game ends, playing becomes 0. But the script that started and "
+      - "It is a hard worker. When the game ends, playing becomes 0. But the script that started and "
       - span:
           text: was waiting 0.25 seconds
           style: keyword
@@ -43,14 +43,14 @@ lines:
         ja: 終了の後に、待機が終わる
         en: The wait finishes after the end
   feature-2:
-    ja: この教材ではCを一回実行しよう。開始の0.05秒後に終了を送り、受信側が進んだ後の星の数を確認できる。
-    en: Here, run C once. It sends the end message 0.05 seconds after the start, so you can check the star count after the receiver has moved on.
+    ja: この教材ではCを一回実行してください。開始の0.05秒後に終了を送り、受信側が進んだ後の星の数を確認できます。
+    en: Here, please run C once. It sends the end message 0.05 seconds after the start, so you can check the star count after the receiver has moved on.
   how:
-    ja: 「終了後も動く理由」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-    en: I want to try "Why things keep running after the end" for myself. What do I use, and what should I check?
+    ja: 「終了後も動く理由」、ぼくも見てみたい。どこを触って、何を見ればいいの？
+    en: I want to look into "Why things keep running after the end", too. What do I touch, and what do I look at?
   practice-0:
-    ja: Cは開始を送り、0.05秒待って終了を送る。受信側は0.25秒待つので、その途中で終了する順番になるよ。
-    en: C sends start, waits 0.05 seconds and sends end. The receiver waits 0.25 seconds, so the end comes in the middle of that wait.
+    ja: Cは開始を送り、0.05秒待って終了を送ります。受信側は0.25秒待つので、その途中で終了する順番になります。このわずか0.2秒の差が実に味わい深く……いえ、続けましょう。
+    en: C sends start, waits 0.05 seconds and sends end. The receiver waits 0.25 seconds, so the end comes in the middle of that wait. This gap of just 0.2 seconds is so delightful... no, let us go on.
     figure:
       alt:
         ja: 上はcキーの台本で「0.05秒待つ」と「終了を送って待つ」が赤い枠、下は「開始を受け取ったとき」の台本で「0.25秒待つ」が赤い枠です。
@@ -59,8 +59,8 @@ lines:
         ja: Cの順番（赤い枠：0.05秒待つ・終了を送って待つ・受信側の0.25秒待つ）
         en: The order in C ("wait 0.05 seconds", "broadcast end and wait" and the receiver's "wait 0.25 seconds" outlined in red)
   practice-1:
-    ja: Cのかたまりをクリックし、約0.3秒後に試合中0・星の数1になっているか確認するね。
-    en: I'll click the C script, and check that playing is 0 and star count is 1 about 0.3 seconds later.
+    ja: Cのかたまりをクリック。約0.3秒後に……試合中0・星の数1。ほんとに残業してる！
+    en: I click the C script. About 0.3 seconds later... playing is 0 and star count is 1. It really is working overtime!
     figure:
       alt:
         ja: Cを実行した後、試合中は0、星の数は1。
@@ -69,8 +69,8 @@ lines:
         ja: 終了した後なのに星が増えている
         en: The star count went up even though the game had ended
   practice-2:
-    ja: 開始の受信処理の「もし1=1」を探そう。試合の状態とは無関係に真になるため、終了後でも加点と星作りへ進む。
-    en: Find "if 1 = 1" in the script that receives start. It's always true, whatever the state of the game, so even after the end it goes on to add a point and make a star.
+    ja: 開始の受信処理の「もし1=1」を探してください。試合の状態とは無関係に真になるため、終了後でも加点と星作りへ進みます。
+    en: Please find "if 1 = 1" in the script that receives start. It is always true, whatever the state of the game, so even after the end it goes on to add a point and make a star.
     figure:
       alt:
         ja: 「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれ、その中に星の数を変える命令とクローンを作る命令があります。
@@ -79,35 +79,35 @@ lines:
         ja: いつも真になる「もし1=1」（赤い枠）
         en: '"if 1 = 1", which is always true (outlined in red)'
   practice-3:
-    ja: 期待は試合中0の後に星を増やさないことだね。終了の合図を送る側だけでなく、待機から戻った側の条件を直す必要があると記録する。
-    en: "What we expect is no more stars once playing is 0. I'll note that sending the end signal isn't enough: the condition in the script that comes back from its wait needs fixing too."
+    ja: ほんとは、試合中0の後に星が増えちゃダメ。だから合図を送るだけじゃなくて、待機から戻った側の条件も直さなきゃ。メモメモ。
+    en: "Really, there should be no more stars once playing is 0. So sending the signal isn't enough: the condition in the script that comes back from its wait needs fixing too. Noted."
   question:
     ja: |-
-      この場面で試すなら、どちら？
+      この場面で試すなら、どちらでしょうか？
       A：Bを押せば全スクリプトが止まるはず
       B：すでに始まった繰り返しを調べる
-      自分の答えを考えてから、ステージをクリックして説明を読もう。
+      自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
     en: |-
       Which would you try here?
       A: Pressing B should stop every script
       B: Look into the scripts that have already started
-      Decide on your answer, then click the stage to read the explanation.
+      Please decide on your answer, then click the stage to read the explanation.
   explanation:
-    ja: B。終了の合図と、実際に処理をやめる条件を区別しよう。
-    en: B. Keep the end signal separate from the condition that actually stops the work.
+    ja: 答えはBです。終了の合図と、実際に処理をやめる条件を区別しましょう。
+    en: The answer is B. Please keep the end signal separate from the condition that actually stops the work.
   caution-0:
-    ja: この例は一回の待機の後に一個だけ作る。長い繰り返しでも、続ける前に状態を確認する考え方は同じ。
+    ja: この例は、一回の待機の後に一個だけ作ります。長い繰り返しでも、続ける前に状態を確認する考え方は同じですよ。
     en: "This example waits once and then makes just one star. The idea is the same for a long loop: check the state before you carry on."
   caution-1:
-    ja: 終了メッセージは全スクリプトを自動停止する命令ではない。受け手が何をするかによって動きが決まる。
-    en: The end message isn't a command that stops every script. What happens depends on what the receivers do.
+    ja: 終了メッセージって、全スクリプトを自動で止める魔法じゃないんだ。「おしまい」って言われて何をするかは、受け手しだいなんだね。
+    en: So the end message isn't a magic spell that stops every script. What they do when they hear "the end" is up to the receivers.
   takeaway:
     ja: |-
-      操作した場所と結果を自分で確かめるね。
-      終了の合図と、実際に処理をやめる条件を区別しよう。
+      ぼくも動かして確かめるね。
+      「終わり」の合図と、ほんとに手を止める条件は別もの！
     en: |-
-      I'll check for myself what I used and what happened.
-      I'll keep the end signal separate from the condition that actually stops the work.
+      I'll run it and check for myself.
+      The signal for "the end" and the condition that really stops the work are two different things!
 figures:
   figures/race.svg:
     - ja: 終了の後に、待機が終わる

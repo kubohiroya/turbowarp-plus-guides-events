@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "待つ前に試合中を確認しただけでは、途中で終了する場合に間に合わなかった。ドアが閉まる直前に駆け込んだ気分。"
+        text: "待つ前に試合中を確認したのに、途中で終了したら間に合わなかった。並んで待ってたら、目の前でパンが売り切れた気分。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: 待った後、実際に星を増やす直前にも状態を読みたいのかな？
+        text: "それは切ないですね。待った後、実際に星を増やす直前にも状態を読む、というのはいかがですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。条件を変えた前後をCで比べたい。
+        text: "なるほど。条件を変える前と後を、Cで比べてみたい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 処理を進める直前に現在の状態を確認し、終了後の加点を抑えられます。
+        text: "ぜひ試しましょう。処理を進める直前に現在の状態を確認すると、終了後の加点を抑えられます。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: 待つ前にゲーム中なら、起きてからもゲーム中だよね。
+        text: "でもさ、昼寝の前にゲーム中だったら、起きてもゲーム中でしょ？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "待っている間にBが押されるかもしれない。"
+          - "そうとは限りません。待っている間にBが押されるかもしれませんよ。"
           - span: {text: "星を出す直前", style: keyword}
           - "に「"
           - span: {text: "試合＝プレイ中", style: keyword}
-          - "」を確かめよう。"
+          - "」を確かめましょう。"
         figure:
           asset: figure_events_guard
           alt: "0.25秒待った直後に「試合中＝1」を調べる。はいなら星を増やし、いいえなら何もしない。練習では「もし1＝1」をこの条件に置き換える。"
@@ -82,17 +82,17 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 今回の練習には条件ブロックがすでにあり、初期値は「もし1＝1」。これを試合の状態を調べる条件に置き換える。
+        text: "今回の練習には条件ブロックがすでにあり、初期値は「もし1＝1」です。これを、試合の状態を調べる条件に置き換えてください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-3
-        text: 止まっている間にゲームが終わることもある。図の真ん中、待機が終わった直後に状態を見るんだね。
+        text: "寝てる間にゲームが終わることもあるのか。じゃあ図の真ん中、待機が終わってすぐに見ればいいんだね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「進む前に状態を確かめる」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「進む前に状態を確かめる」、ぼくもやってみる。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -106,13 +106,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例です。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試しましょう。メッセージには講座ごとの識別子が付きます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: {block: ckey}
-        text: 故障入りのCを一度実行し、試合中0でも星の数が1になることを確認しよう。
+        text: "まず故障入りのCを一度実行し、試合中0でも星の数が1になることを確認してください。"
         figure:
           asset: blocks_guard_c
           alt: "上はcキーの台本で「終了を送って待つ」が赤い枠、下は「終了を受け取ったとき」の台本で「試合中を0にする」が赤い枠です。"
@@ -122,7 +122,7 @@ scenes:
         styles: [moko]
         anchor: practice-1
         point: {block: guard, input: OPERAND1}
-        text: 開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」に置き換えるね。左の1を変数「試合中」にする。
+        text: "開始の受信処理で、0.25秒待った後の「もし1=1」を「もし試合中=1」にするね。左の1のとこに、変数「試合中」を入れる。"
         figure:
           asset: blocks_guard_if
           alt: "「開始を受け取ったとき」の台本。0.25秒待った後の「もし1＝1なら」が赤い枠で囲まれています。この左の1を変数「試合中」に置き換えます。"
@@ -132,7 +132,7 @@ scenes:
         styles: [pura]
         anchor: practice-2
         point: {block: ckey}
-        text: もう一度Cを実行し、試合中0・星の数0になることを確かめよう。
+        text: "よくできました。もう一度Cを実行し、試合中0・星の数0になることを確かめてください。"
         figure:
           asset: result_guard_practice_2
           alt: "待機の後の条件が「もし 試合中＝1」に変わり、赤い枠で囲まれている。Cを実行した後、試合中は0、星の数は0。"
@@ -142,7 +142,7 @@ scenes:
         styles: [moko]
         anchor: practice-3
         point: {block: bkey}
-        text: Bも実行するね。終了していない場合は星の数1になることを確認し、必要な処理まで止めていないか比べる。
+        text: "Bも動かしとくね。終了してないときは星の数1。よかった、いるものまで止めてない！"
         figure:
           asset: result_guard_practice_3
           alt: "条件を直した後にBを実行すると、試合中は1、星の数は1。"
@@ -160,33 +160,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：出現する直前に状態を読む
           B：最初に一回だけ状態を読む
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: A。待つ前に正しかった条件は途中で変わる。動作の直前にも確かめよう。
+        text: "答えはAです。待つ前に正しかった条件は途中で変わります。動作の直前にも確かめましょう。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: 状態を読む場所が重要。待機の前だけで判断すると、待っている間の変更を見落とす。
+        text: "ポイントは、状態を読む場所です。待機の前だけで判断すると、待っている間の変更を見落とします。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: caution-1
-        text: この確認は一回の終了を扱う。複数の開始を同時に受ける設計では、開始の重複や世代番号なども別に検討する。
+        text: "ちなみに、この確認は一回の終了を扱います。複数の開始を同時に受ける設計では、開始の重複や世代番号なども検討します。世代番号は実に賢い方法で……いえ、またの機会に。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          待つ前に正しかった条件は途中で変わる。動作の直前にも確かめよう。
+          ぼくも動かして確かめるね。
+          待つ前はよくても、待ってる間に変わるかも。だから、動く直前にもう一回見る！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "Aを押すと星が出るけれど、Aの下には星を出すブロックが見当たらない。星はどこから来たんだろう。もしかして、宇宙から？"
+        text: "Aを押すと星が出るけど、Aの下に星を出すブロックなんてないよ。なんで？ もしかして、宇宙から来た？"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: キーの処理から、別の受信処理へ進む流れを見つけたいのかな？
+        text: "宇宙からではないと思いますよ。キーの処理から、別の受信処理へ進む流れを見つけてみませんか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。星を作る実際の場所までたどりたい。
+        text: "見つけたい！ 星を作ってる現場まで、たどってやる。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: キーの入口とメッセージの入口を区別し、処理がどこから始まるか追えます。
+        text: "よい意気込みです。ここでは、キーの入口とメッセージの入口を区別し、処理がどこから始まるかを追えるようになります。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: コードを上から読み切ったのに、星が出る始まりが分からない。
+        text: "コードを上から全部読んだのに、星が出る始まりが分かんない。がんばって損した。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "Scratchには"
+          - "損ではありませんよ。Scratchには"
           - span: {text: "開始の入口", style: keyword}
-          - "がいくつもある。Aキーで開始する入口と、"
+          - "がいくつもあるんです。Aキーで開始する入口と、"
           - span: {text: "開始メッセージを受ける入口", style: keyword}
-          - "をたどろう。"
+          - "をたどりましょう。"
         figure:
           asset: figure_events_entry
           alt: "処理の入口を見つける。入口と実行条件：緑の旗のハット＝作品を始めるとき、A キーのハット＝ステージが試合を始める、受信のハット＝指定の通知が届いたとき"
@@ -82,12 +82,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 同じ対象でも複数のスクリプトが実行される。見た目の並び順だけで実行の順を決めない。
+        text: "ちなみに、同じ対象でも複数のスクリプトが実行されます。見た目の並び順だけで、実行の順を決めないでくださいね。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「処理の入口を見つける」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「処理の入口を見つける」、ぼくもやってみたい。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -101,13 +101,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例です。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試しましょう。メッセージには講座ごとの識別子が付きます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: {block: akey}
-        text: Aの帽子の下にある初期化、試合中を1にする処理、開始メッセージの送信を順に読もう。
+        text: "Aの帽子の下にある初期化、試合中を1にする処理、開始メッセージの送信を、順に読んでください。"
         figure:
           asset: blocks_entry_key_a
           alt: "「aキーが押されたとき」の台本。隠す、変数を0にする初期化の後、「試合中を1にする」と「開始を送る」が赤い枠で囲まれています。"
@@ -117,7 +117,7 @@ scenes:
         styles: [moko]
         anchor: practice-1
         point: {block: receive}
-        text: 右上の「開始（講座…）を受け取ったとき」を探すね。同じ名前のメッセージを受けて、待機の後に星の数を増やしクローンを作る。
+        text: "右上に「開始（講座…）を受け取ったとき」を見つけたよ。同じ名前のメッセージを受けて、待機して、星の数を増やしてクローンを作ってる。現場はここか！"
         figure:
           asset: blocks_entry_receive
           alt: "「開始を受け取ったとき」の台本。0.25秒待った後、もし1＝1なら「星の数を1ずつ変える」と「自分自身のクローンを作る」。帽子と二つのブロックが赤い枠で囲まれています。"
@@ -127,7 +127,7 @@ scenes:
         styles: [pura]
         anchor: practice-2
         point: {block: akey}
-        text: Aのかたまりをクリックし、約0.25秒後に星の数が1になることを確認しよう。実行画面では星が短い間現れる。
+        text: "お見事です。Aのかたまりをクリックし、約0.25秒後に星の数が1になることを確認してください。実行画面では、星が短い間現れます。"
         figure:
           asset: result_entry_practice_2
           alt: "ステージに星が一つ現れ、星の数は1、受信完了は1。"
@@ -137,7 +137,7 @@ scenes:
         styles: [moko]
         anchor: practice-3
         point: {block: clonehat}
-        text: クローンの開始帽子も別の入口だね。表示して約1秒後に消える処理を読み、最初のキーから三つの入口のつながりを説明する。
+        text: "クローンの帽子も別の入口だ。星が出て、約1秒後に消える。キー、メッセージ、クローンって、三つの入口がリレーしてるんだね。"
         figure:
           asset: blocks_entry_clone
           alt: "「クローンされたとき」の台本。クローンかを1にする、表示する、1秒待つ、このクローンを削除する。帽子が赤い枠で囲まれています。"
@@ -155,33 +155,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：送る側と受ける側のハットを探す
           B：コード画面の上から順に実行と考える
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: A。何が入口を動かすかをそろえると、スクリプトどうしをたどれる。
+        text: "答えはAです。何が入口を動かすかをそろえると、スクリプトどうしをたどれます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: スクリプトの画面上の並び順は、そのまま実行順を意味しない。帽子と送信先をたどる。
+        text: "大事なことなので、もう一度。スクリプトの画面上の並び順は、そのまま実行順を意味しません。帽子と送信先をたどってください。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: caution-1
-        text: 会話を先へ進めてもAを実行したことにはならない。自分で対象のかたまりを実行し、変数の値を確認する。
+        text: "会話を先に進めても、Aが動くわけじゃないんだね。めんどくさいけど、自分でかたまりを動かして、変数の値を見るよ。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          何が入口を動かすかをそろえると、スクリプトどうしをたどれる。
+          ぼくも動かして確かめるね。
+          何が押されて、何が届いて動くのか。それが分かれば、スクリプトを次々たどれる！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

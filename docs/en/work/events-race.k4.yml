@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I set playing to 0, but a moment later the star count went up. I guess the stars can't hear the home-time bell.
+        text: I set playing to 0, but a moment later the star count went up. Why? Can't the stars hear the home-time bell?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So a script that started and was waiting went on after the end without checking anything?
+        text: Perhaps a script that started and was waiting went on after the end without checking anything.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to run C once and check what happens in what order.
+        text: Fishy. I want to run C once and see what happens in what order.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can see that a script that has already started keeps going even after the end signal.
+        text: That is a good way to investigate. Let us see that a script that has already started keeps going even after the end signal.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: The game is over, but the star maker is working overtime!
+        text: The game is over, but the star maker is working overtime! Me, I'm eating a snack the moment the bell rings.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "When the game ends, playing becomes 0. But the script that started and "
+          - "It is a hard worker. When the game ends, playing becomes 0. But the script that started and "
           - span:
               text: was waiting 0.25 seconds
               style: keyword
@@ -141,13 +141,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: Here, run C once. It sends the end message 0.05 seconds after the start, so you can check the star count after the receiver has moved on.
+        text: Here, please run C once. It sends the end message 0.05 seconds after the start, so you can check the star count after the receiver has moved on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Why things keep running after the end" for myself. What do I use, and what should I check?
+        text: I want to look into "Why things keep running after the end", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -183,7 +183,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -191,7 +191,7 @@ scenes:
         anchor: practice-0
         point:
           block: ckey
-        text: C sends start, waits 0.05 seconds and sends end. The receiver waits 0.25 seconds, so the end comes in the middle of that wait.
+        text: C sends start, waits 0.05 seconds and sends end. The receiver waits 0.25 seconds, so the end comes in the middle of that wait. This gap of just 0.2 seconds is so delightful... no, let us go on.
         figure:
           asset: blocks_race_c
           alt: The C key script is at the top, with "wait 0.05 seconds" and "broadcast end and wait" outlined in red. Below is the "when I receive start" script, with "wait 0.25 seconds" outlined in red.
@@ -203,7 +203,7 @@ scenes:
         anchor: practice-1
         point:
           block: ckey
-        text: I'll click the C script, and check that playing is 0 and star count is 1 about 0.3 seconds later.
+        text: I click the C script. About 0.3 seconds later... playing is 0 and star count is 1. It really is working overtime!
         figure:
           asset: result_race_practice_1
           alt: After running C, playing is 0 and star count is 1.
@@ -215,7 +215,7 @@ scenes:
         anchor: practice-2
         point:
           block: guard
-        text: Find "if 1 = 1" in the script that receives start. It's always true, whatever the state of the game, so even after the end it goes on to add a point and make a star.
+        text: Please find "if 1 = 1" in the script that receives start. It is always true, whatever the state of the game, so even after the end it goes on to add a point and make a star.
         figure:
           asset: blocks_race_if
           alt: The "when I receive start" script. After the 0.25-second wait, "if 1 = 1 then" is outlined in red. Inside it are the blocks that change the star count and create a clone.
@@ -225,7 +225,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: "What we expect is no more stars once playing is 0. I'll note that sending the end signal isn't enough: the condition in the script that comes back from its wait needs fixing too."
+        text: "Really, there should be no more stars once playing is 0. So sending the signal isn't enough: the condition in the script that comes back from its wait needs fixing too. Noted."
         waitFor: advance
     - goto: more
   more:
@@ -264,13 +264,13 @@ scenes:
           Which would you try here?
           A: Pressing B should stop every script
           B: Look into the scripts that have already started
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: B. Keep the end signal separate from the condition that actually stops the work.
+        text: The answer is B. Please keep the end signal separate from the condition that actually stops the work.
         waitFor: advance
     - Pura.say:
         styles:
@@ -282,7 +282,7 @@ scenes:
         styles:
           - moko
         anchor: caution-1
-        text: The end message isn't a command that stops every script. What happens depends on what the receivers do.
+        text: So the end message isn't a magic spell that stops every script. What they do when they hear "the end" is up to the receivers.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -290,8 +290,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          I'll keep the end signal separate from the condition that actually stops the work.
+          I'll run it and check for myself.
+          The signal for "the end" and the condition that really stops the work are two different things!
         waitFor: advance
 bubbleStyles:
   pura:

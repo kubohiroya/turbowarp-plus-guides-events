@@ -46,19 +46,19 @@ scenes:
         styles:
           - moko
         anchor: events-entry__want
-        text: When I press A, a star appears, but I can't see any block under A that makes a star. Where did it come from? Outer space, maybe?
+        text: When I press A, a star appears, but there's no block under A that makes a star. Why? Did it come from outer space?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-entry__clarify
-        text: So you want to find how things get from the key script to another script that receives a message?
+        text: I do not think it came from space. Shall we find how things get from the key script to another script that receives a message?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-entry__answer
-        text: Yes. I want to trace it to the place that actually makes the star.
+        text: Yes! I'll trace it all the way to the place that makes the star.
         waitFor: advance
     - goto: events-entry__feature
   events-entry__feature:
@@ -87,24 +87,24 @@ scenes:
         styles:
           - pura
         anchor: events-entry__capability
-        text: You can tell key starting points from message starting points, and trace where a script begins.
+        text: That is the spirit. Here you will learn to tell key starting points from message starting points, and to trace where a script begins.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-entry__feature-0
-        text: I read the code all the way from top to bottom, and I still don't know what starts the star.
+        text: I read the code all the way from top to bottom, and I still don't know what starts the star. What a waste of effort.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-entry__feature-1
         text:
-          - "Scratch has many "
+          - "It was not a waste. Scratch has many "
           - span:
               text: starting points
               style: keyword
-          - ". Let's follow the one that starts with the A key, and the one that "
+          - ", you see. Let us follow the one that starts with the A key, and the one that "
           - span:
               text: receives the start message
               style: keyword
@@ -118,13 +118,13 @@ scenes:
         styles:
           - pura
         anchor: events-entry__feature-2
-        text: Even one sprite can run several scripts. Don't decide the order just from how they are laid out.
+        text: By the way, even one sprite can run several scripts. Please do not decide the order just from how they are laid out.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-entry__how
-        text: I want to try "Find where a script starts" for myself. What do I use, and what should I check?
+        text: I want to try "Find where a script starts", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: events-entry__practice
   events-entry__practice:
@@ -154,7 +154,7 @@ scenes:
           - pura
         anchor: events-entry__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -162,7 +162,7 @@ scenes:
         anchor: events-entry__practice-0
         point:
           block: akey
-        text: "Under the A hat, read these in order: the reset, setting playing to 1, and sending the start message."
+        text: "Under the A hat, please read these in order: the reset, setting playing to 1, and sending the start message."
         figure:
           asset: blocks_entry_key_a
           alt: The "when a key pressed" script. After the reset, which hides the sprite and sets the variables to 0, "set playing to 1" and "broadcast start" are outlined in red.
@@ -174,7 +174,7 @@ scenes:
         anchor: events-entry__practice-1
         point:
           block: receive
-        text: I'll look for "when I receive start" at the upper right. It receives the message with the same name, waits, then adds to the star count and makes a clone.
+        text: I found "when I receive start" at the upper right. It receives the message with the same name, waits, adds to the star count and makes a clone. So this is the place!
         figure:
           asset: blocks_entry_receive
           alt: The "when I receive start" script. After waiting 0.25 seconds, if 1 = 1 it runs "change star count by 1" and "create clone of myself". The hat and these two blocks are outlined in red.
@@ -186,7 +186,7 @@ scenes:
         anchor: events-entry__practice-2
         point:
           block: akey
-        text: Click the A script and check that the star count becomes 1 about 0.25 seconds later. In the run view, a star appears for a short time.
+        text: Well done. Please click the A script and check that the star count becomes 1 about 0.25 seconds later. In the run view, a star appears for a short time.
         figure:
           asset: result_entry_practice_2
           alt: One star appears on the stage. The star count is 1 and receiver done is 1.
@@ -198,7 +198,7 @@ scenes:
         anchor: events-entry__practice-3
         point:
           block: clonehat
-        text: The clone's starting hat is another starting point. I'll read how it shows the star and removes it about 1 second later, then explain how the three starting points connect, beginning with the key.
+        text: "The clone's hat is another starting point. The star appears, and about 1 second later it's gone. Key, message, clone: three starting points running a relay."
         figure:
           asset: blocks_entry_clone
           alt: The "when I start as a clone" script. It sets is clone to 1, shows the sprite, waits 1 second and deletes the clone. The hat is outlined in red.
@@ -235,25 +235,25 @@ scenes:
           Which would you try here?
           A: Look for the hats that send and receive
           B: Assume the code runs in order from the top of the code area
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-entry__explanation
-        text: A. Once you match each starting point with what triggers it, you can follow one script to the next.
+        text: The answer is A. Once you match each starting point with what triggers it, you can follow one script to the next.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-entry__caution-0
-        text: The order of scripts on the screen isn't the order in which they run. Follow the hats and where messages are sent.
+        text: This is important, so let me say it again. The order of scripts on the screen is not the order in which they run. Please follow the hats and where messages are sent.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-entry__caution-1
-        text: Moving the conversation forward doesn't mean A has been run. I'll run the script myself and check the variables.
+        text: Moving the conversation forward doesn't run A. It's a pain, but I'll run the script myself and look at the variables.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -261,8 +261,8 @@ scenes:
           - moko
         anchor: events-entry__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Once I match each starting point with what triggers it, I can follow one script to the next.
+          I'll run it and check for myself.
+          What gets pressed, and what message arrives? Once I know that, I can follow one script to the next!
         waitFor: advance
     - goto: events-message__motivation
   events-message__motivation:
@@ -291,19 +291,19 @@ scenes:
         styles:
           - moko
         anchor: events-message__want
-        text: I sent the start message, but a script waiting for a different name didn't run. No wonder there was no answer. It's like when I'm half asleep and call someone by the wrong name.
+        text: I sent the start message, but one script didn't run. It turned out it was waiting for a different name. It's like when I'm half asleep and call a friend by the wrong name.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-message__clarify
-        text: So you want to check that the sender and the receiver use the same name?
+        text: Then nobody would answer. Shall we check that the sender and the receiver use the same name?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-message__answer
-        text: Yes. When I change a name, I want to be able to track down both sides.
+        text: Yeah. When I change a name, I want to find both sides quickly. Hunting around is a pain.
         waitFor: advance
     - goto: events-message__feature
   events-message__feature:
@@ -332,7 +332,7 @@ scenes:
         styles:
           - pura
         anchor: events-message__capability
-        text: You can match the name that is sent with the name that is received, and explain what the job is and who does it.
+        text: Here you will learn to match the name that is sent with the name that is received, and to explain what the job is and who does it.
         waitFor: advance
     - Moko.say:
         styles:
@@ -345,7 +345,7 @@ scenes:
           - pura
         anchor: events-message__feature-1
         text:
-          - "In the Messages panel, you can check who "
+          - "Trust is a lovely thing, but let us check. In the Messages panel, you can see who "
           - span:
               text: sends
               style: keyword
@@ -353,7 +353,7 @@ scenes:
           - span:
               text: receives
               style: keyword
-          - ". See whether each "
+          - ". Please see whether each "
           - span:
               text: receiver
               style: keyword
@@ -367,13 +367,13 @@ scenes:
         styles:
           - pura
         anchor: events-message__feature-2
-        text: It helps to use a name that says what happened, like "start the game". If you put the work in the receiver, the sender doesn't need to know the details.
+        text: It helps to use a name that says what happened, like "start the game". If you put the work in the receiver, the sender does not need to know the details. This loose coupling is simply... excuse me, I got carried away.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-message__how
-        text: I want to try "Hand over a job with a message" for myself. What do I use, and what should I check?
+        text: I want to try "Hand over a job with a message", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: events-message__practice
   events-message__practice:
@@ -403,7 +403,7 @@ scenes:
           - pura
         anchor: events-message__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -412,7 +412,7 @@ scenes:
         point:
           block: send
           input: BROADCAST_INPUT
-        text: Check that the send menu in A and the receiver hat at the upper right have the same start message selected.
+        text: Please check that the send menu in A and the receiver hat at the upper right have the same start message selected.
         figure:
           asset: blocks_message_pair
           alt: The A key script is at the top, with "broadcast start" outlined in red. Below is the "when I receive start" script, with its hat outlined in red. Both have the same "start" selected.
@@ -423,7 +423,7 @@ scenes:
           - moko
         anchor: events-message__practice-1
         point: project.search
-        text: B sends the same name too. I'll search the whole project for "start", and read the senders and receivers separately.
+        text: B sends the same name too. I search the whole project for "start", and look at the senders and receivers separately. Searching is so easy!
         figure:
           asset: blocks_message_b
           alt: The B key script. After the reset, "broadcast start and wait" is outlined in red.
@@ -435,7 +435,7 @@ scenes:
         anchor: events-message__practice-2
         point:
           block: bkey
-        text: Click the B script, and check that star count and receiver done both become 1.
+        text: Now please click the B script, and check that star count and receiver done both become 1.
         figure:
           asset: result_message_practice_2
           alt: After running B, star count is 1 and receiver done is 1.
@@ -445,7 +445,7 @@ scenes:
         styles:
           - moko
         anchor: events-message__practice-3
-        text: When I change a message name, I'll check both the sender and the receiver. I also won't take the prefix off the lesson's messages, so they don't get connected by accident to a message with the same name in another project.
+        text: If I change a message name, I change both the sender and the receiver. And I won't take the prefix off the lesson's messages. If they got connected to the same name in another project, what a mess.
         waitFor: advance
     - broadcastMessageAndWait: events-message__check lesson action
     - goto: events-message__more
@@ -479,25 +479,25 @@ scenes:
           Which would you try here?
           A: Trust the name alone to make it run
           B: Look at the message from both sides
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-message__explanation
-        text: B. When you check who receives a message and what they do with it, you're also more likely to spot scripts running when you didn't expect it.
+        text: The answer is B. When you check who receives a message and what they do with it, you are also more likely to spot scripts running when you did not expect it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-message__caution-0
-        text: Sprites can share messages. Sending one doesn't guarantee that there is a receiver, or that the work you expect has been done.
+        text: Please remember that sprites can share messages. Sending one does not guarantee that there is a receiver, or that the work you expect has been done.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-message__caution-1
-        text: If several scripts receive one message, they all run. I'll check how many there are and what each one does.
+        text: It's like calling "Dinner!" once, and the whole family comes. If several scripts receive one message, they all run. I'll check how many there are and what each one does.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -505,8 +505,8 @@ scenes:
           - moko
         anchor: events-message__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          When I check who receives a message and what they do with it, I'm also more likely to spot scripts running when I didn't expect it.
+          I'll run it and check for myself.
+          Who receives it, and what do they do? If I look at that, I can unmask the ones that run out of nowhere!
         waitFor: advance
     - goto: events-parallel__motivation
   events-parallel__motivation:
@@ -541,13 +541,13 @@ scenes:
         styles:
           - pura
         anchor: events-parallel__clarify
-        text: So while the receiver was waiting, only the sender moved on?
+        text: Perhaps only the sender moved on while the receiver was waiting.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-parallel__answer
-        text: I want to compare that in A and B under the same conditions.
+        text: Why does that happen? I want to compare A and B under the same conditions.
         waitFor: advance
     - goto: events-parallel__feature
   events-parallel__feature:
@@ -576,24 +576,24 @@ scenes:
         styles:
           - pura
         anchor: events-parallel__capability
-        text: You can see how the value the sender reads differs between sending and carrying on, and sending and waiting.
+        text: That is a good comparison. Let us see how the value the sender reads differs between sending and carrying on, and sending and waiting.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-parallel__feature-0
-        text: I've sent it, so the other script must be finished by now.
+        text: I've sent it, so the other script must be finished by now, right?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-parallel__feature-1
         text:
-          - '"'
+          - Actually, not yet. "
           - span:
               text: broadcast
               style: keyword
-          - '" starts the scripts that receive the message. With "'
+          - '" only starts the scripts that receive the message. With "'
           - span:
               text: broadcast and wait
               style: keyword
@@ -607,13 +607,13 @@ scenes:
         styles:
           - pura
         anchor: events-parallel__feature-2
-        text: A reads the value while the receiver is still waiting. B reads it after the receiver has finished. But that doesn't stop other keys or other scripts.
+        text: A reads the value while the receiver is still waiting. B reads it after the receiver has finished. Please note that this does not stop other keys or other scripts.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-parallel__how
-        text: I want to try "Compare scripts that run together" for myself. What do I use, and what should I check?
+        text: I want to try "Compare scripts that run together", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: events-parallel__practice
   events-parallel__practice:
@@ -643,7 +643,7 @@ scenes:
           - pura
         anchor: events-parallel__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -651,7 +651,7 @@ scenes:
         anchor: events-parallel__practice-0
         point:
           block: akey
-        text: Click the A script, wait about 0.3 seconds and look at the variables. Receiver done is 1, but value read is 0.
+        text: Please click the A script, wait about 0.3 seconds and look at the variables. Receiver done is 1, but value read is 0.
         figure:
           asset: blocks_parallel_a
           alt: The A key script is at the top, with "broadcast start" and the last block, "set value read to receiver done", outlined in red. The receiver's script is below, with "wait 0.25 seconds" outlined in red.
@@ -661,7 +661,7 @@ scenes:
         styles:
           - moko
         anchor: events-parallel__practice-1
-        text: So in A, while the receiver was waiting 0.25 seconds, the sender read receiver done as 0 and stored it.
+        text: So in A, the sender read receiver done as 0 while the receiver was waiting 0.25 seconds. It opened the lid before the three minutes were up!
         figure:
           asset: result_parallel_practice_1
           alt: Right after A, receiver done is 0 and value read is 0. About 0.6 seconds later, receiver done is 1, but value read is still 0.
@@ -673,7 +673,7 @@ scenes:
         anchor: events-parallel__practice-2
         point:
           block: bkey
-        text: Click the B script. It reads the value after "broadcast and wait", so receiver done and value read are both 1.
+        text: That is right. Next, please click the B script. It reads the value after "broadcast and wait", so receiver done and value read are both 1.
         figure:
           asset: blocks_parallel_b
           alt: The B key script. "broadcast start and wait" and "set value read to receiver done" below it are outlined in red.
@@ -683,7 +683,7 @@ scenes:
         styles:
           - moko
         anchor: events-parallel__practice-3
-        text: I'll put the two broadcast blocks side by side with the places that read the value, and explain them. I'll also say which result needs the wait, and why.
+        text: I put the two broadcast blocks side by side with the places that read the value. If I use the other script's result right away, I wait. If I don't, no need to wait!
         figure:
           asset: result_parallel_practice_3
           alt: Right after B, receiver done is 0 and value read is 0. About 0.6 seconds later, receiver done is 1 and value read is 1.
@@ -720,25 +720,25 @@ scenes:
           Which would you try here?
           A: Only the sender waits for the receiver to finish
           B: Everything in the project stops and waits
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-parallel__explanation
-        text: A. If you keep in mind who is waiting, you can pick out the parts that run at the same time.
+        text: The answer is A. If you keep in mind who is waiting, you can pick out the parts that run at the same time.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-parallel__caution-0
-        text: While "broadcast and wait" is waiting, the other scripts in the project don't all stop. Another input might change the state.
+        text: This is important, so let me say it again. While "broadcast and wait" is waiting, the other scripts in the project do not all stop. Another input might change the state.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-parallel__caution-1
-        text: If a receiver has a script that never ends, the sender keeps waiting too. I'll check what makes it finish.
+        text: If a receiver never ends, does the sender wait forever too? Yuck. I'll check first what makes it finish.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -746,8 +746,8 @@ scenes:
           - moko
         anchor: events-parallel__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          If I keep in mind who is waiting, I can pick out the parts that run at the same time.
+          I'll run it and check for myself.
+          Who is waiting? When I think about that, I can see the parts that run at the same time!
         waitFor: advance
     - goto: events-race__motivation
   events-race__motivation:
@@ -776,19 +776,19 @@ scenes:
         styles:
           - moko
         anchor: events-race__want
-        text: I set playing to 0, but a moment later the star count went up. I guess the stars can't hear the home-time bell.
+        text: I set playing to 0, but a moment later the star count went up. Why? Can't the stars hear the home-time bell?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-race__clarify
-        text: So a script that started and was waiting went on after the end without checking anything?
+        text: Perhaps a script that started and was waiting went on after the end without checking anything.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-race__answer
-        text: Yes. I want to run C once and check what happens in what order.
+        text: Fishy. I want to run C once and see what happens in what order.
         waitFor: advance
     - goto: events-race__feature
   events-race__feature:
@@ -817,20 +817,20 @@ scenes:
         styles:
           - pura
         anchor: events-race__capability
-        text: You can see that a script that has already started keeps going even after the end signal.
+        text: That is a good way to investigate. Let us see that a script that has already started keeps going even after the end signal.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-race__feature-0
-        text: The game is over, but the star maker is working overtime!
+        text: The game is over, but the star maker is working overtime! Me, I'm eating a snack the moment the bell rings.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-race__feature-1
         text:
-          - "When the game ends, playing becomes 0. But the script that started and "
+          - "It is a hard worker. When the game ends, playing becomes 0. But the script that started and "
           - span:
               text: was waiting 0.25 seconds
               style: keyword
@@ -848,13 +848,13 @@ scenes:
         styles:
           - pura
         anchor: events-race__feature-2
-        text: Here, run C once. It sends the end message 0.05 seconds after the start, so you can check the star count after the receiver has moved on.
+        text: Here, please run C once. It sends the end message 0.05 seconds after the start, so you can check the star count after the receiver has moved on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-race__how
-        text: I want to try "Why things keep running after the end" for myself. What do I use, and what should I check?
+        text: I want to look into "Why things keep running after the end", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: events-race__practice
   events-race__practice:
@@ -884,7 +884,7 @@ scenes:
           - pura
         anchor: events-race__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -892,7 +892,7 @@ scenes:
         anchor: events-race__practice-0
         point:
           block: ckey
-        text: C sends start, waits 0.05 seconds and sends end. The receiver waits 0.25 seconds, so the end comes in the middle of that wait.
+        text: C sends start, waits 0.05 seconds and sends end. The receiver waits 0.25 seconds, so the end comes in the middle of that wait. This gap of just 0.2 seconds is so delightful... no, let us go on.
         figure:
           asset: blocks_race_c
           alt: The C key script is at the top, with "wait 0.05 seconds" and "broadcast end and wait" outlined in red. Below is the "when I receive start" script, with "wait 0.25 seconds" outlined in red.
@@ -904,7 +904,7 @@ scenes:
         anchor: events-race__practice-1
         point:
           block: ckey
-        text: I'll click the C script, and check that playing is 0 and star count is 1 about 0.3 seconds later.
+        text: I click the C script. About 0.3 seconds later... playing is 0 and star count is 1. It really is working overtime!
         figure:
           asset: result_race_practice_1
           alt: After running C, playing is 0 and star count is 1.
@@ -916,7 +916,7 @@ scenes:
         anchor: events-race__practice-2
         point:
           block: guard
-        text: Find "if 1 = 1" in the script that receives start. It's always true, whatever the state of the game, so even after the end it goes on to add a point and make a star.
+        text: Please find "if 1 = 1" in the script that receives start. It is always true, whatever the state of the game, so even after the end it goes on to add a point and make a star.
         figure:
           asset: blocks_race_if
           alt: The "when I receive start" script. After the 0.25-second wait, "if 1 = 1 then" is outlined in red. Inside it are the blocks that change the star count and create a clone.
@@ -926,7 +926,7 @@ scenes:
         styles:
           - moko
         anchor: events-race__practice-3
-        text: "What we expect is no more stars once playing is 0. I'll note that sending the end signal isn't enough: the condition in the script that comes back from its wait needs fixing too."
+        text: "Really, there should be no more stars once playing is 0. So sending the signal isn't enough: the condition in the script that comes back from its wait needs fixing too. Noted."
         waitFor: advance
     - goto: events-race__more
   events-race__more:
@@ -959,13 +959,13 @@ scenes:
           Which would you try here?
           A: Pressing B should stop every script
           B: Look into the scripts that have already started
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-race__explanation
-        text: B. Keep the end signal separate from the condition that actually stops the work.
+        text: The answer is B. Please keep the end signal separate from the condition that actually stops the work.
         waitFor: advance
     - Pura.say:
         styles:
@@ -977,7 +977,7 @@ scenes:
         styles:
           - moko
         anchor: events-race__caution-1
-        text: The end message isn't a command that stops every script. What happens depends on what the receivers do.
+        text: So the end message isn't a magic spell that stops every script. What they do when they hear "the end" is up to the receivers.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -985,8 +985,8 @@ scenes:
           - moko
         anchor: events-race__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          I'll keep the end signal separate from the condition that actually stops the work.
+          I'll run it and check for myself.
+          The signal for "the end" and the condition that really stops the work are two different things!
         waitFor: advance
     - goto: events-guard__motivation
   events-guard__motivation:
@@ -1015,19 +1015,19 @@ scenes:
         styles:
           - moko
         anchor: events-guard__want
-        text: Checking playing only before the wait was no use when the game ended partway through. It was like dashing in just as the doors were closing.
+        text: I checked playing before the wait, but it was no use when the game ended partway through. It's like waiting in line and seeing the bread sell out right in front of you.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-guard__clarify
-        text: So you want to read the state after the wait too, just before the star count goes up?
+        text: That is sad. How about reading the state after the wait too, just before the star count goes up?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-guard__answer
-        text: Yes. I want to compare C before and after I change the condition.
+        text: I see. I want to compare C before and after I change the condition.
         waitFor: advance
     - goto: events-guard__feature
   events-guard__feature:
@@ -1056,24 +1056,24 @@ scenes:
         styles:
           - pura
         anchor: events-guard__capability
-        text: You can check the current state just before going on, and stop points being added after the end.
+        text: Please do. If you check the current state just before going on, you can stop points being added after the end.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-guard__feature-0
-        text: If the game is on before I take a nap, it'll still be on when I wake up, right?
+        text: But if the game is on before I take a nap, it'll still be on when I wake up, right?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-guard__feature-1
         text:
-          - "The game might end during the wait. "
+          - "Not always. The game might end during the wait. "
           - span:
               text: Just before making the star
               style: keyword
-          - ', check that "'
+          - ', let us check that "'
           - span:
               text: playing = 1
               style: keyword
@@ -1087,19 +1087,19 @@ scenes:
         styles:
           - pura
         anchor: events-guard__feature-2
-        text: This practice already has an if block, and at first it says "if 1 = 1". Replace that with a condition that checks the state of the game.
+        text: This practice already has an if block, and at first it says "if 1 = 1". Please replace that with a condition that checks the state of the game.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-guard__feature-3
-        text: The game can end while the script is paused. So we look at the state in the middle of the figure, right after the wait finishes.
+        text: So the game can end while I'm asleep. Then I look at the state in the middle of the figure, right after the wait finishes.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-guard__how
-        text: I want to try "Check the state before going on" for myself. What do I use, and what should I check?
+        text: I'll try "Check the state before going on", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: events-guard__practice
   events-guard__practice:
@@ -1129,7 +1129,7 @@ scenes:
           - pura
         anchor: events-guard__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -1137,7 +1137,7 @@ scenes:
         anchor: events-guard__practice-0
         point:
           block: ckey
-        text: Run C once while it still has the bug, and check that star count becomes 1 even though playing is 0.
+        text: First, please run C once while it still has the bug, and check that star count becomes 1 even though playing is 0.
         figure:
           asset: blocks_guard_c
           alt: The C key script is at the top, with "broadcast end and wait" outlined in red. Below is the "when I receive end" script, with "set playing to 0" outlined in red.
@@ -1150,7 +1150,7 @@ scenes:
         point:
           block: guard
           input: OPERAND1
-        text: In the script that receives start, I'll change "if 1 = 1" after the 0.25-second wait to "if playing = 1". I'll put the variable "playing" in place of the 1 on the left.
+        text: In the script that receives start, I change "if 1 = 1" after the 0.25-second wait to "if playing = 1". The variable "playing" goes in place of the 1 on the left.
         figure:
           asset: blocks_guard_if
           alt: The "when I receive start" script. After the 0.25-second wait, "if 1 = 1 then" is outlined in red. Replace the 1 on the left with the variable "playing".
@@ -1162,7 +1162,7 @@ scenes:
         anchor: events-guard__practice-2
         point:
           block: ckey
-        text: Run C again, and check that playing is 0 and star count is 0.
+        text: Well done. Please run C again, and check that playing is 0 and star count is 0.
         figure:
           asset: result_guard_practice_2
           alt: The condition after the wait is now "if playing = 1", outlined in red. After running C, playing is 0 and star count is 0.
@@ -1174,7 +1174,7 @@ scenes:
         anchor: events-guard__practice-3
         point:
           block: bkey
-        text: I'll run B too. If the game hasn't ended, star count should be 1, so I can see that I haven't stopped the work we do need.
+        text: I'll run B too. When the game hasn't ended, star count is 1. Good, I haven't stopped the work we do need!
         figure:
           asset: result_guard_practice_3
           alt: Running B after fixing the condition gives playing 1 and star count 1.
@@ -1211,25 +1211,25 @@ scenes:
           Which would you try here?
           A: Read the state just before the star appears
           B: Read the state just once at the beginning
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-guard__explanation
-        text: A. A condition that was true before the wait can change along the way. Check it again just before you act.
+        text: The answer is A. A condition that was true before the wait can change along the way. Please check it again just before you act.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-guard__caution-0
-        text: Where you read the state matters. If you decide only before the wait, you miss changes that happen during it.
+        text: The point is where you read the state. If you decide only before the wait, you miss changes that happen during it.
         waitFor: advance
-    - Moko.say:
+    - Pura.say:
         styles:
-          - moko
+          - pura
         anchor: events-guard__caution-1
-        text: This check deals with one ending. For a design that can receive several starts at once, I'd also need to think about things like duplicate starts and generation numbers.
+        text: By the way, this check deals with one ending. For a design that can receive several starts at once, you also think about duplicate starts and generation numbers. Generation numbers are such a clever idea... but that is for another time.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -1237,8 +1237,8 @@ scenes:
           - moko
         anchor: events-guard__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          A condition that was true before the wait can change along the way. I'll check it again just before acting.
+          I'll run it and check for myself.
+          It may be fine before the wait, and change during it. So I look once more just before acting!
         waitFor: advance
     - goto: events-ownership__motivation
   events-ownership__motivation:
@@ -1267,19 +1267,19 @@ scenes:
         styles:
           - moko
         anchor: events-ownership__want
-        text: I pressed start again and again, and the star makers for the same game piled up. It was like a clearance sale on stars.
+        text: I pressed start again and again, and the star makers for the same game piled up. It's a clearance sale on stars.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-ownership__clarify
-        text: So you want to ignore start while a game is on, and accept the next start only after it ends?
+        text: How lively. Would you like a rule that ignores start while a game is on, and accepts the next start only after it ends?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-ownership__answer
-        text: Yes. I want to check that rule both where the game starts and in the receiver.
+        text: Yeah, let's have that rule. I want to see that it's kept both where the game starts and in the receiver.
         waitFor: advance
     - goto: events-ownership__feature
   events-ownership__feature:
@@ -1308,20 +1308,20 @@ scenes:
         styles:
           - pura
         anchor: events-ownership__capability
-        text: You can separate the condition for accepting a start from the job of ending, and control repeated starts.
+        text: Here I will show you how to separate the condition for accepting a start from the job of ending, and control repeated starts.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: events-ownership__feature-0
-        text: Mash the A key and you get even more stars! It's not a bug, it's a feature!
+        text: But if I mash the A key, it's all-you-can-eat stars, right? It's not a bug, it's a feature!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-ownership__feature-1
         text:
-          - "Check what happens when you press it repeatedly, too. If you want just one start, decide either to "
+          - "To call it a feature, you need to decide on a rule. If you want just one start, decide either to "
           - span:
               text: ignore start while a game is on
               style: keyword
@@ -1329,7 +1329,7 @@ scenes:
           - span:
               text: end the old scripts
               style: keyword
-          - .
+          - . Please also check what happens when you press it repeatedly.
         figure:
           asset: figure_events_ownership
           alt: "Who starts and who ends. Decide who looks after the state. Starter: resets and announces the start. Each sprite: its own look and movement. Ender: sets the end state and announces it."
@@ -1345,7 +1345,7 @@ scenes:
         styles:
           - moko
         anchor: events-ownership__how
-        text: I want to try "Who starts and who ends" for myself. What do I use, and what should I check?
+        text: I want to try "Who starts and who ends", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: events-ownership__practice
   events-ownership__practice:
@@ -1375,7 +1375,7 @@ scenes:
           - pura
         anchor: events-ownership__prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -1383,7 +1383,7 @@ scenes:
         anchor: events-ownership__practice-0
         point:
           block: accept
-        text: In this unit, A has "start if playing = 0", and the script that receives start has "make a star if playing = 1".
+        text: In this unit, A has "start if playing = 0", and the script that receives start has "make a star if playing = 1". It is a double defense.
         figure:
           asset: blocks_ownership_guards
           alt: The A key script is at the top, with "if playing = 0 then" outlined in red. Below is the "when I receive start" script, with "if playing = 1 then" after the wait outlined in red.
@@ -1395,7 +1395,7 @@ scenes:
         anchor: events-ownership__practice-1
         point:
           block: rkey
-        text: I'll reset with R, then run A twice with a gap in between. The first run sets playing to 1, so the second one doesn't send a new start, and star count stays at 1.
+        text: I reset with R, then run A twice with a gap in between. The first run sets playing to 1, so the second one doesn't send a new start. Star count stays at 1!
         figure:
           asset: result_ownership_practice_1
           alt: After the first A and after the second A, playing is 1 and star count is 1.
@@ -1407,7 +1407,7 @@ scenes:
         anchor: events-ownership__practice-2
         point:
           block: ckey
-        text: Also try C, which ends right after starting. The receiver's condition stops it making a star after the end, so star count is 0.
+        text: Let us also try C, which ends right after starting. The receiver's condition stops it making a star after the end, so star count is 0.
         figure:
           asset: result_ownership_practice_2
           alt: After running C, playing is 0 and star count is 0.
@@ -1417,7 +1417,7 @@ scenes:
         styles:
           - moko
         anchor: events-ownership__practice-3
-        text: I'll use the code to explain which part accepts the start, which part changes playing, and which part makes the star. Before restarting, I'll also check that the old scripts have finished.
+        text: One accepts the start, one changes playing, and one makes the star. It's all assigned, like lunch duty. Before restarting, I'll also check that the old scripts have finished.
         figure:
           asset: blocks_ownership_roles
           alt: '"broadcast start" in the A key script, "set playing to 0" under "when I receive end", and "create clone of myself" under "when I receive start" are each outlined in red.'
@@ -1454,25 +1454,25 @@ scenes:
           Which would you try here?
           A: Add a longer wait every time things collide
           B: Decide who starts and who ends, and on what conditions
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-ownership__explanation
-        text: B. Timing is easier to fix when you can explain what you expect in terms of who does it, the state and the start condition.
+        text: The answer is B. Timing is easier to fix when you can explain what you expect in terms of who does it, the state and the start condition.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: events-ownership__caution-0
-        text: In this short example, the old script finishes in 0.25 seconds. It doesn't guarantee other ways of restarting, such as pressing R or B again and again partway through.
+        text: Please note that in this short example, the old script finishes in 0.25 seconds. It does not guarantee other ways of restarting, such as pressing R or B again and again partway through.
         waitFor: advance
-    - Moko.say:
+    - Pura.say:
         styles:
-          - moko
+          - pura
         anchor: events-ownership__caution-1
-        text: To restart a long script in a real project, I'd also need a way to keep scripts from the last game from writing to the new state.
+        text: To restart a long script in a real project, you also need a way to keep scripts from the last game from writing to the new state. Designing that is great fun, and... yes, I will stop here.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -1480,8 +1480,8 @@ scenes:
           - moko
         anchor: events-ownership__takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Timing is easier to fix when I can explain what I expect in terms of who does it, the state and the start condition.
+          I'll run it and check for myself.
+          Whose job is it, what's the state now, and when may it start? If I can say that, I can fix timing problems!
         waitFor: advance
 bubbleStyles:
   pura:
