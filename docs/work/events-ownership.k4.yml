@@ -35,17 +35,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: want
-        text: "開始を何度も押したら、同じ試合の星出しが重なった。星の大売り出し状態だよ。"
+        text: "開始を何度も押したら、同じ試合の星出しが重なったよ。星の大売り出しだ。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: clarify
-        text: プレイ中の開始は無視し、終了してから次の開始を受けたいのかな？
+        text: "にぎやかですね。プレイ中の開始は無視し、終了してから次の開始を受ける、という約束にしたいですか？"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: answer
-        text: そう。その約束を、入口と受信側の両方で確かめたい。
+        text: "うん、その約束にする。入口と受信側の両方で、守れてるか見たい。"
         waitFor: advance
     - goto: feature
   feature:
@@ -58,22 +58,22 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: capability
-        text: 開始を受け付ける条件と終了の担当を分け、重複する開始を制御できます。
+        text: "ここでは、開始を受け付ける条件と終了の担当を分け、重複する開始を制御する方法をお伝えします。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: feature-0
-        text: Aを連打すれば星がもっとたくさん出る！ これは仕様です！
+        text: "でもAを連打すれば、星食べ放題じゃない？ これは仕様です！"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: feature-1
         text:
-          - "連打で何が起きるかも確認しよう。一回だけ開始したいなら、"
+          - "仕様と言うには、決めごとが必要です。一回だけ開始したいなら、"
           - span: {text: "プレイ中の開始を無視する", style: keyword}
           - "、または"
           - span: {text: "古い処理を終了させる", style: keyword}
-          - "と決める。"
+          - "と決めましょう。連打で何が起きるかも確認してくださいね。"
         figure:
           asset: figure_events_ownership
           alt: "開始と終了の担当。状態の担当を決める：開始担当＝初期化して開始通知、各スプライト＝自分の表示と動き、終了担当＝終了状態と通知を決める"
@@ -82,12 +82,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         anchor: feature-2
-        text: 開始は試合を始める係、終了は状態を変える係、星出しは状態を見て働く係。誰が何を受け持つかを書けば、次の修正がしやすい。
+        text: "開始は試合を始める係、終了は状態を変える係、星出しは状態を見て働く係です。誰が何を受け持つかを書いておくと、次の修正がしやすくなりますよ。"
         waitFor: advance
     - Moko.say:
         styles: [moko]
         anchor: how
-        text: 「開始と終了の担当」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: "「開始と終了の担当」、ぼくも試したい。どこを触って、何を見ればいいの？"
         waitFor: advance
     - goto: practice
   practice:
@@ -101,13 +101,13 @@ scenes:
         styles: [pura]
         anchor: prepare
         point: code.workspace
-        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
+        text: "講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例です。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試しましょう。メッセージには講座ごとの識別子が付きます。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: practice-0
         point: {block: accept}
-        text: この単元のAには「試合中=0なら開始」があり、開始の受信側にも「試合中=1なら星を作る」が入っているよ。
+        text: "この単元のAには「試合中=0なら開始」があり、開始の受信側にも「試合中=1なら星を作る」が入っています。二段構えなんです。"
         figure:
           asset: blocks_ownership_guards
           alt: "上はaキーの台本で「もし試合中＝0なら」が赤い枠、下は「開始を受け取ったとき」の台本で待機後の「もし試合中＝1なら」が赤い枠です。"
@@ -117,7 +117,7 @@ scenes:
         styles: [moko]
         anchor: practice-1
         point: {block: rkey}
-        text: Rで初期化してからAを二回、間を空けて実行するね。一回目で試合中が1になるので、二回目は新しい開始を送らず、星の数は1のままになる。
+        text: "Rで初期化して、Aを二回、間を空けて動かすね。一回目で試合中が1になるから、二回目は開始を送らない。星の数は1のまま！"
         figure:
           asset: result_ownership_practice_1
           alt: "1回目のAの後も、2回目のAの後も、試合中は1、星の数は1。"
@@ -127,7 +127,7 @@ scenes:
         styles: [pura]
         anchor: practice-2
         point: {block: ckey}
-        text: Cで開始直後に終了する場合も試そう。受信側の条件が終了後の星作りを抑えるので、星の数0になる。
+        text: "Cで開始直後に終了する場合も試しましょう。受信側の条件が終了後の星作りを抑えるので、星の数は0になります。"
         figure:
           asset: result_ownership_practice_2
           alt: "Cを実行した後、試合中は0、星の数は0。"
@@ -136,7 +136,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         anchor: practice-3
-        text: 開始を受け付ける係、試合中を書き換える係、星を作る係をコードから説明するね。再開前は古い処理が終わったことも確認する。
+        text: "開始を受け付ける係、試合中を書き換える係、星を作る係。給食当番みたいに決まってるんだね。また始める前に、古い処理が終わったかも見とく。"
         figure:
           asset: blocks_ownership_roles
           alt: "aキーの台本の「開始を送る」、「終了を受け取ったとき」の「試合中を0にする」、「開始を受け取ったとき」の「自分自身のクローンを作る」が、それぞれ赤い枠で囲まれています。"
@@ -154,33 +154,33 @@ scenes:
         styles: [pura]
         anchor: question
         text: |-
-          この場面で試すなら、どちら？
+          この場面で試すなら、どちらでしょうか？
           A：衝突するたびに長い待ち時間を足す
           B：開始と終了の担当と条件を決める
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: explanation
-        text: B。タイミングの期待を、担当・状態・開始条件で説明できると直しやすい。
+        text: "答えはBです。タイミングの期待を、担当・状態・開始条件で説明できると直しやすくなります。"
         waitFor: advance
     - Pura.say:
         styles: [pura]
         anchor: caution-0
-        text: この短い例では古い処理が0.25秒で終わる。途中でRやBを連打するなど、別の再開条件まで保証するものではない。
+        text: "念のため、この短い例では古い処理が0.25秒で終わります。途中でRやBを連打するなど、別の再開条件まで保証するものではありませんよ。"
         waitFor: advance
-    - Moko.say:
-        styles: [moko]
+    - Pura.say:
+        styles: [pura]
         anchor: caution-1
-        text: 実際の作品で長い処理を再開するなら、前の試合の処理が新しい状態へ書き込まない仕組みも必要になる。
+        text: "実際の作品で長い処理を再開するなら、前の試合の処理が新しい状態へ書き込まない仕組みも必要です。その設計がまた面白くて……はい、このくらいにします。"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         anchor: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          タイミングの期待を、担当・状態・開始条件で説明できると直しやすい。
+          ぼくも動かして確かめるね。
+          誰の係で、今どんな状態で、いつ始めていいか。それが言えたら、タイミングの問題も直せそう！
         waitFor: advance
 bubbleStyles:
   # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

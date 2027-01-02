@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Checking playing only before the wait was no use when the game ended partway through. It was like dashing in just as the doors were closing.
+        text: I checked playing before the wait, but it was no use when the game ended partway through. It's like waiting in line and seeing the bread sell out right in front of you.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to read the state after the wait too, just before the star count goes up?
+        text: That is sad. How about reading the state after the wait too, just before the star count goes up?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to compare C before and after I change the condition.
+        text: I see. I want to compare C before and after I change the condition.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,24 +110,24 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can check the current state just before going on, and stop points being added after the end.
+        text: Please do. If you check the current state just before going on, you can stop points being added after the end.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: If the game is on before I take a nap, it'll still be on when I wake up, right?
+        text: But if the game is on before I take a nap, it'll still be on when I wake up, right?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "The game might end during the wait. "
+          - "Not always. The game might end during the wait. "
           - span:
               text: Just before making the star
               style: keyword
-          - ', check that "'
+          - ', let us check that "'
           - span:
               text: playing = 1
               style: keyword
@@ -141,19 +141,19 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: This practice already has an if block, and at first it says "if 1 = 1". Replace that with a condition that checks the state of the game.
+        text: This practice already has an if block, and at first it says "if 1 = 1". Please replace that with a condition that checks the state of the game.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-3
-        text: The game can end while the script is paused. So we look at the state in the middle of the figure, right after the wait finishes.
+        text: So the game can end while I'm asleep. Then I look at the state in the middle of the figure, right after the wait finishes.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Check the state before going on" for myself. What do I use, and what should I check?
+        text: I'll try "Check the state before going on", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -189,7 +189,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -197,7 +197,7 @@ scenes:
         anchor: practice-0
         point:
           block: ckey
-        text: Run C once while it still has the bug, and check that star count becomes 1 even though playing is 0.
+        text: First, please run C once while it still has the bug, and check that star count becomes 1 even though playing is 0.
         figure:
           asset: blocks_guard_c
           alt: The C key script is at the top, with "broadcast end and wait" outlined in red. Below is the "when I receive end" script, with "set playing to 0" outlined in red.
@@ -210,7 +210,7 @@ scenes:
         point:
           block: guard
           input: OPERAND1
-        text: In the script that receives start, I'll change "if 1 = 1" after the 0.25-second wait to "if playing = 1". I'll put the variable "playing" in place of the 1 on the left.
+        text: In the script that receives start, I change "if 1 = 1" after the 0.25-second wait to "if playing = 1". The variable "playing" goes in place of the 1 on the left.
         figure:
           asset: blocks_guard_if
           alt: The "when I receive start" script. After the 0.25-second wait, "if 1 = 1 then" is outlined in red. Replace the 1 on the left with the variable "playing".
@@ -222,7 +222,7 @@ scenes:
         anchor: practice-2
         point:
           block: ckey
-        text: Run C again, and check that playing is 0 and star count is 0.
+        text: Well done. Please run C again, and check that playing is 0 and star count is 0.
         figure:
           asset: result_guard_practice_2
           alt: The condition after the wait is now "if playing = 1", outlined in red. After running C, playing is 0 and star count is 0.
@@ -234,7 +234,7 @@ scenes:
         anchor: practice-3
         point:
           block: bkey
-        text: I'll run B too. If the game hasn't ended, star count should be 1, so I can see that I haven't stopped the work we do need.
+        text: I'll run B too. When the game hasn't ended, star count is 1. Good, I haven't stopped the work we do need!
         figure:
           asset: result_guard_practice_3
           alt: Running B after fixing the condition gives playing 1 and star count 1.
@@ -277,25 +277,25 @@ scenes:
           Which would you try here?
           A: Read the state just before the star appears
           B: Read the state just once at the beginning
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: A. A condition that was true before the wait can change along the way. Check it again just before you act.
+        text: The answer is A. A condition that was true before the wait can change along the way. Please check it again just before you act.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Where you read the state matters. If you decide only before the wait, you miss changes that happen during it.
+        text: The point is where you read the state. If you decide only before the wait, you miss changes that happen during it.
         waitFor: advance
-    - Moko.say:
+    - Pura.say:
         styles:
-          - moko
+          - pura
         anchor: caution-1
-        text: This check deals with one ending. For a design that can receive several starts at once, I'd also need to think about things like duplicate starts and generation numbers.
+        text: By the way, this check deals with one ending. For a design that can receive several starts at once, you also think about duplicate starts and generation numbers. Generation numbers are such a clever idea... but that is for another time.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -303,8 +303,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          A condition that was true before the wait can change along the way. I'll check it again just before acting.
+          I'll run it and check for myself.
+          It may be fine before the wait, and change during it. So I look once more just before acting!
         waitFor: advance
 bubbleStyles:
   pura:

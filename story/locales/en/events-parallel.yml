@@ -9,28 +9,28 @@ strings:
     en: See how the value the sender reads differs between sending and carrying on, and sending and waiting.
 lines:
   want:
-    ja: メッセージを送った直後に結果を読んだら、まだゼロだった。せっかちすぎたかな。カップ麺も三分待たないとだめだもんね。
+    ja: メッセージを送ってすぐ結果を見たら、まだゼロだった。せっかちすぎたかな。カップ麺も三分待たないとだめだもんね。
     en: I read the result right after sending a message, and it was still zero. Maybe I was too impatient. Even cup noodles need three minutes.
   clarify:
-    ja: 受信側が待っている間に、送信側だけ先へ進んだのかな？
-    en: So while the receiver was waiting, only the sender moved on?
+    ja: 受信側が待っている間に、送信側だけ先へ進んだのかもしれませんね。
+    en: Perhaps only the sender moved on while the receiver was waiting.
   answer:
-    ja: それをAとBの同じ条件で比べたい。
-    en: I want to compare that in A and B under the same conditions.
+    ja: なんでそうなるの？ AとBを、同じ条件で比べてみたい。
+    en: Why does that happen? I want to compare A and B under the same conditions.
   capability:
-    ja: 送って続ける場合と送って待つ場合の、送信側が読む値の違いを確かめられます。
-    en: You can see how the value the sender reads differs between sending and carrying on, and sending and waiting.
+    ja: よい比べ方です。送って続ける場合と送って待つ場合で、送信側が読む値がどう違うかを確かめましょう。
+    en: That is a good comparison. Let us see how the value the sender reads differs between sending and carrying on, and sending and waiting.
   feature-0:
-    ja: 送ったから相手の処理がもう終わったよね。
-    en: I've sent it, so the other script must be finished by now.
+    ja: 送ったんだから、相手の処理はもう終わったでしょ？
+    en: I've sent it, so the other script must be finished by now, right?
   feature-1:
-    ja: 「送る」は受け取るスクリプトを始める。「送って待つ」なら、送った側は受け取ったスクリプトの終了を待つ。
+    ja: それが、まだなんです。「送る」は受け取るスクリプトを始めるだけです。「送って待つ」なら、送った側は受け取ったスクリプトの終了を待ちます。
     en:
-      - '"'
+      - Actually, not yet. "
       - span:
           text: broadcast
           style: keyword
-      - '" starts the scripts that receive the message. With "'
+      - '" only starts the scripts that receive the message. With "'
       - span:
           text: broadcast and wait
           style: keyword
@@ -43,14 +43,14 @@ lines:
         ja: 送信側は、いつ先へ進む？
         en: When does the sender move on?
   feature-2:
-    ja: Aは受信側が待つ間に次の値を読む。Bは受信側の終了を待ってから読む。ただし他のキーや別のスクリプトまで停止するわけではないよ。
-    en: A reads the value while the receiver is still waiting. B reads it after the receiver has finished. But that doesn't stop other keys or other scripts.
+    ja: Aは受信側が待つ間に次の値を読み、Bは受信側の終了を待ってから読みます。念のため、他のキーや別のスクリプトまで停止するわけではありませんよ。
+    en: A reads the value while the receiver is still waiting. B reads it after the receiver has finished. Please note that this does not stop other keys or other scripts.
   how:
-    ja: 「一緒に動く処理を比べる」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-    en: I want to try "Compare scripts that run together" for myself. What do I use, and what should I check?
+    ja: 「一緒に動く処理を比べる」、ぼくもやってみたい。どこを触って、何を見ればいいの？
+    en: I want to try "Compare scripts that run together", too. What do I touch, and what do I look at?
   practice-0:
-    ja: Aのかたまりをクリックし、約0.3秒待って変数を見ると、受信完了は1でも送信後の値は0だと確認できるよ。
-    en: Click the A script, wait about 0.3 seconds and look at the variables. Receiver done is 1, but value read is 0.
+    ja: Aのかたまりをクリックし、約0.3秒待って変数を見てください。受信完了は1でも、送信後の値は0だと確認できます。
+    en: Please click the A script, wait about 0.3 seconds and look at the variables. Receiver done is 1, but value read is 0.
     figure:
       alt:
         ja: 上はaキーの台本で「開始を送る」と最後の「送信後の値を受信完了にする」が赤い枠、下は受信側の台本で「0.25秒待つ」が赤い枠です。
@@ -59,8 +59,8 @@ lines:
         ja: Aは送って続ける（赤い枠：開始を送る・値を読む場所・受信側の待機）
         en: A sends and carries on ("broadcast start", the block that reads the value, and the receiver's wait outlined in red)
   practice-1:
-    ja: Aでは受信側が0.25秒待つ間に、送信側が受信完了の0を読み取って保存したんだね。
-    en: So in A, while the receiver was waiting 0.25 seconds, the sender read receiver done as 0 and stored it.
+    ja: Aは、受信側が0.25秒待ってる間に、受信完了の0を読んじゃったのか。三分たつ前にフタを開けたんだ！
+    en: So in A, the sender read receiver done as 0 while the receiver was waiting 0.25 seconds. It opened the lid before the three minutes were up!
     figure:
       alt:
         ja: Aの直後は受信完了0、送信後の値0。約0.6秒後は受信完了が1になっても、送信後の値は0のまま。
@@ -69,8 +69,8 @@ lines:
         ja: Aでは、受信が終わる前に値を読んでいる
         en: In A, the value is read before the receiver finishes
   practice-2:
-    ja: Bのかたまりをクリックしよう。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になる。
-    en: Click the B script. It reads the value after "broadcast and wait", so receiver done and value read are both 1.
+    ja: そのとおりです。次はBのかたまりをクリックしてください。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になります。
+    en: That is right. Next, please click the B script. It reads the value after "broadcast and wait", so receiver done and value read are both 1.
     figure:
       alt:
         ja: bキーの台本。「開始を送って待つ」と、その下の「送信後の値を受信完了にする」が赤い枠で囲まれています。
@@ -79,8 +79,8 @@ lines:
         ja: Bは送って待つ（赤い枠：開始を送って待つ・値を読む場所）
         en: B sends and waits ("broadcast start and wait" and the block that reads the value outlined in red)
   practice-3:
-    ja: 二つの送信ブロックと、値を読む場所を並べて説明するね。待機が必要なのはどちらの結果を使うためかを言葉にする。
-    en: I'll put the two broadcast blocks side by side with the places that read the value, and explain them. I'll also say which result needs the wait, and why.
+    ja: 送信ブロック二つと、値を読む場所を並べて見たよ。相手の結果をすぐ使うなら待つ。使わないなら、待たなくていい！
+    en: I put the two broadcast blocks side by side with the places that read the value. If I use the other script's result right away, I wait. If I don't, no need to wait!
     figure:
       alt:
         ja: Bの直後は受信完了0、送信後の値0。約0.6秒後は受信完了1、送信後の値1。
@@ -90,31 +90,31 @@ lines:
         en: In B, the value is read after the receiver finishes
   question:
     ja: |-
-      この場面で試すなら、どちら？
+      この場面で試すなら、どちらでしょうか？
       A：送信側だけが受信側の終了を待つ
       B：全作品の処理を止めて待つ
-      自分の答えを考えてから、ステージをクリックして説明を読もう。
+      自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
     en: |-
       Which would you try here?
       A: Only the sender waits for the receiver to finish
       B: Everything in the project stops and waits
-      Decide on your answer, then click the stage to read the explanation.
+      Please decide on your answer, then click the stage to read the explanation.
   explanation:
-    ja: A。誰が待つのかを意識すると、同時に動く部分を切り分けられる。
-    en: A. If you keep in mind who is waiting, you can pick out the parts that run at the same time.
+    ja: 答えはAです。誰が待つのかを意識すると、同時に動く部分を切り分けられます。
+    en: The answer is A. If you keep in mind who is waiting, you can pick out the parts that run at the same time.
   caution-0:
-    ja: 送って待つ間も、作品全体の他のスクリプトがすべて止まるわけではない。別の入力が状態を変える場合がある。
-    en: While "broadcast and wait" is waiting, the other scripts in the project don't all stop. Another input might change the state.
+    ja: 大事なことなので、もう一度。送って待つ間も、作品全体の他のスクリプトがすべて止まるわけではありません。別の入力が状態を変える場合もあります。
+    en: This is important, so let me say it again. While "broadcast and wait" is waiting, the other scripts in the project do not all stop. Another input might change the state.
   caution-1:
-    ja: 受信側に終わらない処理があると、送信側も待ち続ける。完了の条件を確認する。
-    en: If a receiver has a script that never ends, the sender keeps waiting too. I'll check what makes it finish.
+    ja: 受信側がずーっと終わらなかったら、送信側もずーっと待つの？ やだなあ。どうなったら終わるか、先に見とく。
+    en: If a receiver never ends, does the sender wait forever too? Yuck. I'll check first what makes it finish.
   takeaway:
     ja: |-
-      操作した場所と結果を自分で確かめるね。
-      誰が待つのかを意識すると、同時に動く部分を切り分けられる。
+      ぼくも動かして確かめるね。
+      待ってるのは誰？ それを考えると、一緒に動いてるとこが見えてくる！
     en: |-
-      I'll check for myself what I used and what happened.
-      If I keep in mind who is waiting, I can pick out the parts that run at the same time.
+      I'll run it and check for myself.
+      Who is waiting? When I think about that, I can see the parts that run at the same time!
 figures:
   figures/parallel.svg:
     - ja: 送信側は、いつ先へ進む？

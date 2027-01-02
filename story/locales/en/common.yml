@@ -54,5 +54,5 @@ strings:
     en: A sends and carries on. B waits for the receiver to finish. C ends the game right after sending. Change "if 1 = 1" to "if playing = 1" to stop points being added after the end. R resets everything.
 lines:
   prepare:
-    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
-    en: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+    ja: 講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例です。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試しましょう。メッセージには講座ごとの識別子が付きます。
+    en: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.

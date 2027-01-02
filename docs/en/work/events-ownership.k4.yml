@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I pressed start again and again, and the star makers for the same game piled up. It was like a clearance sale on stars.
+        text: I pressed start again and again, and the star makers for the same game piled up. It's a clearance sale on stars.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to ignore start while a game is on, and accept the next start only after it ends?
+        text: How lively. Would you like a rule that ignores start while a game is on, and accepts the next start only after it ends?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to check that rule both where the game starts and in the receiver.
+        text: Yeah, let's have that rule. I want to see that it's kept both where the game starts and in the receiver.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,20 +110,20 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can separate the condition for accepting a start from the job of ending, and control repeated starts.
+        text: Here I will show you how to separate the condition for accepting a start from the job of ending, and control repeated starts.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: Mash the A key and you get even more stars! It's not a bug, it's a feature!
+        text: But if I mash the A key, it's all-you-can-eat stars, right? It's not a bug, it's a feature!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "Check what happens when you press it repeatedly, too. If you want just one start, decide either to "
+          - "To call it a feature, you need to decide on a rule. If you want just one start, decide either to "
           - span:
               text: ignore start while a game is on
               style: keyword
@@ -131,7 +131,7 @@ scenes:
           - span:
               text: end the old scripts
               style: keyword
-          - .
+          - . Please also check what happens when you press it repeatedly.
         figure:
           asset: figure_events_ownership
           alt: "Who starts and who ends. Decide who looks after the state. Starter: resets and announces the start. Each sprite: its own look and movement. Ender: sets the end state and announces it."
@@ -147,7 +147,7 @@ scenes:
         styles:
           - moko
         anchor: how
-        text: I want to try "Who starts and who ends" for myself. What do I use, and what should I check?
+        text: I want to try "Who starts and who ends", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -183,7 +183,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -191,7 +191,7 @@ scenes:
         anchor: practice-0
         point:
           block: accept
-        text: In this unit, A has "start if playing = 0", and the script that receives start has "make a star if playing = 1".
+        text: In this unit, A has "start if playing = 0", and the script that receives start has "make a star if playing = 1". It is a double defense.
         figure:
           asset: blocks_ownership_guards
           alt: The A key script is at the top, with "if playing = 0 then" outlined in red. Below is the "when I receive start" script, with "if playing = 1 then" after the wait outlined in red.
@@ -203,7 +203,7 @@ scenes:
         anchor: practice-1
         point:
           block: rkey
-        text: I'll reset with R, then run A twice with a gap in between. The first run sets playing to 1, so the second one doesn't send a new start, and star count stays at 1.
+        text: I reset with R, then run A twice with a gap in between. The first run sets playing to 1, so the second one doesn't send a new start. Star count stays at 1!
         figure:
           asset: result_ownership_practice_1
           alt: After the first A and after the second A, playing is 1 and star count is 1.
@@ -215,7 +215,7 @@ scenes:
         anchor: practice-2
         point:
           block: ckey
-        text: Also try C, which ends right after starting. The receiver's condition stops it making a star after the end, so star count is 0.
+        text: Let us also try C, which ends right after starting. The receiver's condition stops it making a star after the end, so star count is 0.
         figure:
           asset: result_ownership_practice_2
           alt: After running C, playing is 0 and star count is 0.
@@ -225,7 +225,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: I'll use the code to explain which part accepts the start, which part changes playing, and which part makes the star. Before restarting, I'll also check that the old scripts have finished.
+        text: One accepts the start, one changes playing, and one makes the star. It's all assigned, like lunch duty. Before restarting, I'll also check that the old scripts have finished.
         figure:
           asset: blocks_ownership_roles
           alt: '"broadcast start" in the A key script, "set playing to 0" under "when I receive end", and "create clone of myself" under "when I receive start" are each outlined in red.'
@@ -268,25 +268,25 @@ scenes:
           Which would you try here?
           A: Add a longer wait every time things collide
           B: Decide who starts and who ends, and on what conditions
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: B. Timing is easier to fix when you can explain what you expect in terms of who does it, the state and the start condition.
+        text: The answer is B. Timing is easier to fix when you can explain what you expect in terms of who does it, the state and the start condition.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: In this short example, the old script finishes in 0.25 seconds. It doesn't guarantee other ways of restarting, such as pressing R or B again and again partway through.
+        text: Please note that in this short example, the old script finishes in 0.25 seconds. It does not guarantee other ways of restarting, such as pressing R or B again and again partway through.
         waitFor: advance
-    - Moko.say:
+    - Pura.say:
         styles:
-          - moko
+          - pura
         anchor: caution-1
-        text: To restart a long script in a real project, I'd also need a way to keep scripts from the last game from writing to the new state.
+        text: To restart a long script in a real project, you also need a way to keep scripts from the last game from writing to the new state. Designing that is great fun, and... yes, I will stop here.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -294,8 +294,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Timing is easier to fix when I can explain what I expect in terms of who does it, the state and the start condition.
+          I'll run it and check for myself.
+          Whose job is it, what's the state now, and when may it start? If I can say that, I can fix timing problems!
         waitFor: advance
 bubbleStyles:
   pura:

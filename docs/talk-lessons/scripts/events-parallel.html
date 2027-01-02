@@ -35,17 +35,17 @@
 <div class="action" id="want"><a class="say" href="../../talk-lessons/index.html#events-parallel--want">会話で読む</a><span class="ln" id="L35">35</span>    - Moko.say:
 <span class="ln" id="L36">36</span>        styles: [moko]
 <span class="ln" id="L37">37</span>        anchor: want
-<span class="ln" id="L38">38</span>        text: &quot;メッセージを送った直後に結果を読んだら、まだゼロだった。せっかちすぎたかな。カップ麺も三分待たないとだめだもんね。&quot;
+<span class="ln" id="L38">38</span>        text: &quot;メッセージを送ってすぐ結果を見たら、まだゼロだった。せっかちすぎたかな。カップ麺も三分待たないとだめだもんね。&quot;
 <span class="ln" id="L39">39</span>        waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../../talk-lessons/index.html#events-parallel--clarify">会話で読む</a><span class="ln" id="L40">40</span>    - Pura.say:
 <span class="ln" id="L41">41</span>        styles: [pura]
 <span class="ln" id="L42">42</span>        anchor: clarify
-<span class="ln" id="L43">43</span>        text: 受信側が待っている間に、送信側だけ先へ進んだのかな？
+<span class="ln" id="L43">43</span>        text: &quot;受信側が待っている間に、送信側だけ先へ進んだのかもしれませんね。&quot;
 <span class="ln" id="L44">44</span>        waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../../talk-lessons/index.html#events-parallel--answer">会話で読む</a><span class="ln" id="L45">45</span>    - Moko.say:
 <span class="ln" id="L46">46</span>        styles: [moko]
 <span class="ln" id="L47">47</span>        anchor: answer
-<span class="ln" id="L48">48</span>        text: それをAとBの同じ条件で比べたい。
+<span class="ln" id="L48">48</span>        text: &quot;なんでそうなるの？ AとBを、同じ条件で比べてみたい。&quot;
 <span class="ln" id="L49">49</span>        waitFor: advance
 </div><span class="ln" id="L50">50</span>    - goto: feature
 <span class="ln" id="L51">51</span><span id="scene-feature"></span>  feature:
@@ -58,22 +58,22 @@
 <div class="action" id="capability"><a class="say" href="../../talk-lessons/index.html#events-parallel--capability">会話で読む</a><span class="ln" id="L58">58</span>    - Pura.say:
 <span class="ln" id="L59">59</span>        styles: [pura]
 <span class="ln" id="L60">60</span>        anchor: capability
-<span class="ln" id="L61">61</span>        text: 送って続ける場合と送って待つ場合の、送信側が読む値の違いを確かめられます。
+<span class="ln" id="L61">61</span>        text: &quot;よい比べ方です。送って続ける場合と送って待つ場合で、送信側が読む値がどう違うかを確かめましょう。&quot;
 <span class="ln" id="L62">62</span>        waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../../talk-lessons/index.html#events-parallel--feature-0">会話で読む</a><span class="ln" id="L63">63</span>    - Moko.say:
 <span class="ln" id="L64">64</span>        styles: [moko]
 <span class="ln" id="L65">65</span>        anchor: feature-0
-<span class="ln" id="L66">66</span>        text: 送ったから相手の処理がもう終わったよね。
+<span class="ln" id="L66">66</span>        text: &quot;送ったんだから、相手の処理はもう終わったでしょ？&quot;
 <span class="ln" id="L67">67</span>        waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../../talk-lessons/index.html#events-parallel--feature-1">会話で読む</a><span class="ln" id="L68">68</span>    - Pura.say:
 <span class="ln" id="L69">69</span>        styles: [pura]
 <span class="ln" id="L70">70</span>        anchor: feature-1
 <span class="ln" id="L71">71</span>        text:
-<span class="ln" id="L72">72</span>          - &quot;「&quot;
+<span class="ln" id="L72">72</span>          - &quot;それが、まだなんです。「&quot;
 <span class="ln" id="L73">73</span>          - span: {text: &quot;送る&quot;, style: keyword}
-<span class="ln" id="L74">74</span>          - &quot;」は受け取るスクリプトを始める。「&quot;
+<span class="ln" id="L74">74</span>          - &quot;」は受け取るスクリプトを始めるだけです。「&quot;
 <span class="ln" id="L75">75</span>          - span: {text: &quot;送って待つ&quot;, style: keyword}
-<span class="ln" id="L76">76</span>          - &quot;」なら、送った側は受け取ったスクリプトの終了を待つ。&quot;
+<span class="ln" id="L76">76</span>          - &quot;」なら、送った側は受け取ったスクリプトの終了を待ちます。&quot;
 <span class="ln" id="L77">77</span>        figure:
 <span class="ln" id="L78">78</span>          asset: figure_events_parallel
 <span class="ln" id="L79">79</span>          alt: &quot;Aの「送る」では、受信側が0.25秒待つ間に送信側が先へ進み、完了前の0を読む。Bの「送って待つ」では受信側が終わるまで送信側が待ち、1を読む。&quot;
@@ -82,12 +82,12 @@
 </div><div class="action" id="feature-2"><a class="say" href="../../talk-lessons/index.html#events-parallel--feature-2">会話で読む</a><span class="ln" id="L82">82</span>    - Pura.say:
 <span class="ln" id="L83">83</span>        styles: [pura]
 <span class="ln" id="L84">84</span>        anchor: feature-2
-<span class="ln" id="L85">85</span>        text: Aは受信側が待つ間に次の値を読む。Bは受信側の終了を待ってから読む。ただし他のキーや別のスクリプトまで停止するわけではないよ。
+<span class="ln" id="L85">85</span>        text: &quot;Aは受信側が待つ間に次の値を読み、Bは受信側の終了を待ってから読みます。念のため、他のキーや別のスクリプトまで停止するわけではありませんよ。&quot;
 <span class="ln" id="L86">86</span>        waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../../talk-lessons/index.html#events-parallel--how">会話で読む</a><span class="ln" id="L87">87</span>    - Moko.say:
 <span class="ln" id="L88">88</span>        styles: [moko]
 <span class="ln" id="L89">89</span>        anchor: how
-<span class="ln" id="L90">90</span>        text: 「一緒に動く処理を比べる」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+<span class="ln" id="L90">90</span>        text: &quot;「一緒に動く処理を比べる」、ぼくもやってみたい。どこを触って、何を見ればいいの？&quot;
 <span class="ln" id="L91">91</span>        waitFor: advance
 </div><span class="ln" id="L92">92</span>    - goto: practice
 <span class="ln" id="L93">93</span><span id="scene-practice"></span>  practice:
@@ -101,13 +101,13 @@
 <span class="ln" id="L101">101</span>        styles: [pura]
 <span class="ln" id="L102">102</span>        anchor: prepare
 <span class="ln" id="L103">103</span>        point: code.workspace
-<span class="ln" id="L104">104</span>        text: 講座用スプライトのコード画面で、練習に使うブロックを確認しよう。別の作品で試すときは、その作品を先に保存してね。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例だよ。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試そう。メッセージには講座ごとの識別子が付く。
+<span class="ln" id="L104">104</span>        text: &quot;講座用スプライトのコード画面で、練習に使うブロックを確認しましょう。念のため、別の作品で試すときは、その作品を先に保存してください。Aは送って続ける、Bは送って待つ、Cは開始直後に終了する、Rは初期化する例です。各かたまりをコード画面でクリックして、他の作品のキー処理と分けて試しましょう。メッセージには講座ごとの識別子が付きます。&quot;
 <span class="ln" id="L105">105</span>        waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../../talk-lessons/index.html#events-parallel--practice-0">会話で読む</a><span class="ln" id="L106">106</span>    - Pura.say:
 <span class="ln" id="L107">107</span>        styles: [pura]
 <span class="ln" id="L108">108</span>        anchor: practice-0
 <span class="ln" id="L109">109</span>        point: {block: akey}
-<span class="ln" id="L110">110</span>        text: Aのかたまりをクリックし、約0.3秒待って変数を見ると、受信完了は1でも送信後の値は0だと確認できるよ。
+<span class="ln" id="L110">110</span>        text: &quot;Aのかたまりをクリックし、約0.3秒待って変数を見てください。受信完了は1でも、送信後の値は0だと確認できます。&quot;
 <span class="ln" id="L111">111</span>        figure:
 <span class="ln" id="L112">112</span>          asset: blocks_parallel_a
 <span class="ln" id="L113">113</span>          alt: &quot;上はaキーの台本で「開始を送る」と最後の「送信後の値を受信完了にする」が赤い枠、下は受信側の台本で「0.25秒待つ」が赤い枠です。&quot;
@@ -116,7 +116,7 @@
 </div><div class="action" id="practice-1"><a class="say" href="../../talk-lessons/index.html#events-parallel--practice-1">会話で読む</a><span class="ln" id="L116">116</span>    - Moko.say:
 <span class="ln" id="L117">117</span>        styles: [moko]
 <span class="ln" id="L118">118</span>        anchor: practice-1
-<span class="ln" id="L119">119</span>        text: Aでは受信側が0.25秒待つ間に、送信側が受信完了の0を読み取って保存したんだね。
+<span class="ln" id="L119">119</span>        text: &quot;Aは、受信側が0.25秒待ってる間に、受信完了の0を読んじゃったのか。三分たつ前にフタを開けたんだ！&quot;
 <span class="ln" id="L120">120</span>        figure:
 <span class="ln" id="L121">121</span>          asset: result_parallel_practice_1
 <span class="ln" id="L122">122</span>          alt: &quot;Aの直後は受信完了0、送信後の値0。約0.6秒後は受信完了が1になっても、送信後の値は0のまま。&quot;
@@ -126,7 +126,7 @@
 <span class="ln" id="L126">126</span>        styles: [pura]
 <span class="ln" id="L127">127</span>        anchor: practice-2
 <span class="ln" id="L128">128</span>        point: {block: bkey}
-<span class="ln" id="L129">129</span>        text: Bのかたまりをクリックしよう。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になる。
+<span class="ln" id="L129">129</span>        text: &quot;そのとおりです。次はBのかたまりをクリックしてください。「送って待つ」の後で値を読むので、受信完了と送信後の値が両方1になります。&quot;
 <span class="ln" id="L130">130</span>        figure:
 <span class="ln" id="L131">131</span>          asset: blocks_parallel_b
 <span class="ln" id="L132">132</span>          alt: &quot;bキーの台本。「開始を送って待つ」と、その下の「送信後の値を受信完了にする」が赤い枠で囲まれています。&quot;
@@ -135,7 +135,7 @@
 </div><div class="action" id="practice-3"><a class="say" href="../../talk-lessons/index.html#events-parallel--practice-3">会話で読む</a><span class="ln" id="L135">135</span>    - Moko.say:
 <span class="ln" id="L136">136</span>        styles: [moko]
 <span class="ln" id="L137">137</span>        anchor: practice-3
-<span class="ln" id="L138">138</span>        text: 二つの送信ブロックと、値を読む場所を並べて説明するね。待機が必要なのはどちらの結果を使うためかを言葉にする。
+<span class="ln" id="L138">138</span>        text: &quot;送信ブロック二つと、値を読む場所を並べて見たよ。相手の結果をすぐ使うなら待つ。使わないなら、待たなくていい！&quot;
 <span class="ln" id="L139">139</span>        figure:
 <span class="ln" id="L140">140</span>          asset: result_parallel_practice_3
 <span class="ln" id="L141">141</span>          alt: &quot;Bの直後は受信完了0、送信後の値0。約0.6秒後は受信完了1、送信後の値1。&quot;
@@ -153,33 +153,33 @@
 <span class="ln" id="L153">153</span>        styles: [pura]
 <span class="ln" id="L154">154</span>        anchor: question
 <span class="ln" id="L155">155</span>        text: |-
-<span class="ln" id="L156">156</span>          この場面で試すなら、どちら？
+<span class="ln" id="L156">156</span>          この場面で試すなら、どちらでしょうか？
 <span class="ln" id="L157">157</span>          A：送信側だけが受信側の終了を待つ
 <span class="ln" id="L158">158</span>          B：全作品の処理を止めて待つ
-<span class="ln" id="L159">159</span>          自分の答えを考えてから、ステージをクリックして説明を読もう。
+<span class="ln" id="L159">159</span>          自分の答えを考えてから、ステージをクリックして説明を読んでくださいね。
 <span class="ln" id="L160">160</span>        waitFor: advance
 </div><div class="action" id="explanation"><a class="say" href="../../talk-lessons/index.html#events-parallel--explanation">会話で読む</a><span class="ln" id="L161">161</span>    - Pura.say:
 <span class="ln" id="L162">162</span>        styles: [pura]
 <span class="ln" id="L163">163</span>        anchor: explanation
-<span class="ln" id="L164">164</span>        text: A。誰が待つのかを意識すると、同時に動く部分を切り分けられる。
+<span class="ln" id="L164">164</span>        text: &quot;答えはAです。誰が待つのかを意識すると、同時に動く部分を切り分けられます。&quot;
 <span class="ln" id="L165">165</span>        waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../../talk-lessons/index.html#events-parallel--caution-0">会話で読む</a><span class="ln" id="L166">166</span>    - Pura.say:
 <span class="ln" id="L167">167</span>        styles: [pura]
 <span class="ln" id="L168">168</span>        anchor: caution-0
-<span class="ln" id="L169">169</span>        text: 送って待つ間も、作品全体の他のスクリプトがすべて止まるわけではない。別の入力が状態を変える場合がある。
+<span class="ln" id="L169">169</span>        text: &quot;大事なことなので、もう一度。送って待つ間も、作品全体の他のスクリプトがすべて止まるわけではありません。別の入力が状態を変える場合もあります。&quot;
 <span class="ln" id="L170">170</span>        waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../../talk-lessons/index.html#events-parallel--caution-1">会話で読む</a><span class="ln" id="L171">171</span>    - Moko.say:
 <span class="ln" id="L172">172</span>        styles: [moko]
 <span class="ln" id="L173">173</span>        anchor: caution-1
-<span class="ln" id="L174">174</span>        text: 受信側に終わらない処理があると、送信側も待ち続ける。完了の条件を確認する。
+<span class="ln" id="L174">174</span>        text: &quot;受信側がずーっと終わらなかったら、送信側もずーっと待つの？ やだなあ。どうなったら終わるか、先に見とく。&quot;
 <span class="ln" id="L175">175</span>        waitFor: advance
 </div><span class="ln" id="L176">176</span>    - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../../talk-lessons/index.html#events-parallel--takeaway">会話で読む</a><span class="ln" id="L177">177</span>    - Moko.say:
 <span class="ln" id="L178">178</span>        styles: [moko]
 <span class="ln" id="L179">179</span>        anchor: takeaway
 <span class="ln" id="L180">180</span>        text: |-
-<span class="ln" id="L181">181</span>          操作した場所と結果を自分で確かめるね。
-<span class="ln" id="L182">182</span>          誰が待つのかを意識すると、同時に動く部分を切り分けられる。
+<span class="ln" id="L181">181</span>          ぼくも動かして確かめるね。
+<span class="ln" id="L182">182</span>          待ってるのは誰？ それを考えると、一緒に動いてるとこが見えてくる！
 <span class="ln" id="L183">183</span>        waitFor: advance
 </div><span class="ln" id="L184">184</span>bubbleStyles:
 <span class="ln" id="L185">185</span>  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。

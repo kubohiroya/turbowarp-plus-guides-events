@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: When I press A, a star appears, but I can't see any block under A that makes a star. Where did it come from? Outer space, maybe?
+        text: When I press A, a star appears, but there's no block under A that makes a star. Why? Did it come from outer space?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So you want to find how things get from the key script to another script that receives a message?
+        text: I do not think it came from space. Shall we find how things get from the key script to another script that receives a message?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to trace it to the place that actually makes the star.
+        text: Yes! I'll trace it all the way to the place that makes the star.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,24 +110,24 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: You can tell key starting points from message starting points, and trace where a script begins.
+        text: That is the spirit. Here you will learn to tell key starting points from message starting points, and to trace where a script begins.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: I read the code all the way from top to bottom, and I still don't know what starts the star.
+        text: I read the code all the way from top to bottom, and I still don't know what starts the star. What a waste of effort.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
         text:
-          - "Scratch has many "
+          - "It was not a waste. Scratch has many "
           - span:
               text: starting points
               style: keyword
-          - ". Let's follow the one that starts with the A key, and the one that "
+          - ", you see. Let us follow the one that starts with the A key, and the one that "
           - span:
               text: receives the start message
               style: keyword
@@ -141,13 +141,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: Even one sprite can run several scripts. Don't decide the order just from how they are laid out.
+        text: By the way, even one sprite can run several scripts. Please do not decide the order just from how they are laid out.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I want to try "Find where a script starts" for myself. What do I use, and what should I check?
+        text: I want to try "Find where a script starts", too. What do I touch, and what do I look at?
         waitFor: advance
     - goto: practice
   practice:
@@ -183,7 +183,7 @@ scenes:
           - pura
         anchor: prepare
         point: code.workspace
-        text: Look at the practice blocks in the lesson sprite's code. If you want to try this in another project, save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so you don't mix it up with key scripts in other projects. In the whole-course project, each unit's messages have their own prefix.
+        text: Please look at the practice blocks in the lesson sprite's code. If you want to try this in another project, please save that project first. A sends and carries on, B sends and waits, C ends right after starting, and R resets. Click each script in the code area, so that the key scripts of other projects do not run as well. The messages have a prefix for each lesson.
         waitFor: advance
     - Pura.say:
         styles:
@@ -191,7 +191,7 @@ scenes:
         anchor: practice-0
         point:
           block: akey
-        text: "Under the A hat, read these in order: the reset, setting playing to 1, and sending the start message."
+        text: "Under the A hat, please read these in order: the reset, setting playing to 1, and sending the start message."
         figure:
           asset: blocks_entry_key_a
           alt: The "when a key pressed" script. After the reset, which hides the sprite and sets the variables to 0, "set playing to 1" and "broadcast start" are outlined in red.
@@ -203,7 +203,7 @@ scenes:
         anchor: practice-1
         point:
           block: receive
-        text: I'll look for "when I receive start" at the upper right. It receives the message with the same name, waits, then adds to the star count and makes a clone.
+        text: I found "when I receive start" at the upper right. It receives the message with the same name, waits, adds to the star count and makes a clone. So this is the place!
         figure:
           asset: blocks_entry_receive
           alt: The "when I receive start" script. After waiting 0.25 seconds, if 1 = 1 it runs "change star count by 1" and "create clone of myself". The hat and these two blocks are outlined in red.
@@ -215,7 +215,7 @@ scenes:
         anchor: practice-2
         point:
           block: akey
-        text: Click the A script and check that the star count becomes 1 about 0.25 seconds later. In the run view, a star appears for a short time.
+        text: Well done. Please click the A script and check that the star count becomes 1 about 0.25 seconds later. In the run view, a star appears for a short time.
         figure:
           asset: result_entry_practice_2
           alt: One star appears on the stage. The star count is 1 and receiver done is 1.
@@ -227,7 +227,7 @@ scenes:
         anchor: practice-3
         point:
           block: clonehat
-        text: The clone's starting hat is another starting point. I'll read how it shows the star and removes it about 1 second later, then explain how the three starting points connect, beginning with the key.
+        text: "The clone's hat is another starting point. The star appears, and about 1 second later it's gone. Key, message, clone: three starting points running a relay."
         figure:
           asset: blocks_entry_clone
           alt: The "when I start as a clone" script. It sets is clone to 1, shows the sprite, waits 1 second and deletes the clone. The hat is outlined in red.
@@ -270,25 +270,25 @@ scenes:
           Which would you try here?
           A: Look for the hats that send and receive
           B: Assume the code runs in order from the top of the code area
-          Decide on your answer, then click the stage to read the explanation.
+          Please decide on your answer, then click the stage to read the explanation.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: A. Once you match each starting point with what triggers it, you can follow one script to the next.
+        text: The answer is A. Once you match each starting point with what triggers it, you can follow one script to the next.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: The order of scripts on the screen isn't the order in which they run. Follow the hats and where messages are sent.
+        text: This is important, so let me say it again. The order of scripts on the screen is not the order in which they run. Please follow the hats and where messages are sent.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Moving the conversation forward doesn't mean A has been run. I'll run the script myself and check the variables.
+        text: Moving the conversation forward doesn't run A. It's a pain, but I'll run the script myself and look at the variables.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -296,8 +296,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          I'll check for myself what I used and what happened.
-          Once I match each starting point with what triggers it, I can follow one script to the next.
+          I'll run it and check for myself.
+          What gets pressed, and what message arrives? Once I know that, I can follow one script to the next!
         waitFor: advance
 bubbleStyles:
   pura:
